@@ -1,0 +1,54 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']});
+ const url=process.argv[2]||'http://127.0.0.1:8897/ship-wish/';
+ try {
+  const page=await browser.newPage({viewport:{width:1100,height:690}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{
+   window.cueVoices=0;
+   const make=AudioContext.prototype.createOscillator;
+   AudioContext.prototype.createOscillator=function(){window.cueVoices++;return make.call(this)};
+  });
+  await page.goto(url);
+  assert.equal(await page.locator('#preview').count(),1,'Free cinematic preview must be available');
+  const save=()=>page.evaluate(()=>localStorage.getItem('ship-wish/v3'));
+  const before=await save();
+  await page.locator('#preview').click();
+  await page.waitForSelector('#cinema[data-phase="orbit"] canvas');
+  if(process.env.SHOTS) await page.screenshot({path:process.env.SHOTS+'/ship-orbit.jpg'});
+  await page.waitForSelector('#cinema[data-phase="hero"] #flight-art');
+  assert.match(await page.locator('#flight-name').textContent(),/Idris-P/);
+  await page.locator('#flight-art').evaluate(img=>img.decode());
+  if(process.env.SHOTS) await page.screenshot({path:process.env.SHOTS+'/ship-reveal.jpg'});
+  await page.waitForSelector('#reveal');
+  assert.equal(await save(),before);
+  assert.ok(await page.evaluate(()=>window.cueVoices>=13),'original sound includes the reveal chord');
+  await page.locator('#done').click();
+  const voices=await page.evaluate(()=>window.cueVoices);
+  await page.locator('#wish-sound').click();
+  await page.evaluate(()=>{const q=[.95,.9,.1];Math.random=()=>q.shift()??0});
+  await page.locator('#one').click();
+  await page.locator('#skip').click();
+  await page.waitForSelector('#reveal');
+  assert.equal(await page.locator('#results .drop b').textContent(),'Idris-P');
+  assert.equal(JSON.parse(await save()).balance,(JSON.parse(before)?.balance??120)-1);
+  assert.equal(JSON.parse(await save()).history.length,1);
+  assert.equal(await page.evaluate(()=>window.cueVoices),voices,'muted pull starts no audio');
+  assert.deepEqual(errors,[]);
+  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  await mobile.goto(url);
+  await mobile.locator('#preview').tap();
+  await mobile.waitForSelector('#cinema[data-phase="hero"] #flight-art');
+  if(process.env.SHOTS) await mobile.screenshot({path:process.env.SHOTS+'/ship-mobile.jpg'});
+  await mobile.waitForSelector('#reveal');
+  const fallback=await browser.newPage();
+  await fallback.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.startsWith('webgl')?null:get.call(this,type,...args)}});
+  await fallback.goto(url);
+  await fallback.locator('#preview').click();
+  await fallback.waitForSelector('#reveal');
+  assert.match(await fallback.locator('#results').textContent(),/Idris-P/);
+  console.log('Cinema: desktop and mobile WebGL cut, real draw + skip, no-spend preview and no-WebGL fallback passed');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

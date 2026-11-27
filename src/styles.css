@@ -365,8 +365,7 @@ h1 {
     radial-gradient(ellipse at 65% -10%, #243853, transparent 48%),
     radial-gradient(ellipse at 67% 100%, #162e4a, transparent 55%);
 }
-.scene i,
-.warp i {
+.scene i {
   position: absolute;
   border-radius: 50%;
   background: #d7eeff;
@@ -457,69 +456,40 @@ dialog h2 {
 .drop[data-kind="capital"] {
   box-shadow: inset 0 0 42px #ffc5774d;
 }
-.warp {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background: radial-gradient(
-    ellipse at 74% 14%,
-    #3b5b88,
-    #101e40 40%,
-    #050e20 85%
-  );
-  z-index: -1;
-}
-.warp::after {
-  content: "";
-  position: absolute;
-  width: 48vw;
-  height: 6px;
-  left: 14%;
-  top: 64%;
-  background: linear-gradient(90deg, transparent, var(--trail), white);
-  border-radius: 50%;
-  box-shadow: 0 0 22px 3px var(--trail);
-  transform: rotate(-32deg);
-  transform-origin: right;
-  animation: meteor 1.18s cubic-bezier(0.2, 0.5, 0.65, 0.98) both;
-}
-.warp::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at 78% 26%,
-    var(--trail),
-    transparent 44%
-  );
-  opacity: 0.16;
-  animation: sky 1.2s both;
-}
 #modal.cinematic {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  border: 0;
-  border-radius: 0;
-  background: #08142a;
-  isolation: isolate;
-  padding: 24px;
+  width: 100%; max-width: none; height: 100%; max-height: none;
+  padding: 0; border: 0; border-radius: 0; background: #040913; overflow: hidden;
 }
-#skip {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-}
-#warp-caption {
-  position: absolute;
-  bottom: 20%;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  letter-spacing: 0.3em;
-  font: 12px var(--hud);
-  color: #daeaff;
+#cinema, #dock-canvas, #flight-hero, .flight-shutter {position: absolute; inset: 0; width: 100%; height: 100%;}
+#flight-hero {visibility: hidden; overflow: hidden; background: #070c13;}
+#flight-art {width: 100%; height: 100%; object-fit: cover; object-position: 56% center;}
+#flight-hero::after {content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg,#070b13 0%,#070b13c4 18%,transparent 52%),radial-gradient(ellipse at 50% 42%,transparent 35%,#03060dbe 100%);}
+#cinema[data-phase="hero"] #flight-hero {visibility: visible; animation: flight-open .45s ease-out both;}
+@keyframes flight-open {from{opacity:0;filter:brightness(.65);}to{opacity:1;filter:brightness(1);}}
+.flight-shutter {pointer-events: none; opacity: var(--occlusion,0); background:#05090e;}
+.flight-head,.flight-readout,.flight-nameplate {position: absolute; z-index: 1; left: clamp(20px,6vw,90px); color:#e1ebf7;}
+.flight-head {top: max(22px,env(safe-area-inset-top)); font: 11px/1.6 var(--hud); letter-spacing:.17em; display:grid; gap:6px;}
+.flight-head span {color:#a8b8cb;}
+.flight-head b {font-size:clamp(11px,1.55vw,16px);letter-spacing:.2em;}
+.flight-readout {bottom:9%; border-left:2px solid var(--flight-color); padding-left:13px; display:grid; gap:5px;
+  font: 11px/1.55 var(--hud); letter-spacing:.22em; text-shadow:0 1px 10px #000;}
+.flight-readout b {color:var(--flight-color); font-size:clamp(13px,2.5vw,22px);}
+#cinema[data-phase="hero"] .flight-readout {bottom:6%;}
+.flight-nameplate {bottom:16%; color:#fff0d3; text-shadow:0 2px 24px #03040b; max-width:88%;}
+.flight-nameplate p {display:inline-block; padding:4px 12px; border:1px solid #efcb798a; color:#ffda8d; font-size:12px; margin:0; background:#11131ac9;}
+.flight-nameplate h2 {font:italic clamp(43px,9vw,125px)/.96 Georgia,serif; margin:.13em 0 0; overflow-wrap:anywhere;}
+#skip {position:absolute; z-index:2; top:max(20px,env(safe-area-inset-top)); right:clamp(12px,4vw,60px); min-height:44px; background:#0b1420d9;}
+#preview {border-color:#a18350; color:#ffdc98;}
+#wish-sound {white-space:nowrap;}
+@media(max-width:740px){
+  .actions {display:grid; grid-template-columns:1fr 1fr;}
+  #preview,#wish-sound {grid-row:2; min-height:42px;}
+  #flight-art {position:absolute; top:14%; left:0; height:57%; object-fit:cover; object-position:50% 55%;
+    mask-image:linear-gradient(transparent,black 25%,black 74%,transparent);}
+  #flight-hero {background:radial-gradient(ellipse at 55% 42%,#1c2b39,#060b14 68%);}
+  #flight-hero::after {background:linear-gradient(0deg,#070b13 3%,transparent 53%);}
+  .flight-nameplate {bottom:19%;}
 }
 #records {
   max-height: 55vh;
@@ -543,24 +513,6 @@ dialog h2 {
 }
 [hidden] {
   display: none !important;
-}
-@keyframes meteor {
-  0% {
-    transform: translate(65vw, -50vh) rotate(-32deg) scale(0.22);
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-12vw, 19vh) rotate(-32deg) scale(1.4);
-    opacity: 1;
-  }
-}
-@keyframes sky {
-  to {
-    opacity: 0.44;
-  }
 }
 @keyframes card {
   from {

@@ -1,7 +1,8 @@
-"""Bundle the public Ship Wish page from explicit source inputs (stdlib only)."""
+"""Bundle the Ship Wish page from explicit source inputs and locked npm tools."""
 import argparse
 import base64
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,9 +31,17 @@ def build():
         f'@font-face{{font-family:"Noto Demo";src:url({font}) format("woff2");font-weight:100 900;font-display:swap}}')
     assets = {'fleet': fleet, 'pickupIds': pickups,
               'community': embed(ROOT / 'assets/community.webp', 'image/webp')}
-    runtime = 'const WishAssets = ' + literal(assets) + ';\n' + '\n'.join(
-        (SRC / name).read_text() for name in ('rules.js', 'storage.js', 'app.js'))
+    scene = subprocess.check_output(['node', '-e', '''
+        const {outputFiles} = require('esbuild').buildSync({ entryPoints:['src/dock-scene.js'],
+          bundle:true, minify:true, write:false, format:'iife', platform:'browser',
+          target:'es2020', legalComments:'inline', supported:{'template-literal':false} });
+        process.stdout.write(outputFiles[0].text);
+    '''], cwd=ROOT, text=True)
+    runtime = scene + '\nconst WishAssets = ' + literal(assets) + ';\n' + '\n'.join(
+        (SRC / name).read_text() for name in ('rules.js', 'storage.js', 'cinema.js', 'app.js'))
     license_text = '\n'.join(line.rstrip() for line in (FONT / 'NotoSansKR-OFL.txt').read_text().splitlines())
+    three_license = (ROOT / 'node_modules/three/LICENSE').read_text().strip()
+    license_text += '\n\nThree.js license\n' + three_license
     html = (SRC / 'index.html').read_text()
     for slot, content in {'STYLES': f'<style>\n{css}</style>', 'RUNTIME': f'<script>\n{runtime}</script>',
                           'LICENSE': f'<!-- Embedded Noto Sans KR license\n{license_text}\n-->'}.items():

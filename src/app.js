@@ -22,8 +22,7 @@
   const artUrl = (item) =>
     item.art ? "/studies/star-citizen/" + item.art : null;
   let active = limited.values().next().value;
-  let state = WishStorage.load(storage, items),
-    timer;
+  let state = WishStorage.load(storage, items);
   function update(next) {
     state = next;
     WishStorage.save(storage, state);
@@ -146,13 +145,14 @@
     img.loading = "lazy";
     return decoratePhoto(img);
   }
-  function draw(count) {
+  function draw(count, preview = false) {
     if ($("modal").open) return;
-    const result = drawBatch(state, count, active);
+    const result = preview ? { drops: [active] } : drawBatch(state, count, active);
     if (!result) return;
     const { drops } = result;
-    update(result.state);
+    if (!preview) update(result.state);
     let best = 3;
+    const lead = drops.includes(active) ? active : drops.reduce((a,b) => items[a].tier >= items[b].tier ? a : b);
     $("results").replaceChildren(
       ...drops.map((id, i) => {
         const item = items[id];
@@ -185,7 +185,8 @@
         return el;
       }),
     );
-    $("joke").textContent = drops.includes(active)
+    $("result-title").textContent = preview ? "연출 체험 · 티켓 차감 없음" : "기원 결과";
+    $("joke").textContent = preview ? "체험 결과는 기록되지 않음" : drops.includes(active)
       ? "한정 픽업 신호 포착!"
       : drops.some((id) => items[id].kind === "ground")
         ? "함선은 몰라도 주차는 가능."
@@ -196,18 +197,12 @@
       return;
     }
     $("reveal").hidden = true;
-    $("cinema").hidden = false;
     $("modal").classList.add("cinematic");
-    $("modal").style.setProperty(
-      "--trail",
-      best === 5 ? "#ffbd61" : best === 4 ? "#d39bff" : "#7ec9ff",
-    );
-    $("skip").focus();
-    timer = setTimeout(reveal, 1230);
+    WishCinema.play({ tier: best, color: colors[best], name: items[lead].name,
+      art: artUrl(items[lead]), featured: lead === active, preview, finish: reveal });
   }
   function reveal() {
-    clearTimeout(timer);
-    $("cinema").hidden = true;
+    WishCinema.stop();
     $("modal").classList.remove("cinematic");
     $("reveal").hidden = false;
     $("result-title").focus();
@@ -239,6 +234,7 @@
   $("one").onclick = () => draw(1);
   $("ten").onclick = () => draw(10);
   $("skip").onclick = reveal;
+  $("preview").onclick = () => draw(1, true);
   $("done").onclick = () => $("modal").close();
   $("modal").addEventListener("cancel", (event) => {
     if (!$("cinema").hidden) {
@@ -288,6 +284,6 @@
   initFleet();
   renderOdds();
   scatter(document.querySelector(".scene"), 155);
-  scatter(document.querySelector(".warp"), 100);
+
   paint();
 })();

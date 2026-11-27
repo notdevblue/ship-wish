@@ -69,6 +69,8 @@
           ><button type="button" id="history" class="quiet">뽑기 기록</button>
         </nav>
         <div class="actions">
+          <button type="button" class="quiet" id="preview">5★ 연출 체험</button>
+          <button type="button" class="quiet" id="wish-sound" aria-pressed="true">사운드 ON</button>
           <button type="button" class="draw" id="one">
             기원 1회 <strong>◆ ×1</strong></button
           ><button type="button" class="draw primary" id="ten">
@@ -87,11 +89,17 @@
         Citizen® © Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.
       </p>
     </main>
-    <dialog id="modal" aria-labelledby="result-title">
+    <dialog id="modal" aria-label="함선 기원">
       <div id="cinema" hidden>
-        <div class="warp" aria-hidden="true"></div>
-        <div id="warp-caption">JUMP SIGNAL ACQUIRED</div>
-        <button type="button" id="skip" class="quiet">건너뛰기 ⏩</button>
+        <canvas id="dock-canvas" aria-hidden="true"></canvas>
+        <div id="flight-hero">
+          <img id="flight-art" alt="" />
+          <div class="flight-nameplate"><p id="flight-class"></p><h2 id="flight-name"></h2></div>
+        </div>
+        <div class="flight-shutter" aria-hidden="true"></div>
+        <header class="flight-head"><span id="flight-source"></span><b>ORBITAL TRANSFER</b></header>
+        <div class="flight-readout"><b id="flight-stars"></b><span id="flight-status"></span></div>
+        <button type="button" id="skip" class="quiet">건너뛰기 ›</button>
       </div>
       <section id="reveal" hidden>
         <div class="eyebrow">CARGO MANIFEST / ACQUIRED</div>
