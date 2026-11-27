@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FONT = HERE.parent / 'eva-experiments' / 'assets'
+FONT = HERE.parents[1] / 'eva-experiments' / 'assets'
 ASSETS = HERE / 'art'
 BOXES = {
     'idris': (408, 78, 762, 279),

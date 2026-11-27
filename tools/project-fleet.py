@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 STUDY = HERE.parents[1] / 'studies/star-citizen'
 GROUND = {215,218,271,240,272,143,229,111,112,137,131,136,132,281,134,135,138,145,147}
 
@@ -62,5 +62,5 @@ if __name__ == '__main__':
     assert totals=={len(rows)}
     result=project(rows)
     output=dict(date=a.date,source='https://api.star-citizen.wiki/ship-matrix/vehicles',rows=result)
-    (HERE/'fleet.json').write_text(json.dumps(output,ensure_ascii=False,separators=(',',':'))+'\n')
+    (HERE/'data/fleet.json').write_text(json.dumps(output,ensure_ascii=False,separators=(',',':'))+'\n')
     print(Counter((r['status'],r['kind']) for r in result), 'art',sum(r['art'] is not None for r in result), 'unpriced',sum(r['price'] is None for r in result))

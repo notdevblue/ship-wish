@@ -2,7 +2,12 @@
 
 ## 웹판 / Fleet Index
 
-`python3 build-fleet.py` → `fleet-wish.html`. 공개 경로는 `/ship-wish/`, 이미지 URL은 같은 사이트의 기존 `/studies/star-citizen/assets/display/`만 사용한다. 예전 `ship-wish.html`은 오프라인 초판으로 독립 유지한다.
+`python3 tools/build.py` → `fleet-wish.html`. 포트폴리오 퍼블리셔와 공개 주소 `/ship-wish/`는 그대로다. 빌드 산출물은 직접 수정하지 않는다.
+
+- `src/`: `index.html`·`styles.css`·`app.js`가 화면과 연출을 담당한다. `rules.js`가 추첨과 상태 전이를, `storage.js`가 저장과 마이그레이션을 담당한다. 화면의 두 확률표는 규칙 모듈 값을 공유한다.
+- `data/`, `assets/`: 함선 스냅샷, 픽업 ID, 커뮤니티 로고. 함선 이미지는 기존 `/studies/star-citizen/assets/display/`를 사용한다.
+- `tools/`: 원본 데이터 가공과 공개판 빌드. `tests/`: `python3 tests/build.test.py`, `node --test tests/rules.cjs`, `node tests/browser.cjs URL` (Playwright 필요).
+- `legacy/`: 오프라인 초판 소스와 산출물. 공개판 빌드의 입력이 아니다.
 
 2026-11-27 [Star Citizen Wiki Ship Matrix](https://api.star-citizen.wiki/ship-matrix/vehicles) 공개 API 3개 페이지(100, 100, 67)에서 267개 ID를 대조했다. 플라이트 레디 238 / 컨셉 29는 매트릭스 표기이며, 실제 게임의 플레이 검증이나 구매 가능 여부를 뜻하지 않는다. 도감에는 지상차량과 장비도 포함된다. 비차량 장비(비컨) 두 건은 도감 전용. 공개 승인된 연구용 표시 이미지 256개를 RSI ID 기준으로 재사용한다. 매핑되지 않은 11개는 다른 모델 이미지로 대체하지 않는다. [RSI 팬 사이트 안내](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ)에 따라 비공식 고지 및 이미지 출처 표식을 넣었다.
 
@@ -10,7 +15,7 @@
 
 ## 오프라인 초판
 
-`ship-wish.html`을 브라우저에서 열면 오프라인에서 작동한다. 계정·결제·게임 연동 없음.
+`legacy/ship-wish.html`을 브라우저에서 열면 오프라인에서 작동한다. 계정·결제·게임 연동 없음.
 
 | 첨부 이미지 (850×464)에서 관찰 | 응용 | 렌더 검증 |
 |---|---|---|
