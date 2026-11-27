@@ -1,5 +1,15 @@
 # 함선 기원 — 비공식 팬 데모
 
+## 웹판 / Fleet Index
+
+`python3 build-fleet.py` → `fleet-wish.html`. 공개 경로는 `/ship-wish/`, 이미지 URL은 같은 사이트의 기존 `/studies/star-citizen/assets/display/`만 사용한다. 예전 `ship-wish.html`은 오프라인 초판으로 독립 유지한다.
+
+2026-11-27 [Star Citizen Wiki Ship Matrix](https://api.star-citizen.wiki/ship-matrix/vehicles) 공개 API 3개 페이지(100, 100, 67)에서 267개 ID를 대조했다. 플라이트 레디 238 / 컨셉 29는 매트릭스 표기이며, 실제 게임의 플레이 검증이나 구매 가능 여부를 뜻하지 않는다. 도감에는 지상차량과 장비도 포함된다. 비차량 장비(비컨) 두 건은 도감 전용. 공개 승인된 연구용 표시 이미지 256개를 RSI ID 기준으로 재사용한다. 매핑되지 않은 11개는 다른 모델 이미지로 대체하지 않는다. [RSI 팬 사이트 안내](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ)에 따라 비공식 고지 및 이미지 출처 표식을 넣었다.
+
+가격은 Wiki 매트릭스의 USD MSRP(세금·할인·재고·현행 결제 가격 아님). 3★ <$100, 4★ $100–299, 5★ ≥$300, MSRP 누락 9건은 미분류. 두 배너에 서로 겹치지 않는 함선·차량 풀과 별도 천장을 적용한다. 후원이나 실제 구매는 없다. `fleet-data.py --date YYYY-MM-DD PAGE1 PAGE2 PAGE3`로 보유 스냅샷을 갱신할 수 있다. 웹 요청 시 외부 가격 API를 읽지 않는다.
+
+## 오프라인 초판
+
 `ship-wish.html`을 브라우저에서 열면 오프라인에서 작동한다. 계정·결제·게임 연동 없음.
 
 | 첨부 이미지 (850×464)에서 관찰 | 응용 | 렌더 검증 |
