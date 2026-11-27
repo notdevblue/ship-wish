@@ -1,8 +1,7 @@
-"""Bundle the Ship Wish page from explicit source inputs and locked npm tools."""
+"""Bundle the Ship Wish page from explicit source inputs."""
 import argparse
 import base64
 import json
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,20 +27,18 @@ def build():
         raise ValueError('Every pickup needs a matching ship and image')
     font = embed(FONT / 'NotoSansKR.woff2', 'font/woff2')
     css = (SRC / 'styles.css').read_text().replace('/* FONT */',
-        f'@font-face{{font-family:"Noto Demo";src:url({font}) format("woff2");font-weight:100 900;font-display:swap}}')
-    assets = {'fleet': fleet, 'pickupIds': pickups,
+        f'@font-face{{font-family:DockKR;src:url({font}) format("woff2");font-weight:100 900;font-display:swap}}')
+    # Newly catalogued hulls without a film can still use the dock and their original plate.
+    orbit_ids = sorted(int(path.name.split('-')[1]) for path in
+                       (ROOT / 'assets/draw').glob('ship-*-orbit-wide.mp4'))
+    assets = {'fleet': fleet, 'pickupIds': pickups, 'orbitIds': orbit_ids,
               'community': embed(ROOT / 'assets/community.webp', 'image/webp')}
-    scene = subprocess.check_output(['node', '-e', '''
-        const {outputFiles} = require('esbuild').buildSync({ entryPoints:['src/dock-scene.js'],
-          bundle:true, minify:true, write:false, format:'iife', platform:'browser',
-          target:'es2020', legalComments:'inline', supported:{'template-literal':false} });
-        process.stdout.write(outputFiles[0].text);
-    '''], cwd=ROOT, text=True)
-    runtime = scene + '\nconst WishAssets = ' + literal(assets) + ';\n' + '\n'.join(
-        (SRC / name).read_text() for name in ('rules.js', 'storage.js', 'cinema.js', 'app.js'))
+    css += '\n' + '\n'.join((SRC / name).read_text() for name in ('theatre.css', 'panels.css'))
+    scripts = ('rules.js', 'storage.js', 'draw-media.js', 'draw-audio.js', 'draw-coupler-layout.js', 'draw-coupler.js', 'draw-gate.js',
+               'fleet-index.js', 'app.js', 'draw.js')
+    runtime = 'const WishAssets = ' + literal(assets) + ';\n' + '\n'.join(
+        (SRC / name).read_text() for name in scripts)
     license_text = '\n'.join(line.rstrip() for line in (FONT / 'NotoSansKR-OFL.txt').read_text().splitlines())
-    three_license = (ROOT / 'node_modules/three/LICENSE').read_text().strip()
-    license_text += '\n\nThree.js license\n' + three_license
     html = (SRC / 'index.html').read_text()
     for slot, content in {'STYLES': f'<style>\n{css}</style>', 'RUNTIME': f'<script>\n{runtime}</script>',
                           'LICENSE': f'<!-- Embedded Noto Sans KR license\n{license_text}\n-->'}.items():

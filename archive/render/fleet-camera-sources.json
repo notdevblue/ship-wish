@@ -1,0 +1,2484 @@
+{
+  "note": "Original fan-made camera moves over CIG artwork, with separate portrait composition. Every photograph and matching variant is keyed to a ship ID. Original direct CIG media files are recorded for 59 ships. The Liberator is pinned to its historical CIG Pledge Store plate, whose match is recorded separately.",
+  "fps": 24,
+  "entryFrames": 96,
+  "orbitFrames": 96,
+  "loopSeconds": 4,
+  "timelineFrames": {
+    "doorMoves": 19,
+    "fullAperture": 37,
+    "passColumn": 52,
+    "transitionToMacro": 54,
+    "fullMacro": 59,
+    "wide": 94,
+    "name": 117
+  },
+  "cameraCoordinates": "Coordinates refer to the uncropped source artwork with y increasing downwards. The first orbit frame is also the poster. Camera position and depth vary along a periodic path. Portrait framing adds a defocused environment around the hull.",
+  "environment": "inspection-bay.blend, two physical cameras and trolley animation",
+  "sourceRegistry": "https://robertsspaceindustries.com/ship-matrix/index",
+  "rows": [
+    {
+      "id": 141,
+      "ship": "600i Explorer",
+      "source": "https://media.robertsspaceindustries.com/nsl0zel8gmfxl/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/600i/600i-Explorer",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-141.jpg",
+      "sha256": "59a6a09831f3f1483b1c1590305209ceb3e3d1cf5976d53188f0b655e58f5fff",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.54,
+          0.53
+        ],
+        "hullSpanX": 0.58,
+        "macroCenter": [
+          0.59,
+          0.54
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.327769,
+          "macroEndViewportWidth": 0.399878,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.183198,
+          "macroEndViewportWidth": 0.223501,
+          "wideViewportWidth": 0.6032,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 140,
+      "ship": "600i Touring",
+      "source": "https://media.robertsspaceindustries.com/68f2og2gz2mdq/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/600i/600i-Touring",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-140.jpg",
+      "sha256": "0e0f488952b3a3146c2a2f071926314d3dc983298da2e13caa02d3024d0546fb",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.44,
+          0.43
+        ],
+        "hullSpanX": 0.55,
+        "macroCenter": [
+          0.42,
+          0.46
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.324027,
+          "macroEndViewportWidth": 0.395313,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.181106,
+          "macroEndViewportWidth": 0.220949,
+          "wideViewportWidth": 0.572,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 164,
+      "ship": "A2 Hercules",
+      "source": "https://media.robertsspaceindustries.com/a14ekvttpyy6w/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/crusader-starlifter/A2-Hercules",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-164.jpg",
+      "sha256": "4811e3c50b3b265e632c70eb952e75cb8f5a506dcb0706521d9674f2a0f08489",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.54,
+          0.55
+        ],
+        "hullSpanX": 0.83,
+        "macroCenter": [
+          0.55,
+          0.49
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.358954,
+          "macroEndViewportWidth": 0.437924,
+          "wideViewportWidth": 0.9794,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.200628,
+          "macroEndViewportWidth": 0.244766,
+          "wideViewportWidth": 0.8632,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 202,
+      "ship": "Argo Mole Carbon Edition",
+      "source": "https://media.robertsspaceindustries.com/ugpy6i9pbgbax/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/argo-mole/Argo-Mole-Carbon-Edition",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-202.jpg",
+      "sha256": "e7c6b1d7ef31e839ec721b0236bc32e5d2c72fe4e8f5a6569dc0ca1f374e07da",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.48,
+          0.49
+        ],
+        "hullSpanX": 0.74,
+        "macroCenter": [
+          0.67,
+          0.34
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.347728,
+          "macroEndViewportWidth": 0.424228,
+          "wideViewportWidth": 0.8732,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.194353,
+          "macroEndViewportWidth": 0.23711,
+          "wideViewportWidth": 0.7696,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 203,
+      "ship": "Argo Mole Talus Edition",
+      "source": "https://media.robertsspaceindustries.com/ghac95q2ncobp/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/argo-mole/Argo-Mole-Talus-Edition",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-203.jpg",
+      "sha256": "215cd346f14482776e2e656cc2b632fabc74585d2f409d3d939dea802b3b62a4",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.49
+        ],
+        "hullSpanX": 0.74,
+        "macroCenter": [
+          0.61,
+          0.44
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.347728,
+          "macroEndViewportWidth": 0.424228,
+          "wideViewportWidth": 0.8732,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.194353,
+          "macroEndViewportWidth": 0.23711,
+          "wideViewportWidth": 0.7696,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 260,
+      "ship": "Arrastra",
+      "source": "https://media.robertsspaceindustries.com/s77g3dj3gwes9/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/arrastra/Arrastra",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-260.jpg",
+      "sha256": "5452146a1539be1769fab9b8ab69e0062b279e59ef2f949811afac6063c2b453",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.62,
+          0.49
+        ],
+        "hullSpanX": 0.49,
+        "macroCenter": [
+          0.62,
+          0.5
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.316543,
+          "macroEndViewportWidth": 0.386182,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.176923,
+          "macroEndViewportWidth": 0.215846,
+          "wideViewportWidth": 0.5096,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 299,
+      "ship": "Asgard",
+      "source": "https://media.robertsspaceindustries.com/hojtsnh3dom15/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/anvil-asgard/Asgard",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-299.jpg",
+      "sha256": "c0623c9e0673915cc945d3fbac0f67b8cfd4bfe20c80c281106891d37773efd2",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.58,
+          0.54
+        ],
+        "hullSpanX": 0.44,
+        "macroCenter": [
+          0.59,
+          0.54
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.310306,
+          "macroEndViewportWidth": 0.378573,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.173437,
+          "macroEndViewportWidth": 0.211593,
+          "wideViewportWidth": 0.4576,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 162,
+      "ship": "C2 Hercules",
+      "source": "https://media.robertsspaceindustries.com/y9nxh2pyic772/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/crusader-starlifter/C2-Hercules",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-162.jpg",
+      "sha256": "266de2de5c8c198cb13fc853cb05f8be4241aec5267a11b7140d8e482189708e",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.48
+        ],
+        "hullSpanX": 0.78,
+        "macroCenter": [
+          0.748,
+          0.535
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.261011,
+          "macroEndViewportWidth": 0.318433,
+          "wideViewportWidth": 0.9204,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.145885,
+          "macroEndViewportWidth": 0.177979,
+          "wideViewportWidth": 0.8112,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 62,
+      "ship": "Carrack",
+      "source": "https://media.robertsspaceindustries.com/bau5bdotm8te8/source.png",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/carrack/Carrack",
+      "plate": "studies/star-citizen/assets/display/ships-img-26.jpg",
+      "sha256": "b39eb63ad9085bfd4eaf65617085e42237e6b779b3c12ac56af7acbd53cd7426",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.53
+        ],
+        "hullSpanX": 0.77,
+        "macroCenter": [
+          0.38,
+          0.53
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.35147,
+          "macroEndViewportWidth": 0.428793,
+          "wideViewportWidth": 0.9086,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.196444,
+          "macroEndViewportWidth": 0.239662,
+          "wideViewportWidth": 0.8008,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 206,
+      "ship": "Carrack Expedition",
+      "source": "https://media.robertsspaceindustries.com/gpfapokelyewn/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/carrack/Carrack-Expedition",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-206.jpg",
+      "sha256": "7faf327438821c532e94768530b5f8a273dd5233aa76c87f290b31012a6f2050",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.52
+        ],
+        "hullSpanX": 0.72,
+        "macroCenter": [
+          0.725,
+          0.495
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.255472,
+          "macroEndViewportWidth": 0.311676,
+          "wideViewportWidth": 0.8496,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.142789,
+          "macroEndViewportWidth": 0.174203,
+          "wideViewportWidth": 0.7488,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 205,
+      "ship": "Carrack Expedition w/C8X",
+      "source": "https://media.robertsspaceindustries.com/1k5nfi962y4pp/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/carrack/Carrack-Expedition-W-C8X",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-205.jpg",
+      "sha256": "3354088259467c6875a3aa6360f6bc35b0e940624723b3e7d59636f754916e38",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.54,
+          0.49
+        ],
+        "hullSpanX": 0.78,
+        "macroCenter": [
+          0.78,
+          0.645
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.261011,
+          "macroEndViewportWidth": 0.318433,
+          "wideViewportWidth": 0.9204,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.145885,
+          "macroEndViewportWidth": 0.177979,
+          "wideViewportWidth": 0.8112,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 204,
+      "ship": "Carrack w/C8X",
+      "source": "https://media.robertsspaceindustries.com/twlkwwqy2mmk2/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/carrack/Carrack-W-C8X",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-204.jpg",
+      "sha256": "24e3bece97668ac207433aae456bdba352c2ef594c6624383bdc95aa8f23f985",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.51,
+          0.53
+        ],
+        "hullSpanX": 0.85,
+        "macroCenter": [
+          0.49,
+          0.61
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.361449,
+          "macroEndViewportWidth": 0.440968,
+          "wideViewportWidth": 0.985,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.202022,
+          "macroEndViewportWidth": 0.246467,
+          "wideViewportWidth": 0.88,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 24,
+      "ship": "Caterpillar",
+      "source": "https://media.robertsspaceindustries.com/0ffxba4wywl0j/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/drake-caterpillar/Caterpillar",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-24.jpg",
+      "sha256": "d5b0d36bdf68e10cd008b2227b509e54e7fdeea216520077c2fadcaddedbee6c",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.55
+        ],
+        "hullSpanX": 0.74,
+        "macroCenter": [
+          0.73,
+          0.34
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.257318,
+          "macroEndViewportWidth": 0.313928,
+          "wideViewportWidth": 0.8732,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.143821,
+          "macroEndViewportWidth": 0.175462,
+          "wideViewportWidth": 0.7696,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 194,
+      "ship": "Caterpillar Best In Show Edition 2949",
+      "source": "https://media.robertsspaceindustries.com/1r1vf9peutpr0/source.jpg",
+      "reference": null,
+      "plate": "studies/star-citizen/assets/display/ship-edition-rsi-194.jpg",
+      "sha256": "17b3f1637ff9d832b5fc660e4ea5d0534aba378b8d4b1ce5b8f8df64c5edc690",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.49
+        ],
+        "hullSpanX": 0.66,
+        "macroCenter": [
+          0.38,
+          0.454
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.249934,
+          "macroEndViewportWidth": 0.304919,
+          "wideViewportWidth": 0.7788,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.139694,
+          "macroEndViewportWidth": 0.170426,
+          "wideViewportWidth": 0.6864,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 125,
+      "ship": "Caterpillar Pirate Edition",
+      "source": "https://robertsspaceindustries.com/media/pfcqs9q0t4mwqr/source/Pirate_Caterpillar.jpg",
+      "reference": null,
+      "plate": "studies/star-citizen/assets/display/ship-edition-rsi-125.jpg",
+      "sha256": "8927f8a51501075edb0fe42e0e615b904eb1b120eece182282cd2ffcc307971b",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.5
+        ],
+        "hullSpanX": 0.83,
+        "macroCenter": [
+          0.52,
+          0.4
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.358954,
+          "macroEndViewportWidth": 0.437924,
+          "wideViewportWidth": 0.9794,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.200628,
+          "macroEndViewportWidth": 0.244766,
+          "wideViewportWidth": 0.8632,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 47,
+      "ship": "Constellation Mk IV Aquila",
+      "source": "https://media.robertsspaceindustries.com/u1qyvf0i8m0gv/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/rsi-constellation/Constellation-Mk-IV-Aquila",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-47.jpg",
+      "sha256": "0e293ff5d5696830ca81bc13640287c8a3494ee2a8c78052c0ffbecb2df12c90",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.51
+        ],
+        "hullSpanX": 0.81,
+        "macroCenter": [
+          0.43,
+          0.51
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.356459,
+          "macroEndViewportWidth": 0.43488,
+          "wideViewportWidth": 0.9558,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.199233,
+          "macroEndViewportWidth": 0.243065,
+          "wideViewportWidth": 0.8424,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 49,
+      "ship": "Constellation Mk IV Phoenix",
+      "source": "https://media.robertsspaceindustries.com/jkyny550a90um/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/rsi-constellation/Constellation-Mk-IV-Phoenix",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-49.jpg",
+      "sha256": "4b5142950da51aff359f7bb3615c7dbae6c0a79cbe12a8c1c4f9fcf6cf0eeced",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.48,
+          0.5
+        ],
+        "hullSpanX": 0.76,
+        "macroCenter": [
+          0.44,
+          0.49
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.350222,
+          "macroEndViewportWidth": 0.427271,
+          "wideViewportWidth": 0.8968,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.195747,
+          "macroEndViewportWidth": 0.238812,
+          "wideViewportWidth": 0.7904,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 325,
+      "ship": "Constellation Mk V Centaurus",
+      "source": "https://media.robertsspaceindustries.com/2vugvo1bdkvxl/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/constellation-mk-v/Constellation-Mk-V-Centaurus",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-325.jpg",
+      "sha256": "22106a406e9a2fbf15eaa9f5157dfce202134a58b9392a761c973ab73fc6e6f3",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.45
+        ],
+        "hullSpanX": 0.64,
+        "macroCenter": [
+          0.58,
+          0.47
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.335254,
+          "macroEndViewportWidth": 0.409009,
+          "wideViewportWidth": 0.7552,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.187381,
+          "macroEndViewportWidth": 0.228605,
+          "wideViewportWidth": 0.6656,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 156,
+      "ship": "Constellation Phoenix Emerald",
+      "source": "https://robertsspaceindustries.com/media/kkakjxny421xfr/source/Connie_Emerald.jpg",
+      "reference": null,
+      "plate": "studies/star-citizen/assets/display/ship-edition-rsi-156.jpg",
+      "sha256": "dfebff1e4f314d00361f5040a88ed5f243b34a2c4080de61397ca13221f5d681",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.49
+        ],
+        "hullSpanX": 0.85,
+        "macroCenter": [
+          0.46,
+          0.51
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.361449,
+          "macroEndViewportWidth": 0.440968,
+          "wideViewportWidth": 0.985,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.202022,
+          "macroEndViewportWidth": 0.246467,
+          "wideViewportWidth": 0.88,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 103,
+      "ship": "Crucible",
+      "source": "https://media.robertsspaceindustries.com/q81gvelwf2usv/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/crucible/Crucible",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-103.jpg",
+      "sha256": "94cd4358a7fabce1f968772b665980a117e874826cb793c0b79126ee0084f1ff",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.51,
+          0.53
+        ],
+        "hullSpanX": 0.52,
+        "macroCenter": [
+          0.57,
+          0.46
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.320285,
+          "macroEndViewportWidth": 0.390747,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.179014,
+          "macroEndViewportWidth": 0.218398,
+          "wideViewportWidth": 0.5408,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 130,
+      "ship": "Eclipse",
+      "source": "https://media.robertsspaceindustries.com/ej552bji5plg4/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/eclipse/Eclipse",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-130.jpg",
+      "sha256": "d6f14925d31585d473f885abc46502675a4679a49518f44ca2e188fba5907971",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.47
+        ],
+        "hullSpanX": 0.83,
+        "macroCenter": [
+          0.43,
+          0.41
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.358954,
+          "macroEndViewportWidth": 0.437924,
+          "wideViewportWidth": 0.9794,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.200628,
+          "macroEndViewportWidth": 0.244766,
+          "wideViewportWidth": 0.8632,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 97,
+      "ship": "Endeavor",
+      "source": "https://media.robertsspaceindustries.com/ymfdp7ow9lm5c/source.jpeg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/misc-endeavor/Endeavor",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-97.jpg",
+      "sha256": "dd70f5228e90217bc73919e3c3e4224f7b1607d24979f333791dac8ca56b14d2",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.44
+        ],
+        "hullSpanX": 0.86,
+        "macroCenter": [
+          0.48,
+          0.51
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.362696,
+          "macroEndViewportWidth": 0.44249,
+          "wideViewportWidth": 0.985,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.202719,
+          "macroEndViewportWidth": 0.247317,
+          "wideViewportWidth": 0.88,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 244,
+      "ship": "Galaxy",
+      "source": "https://media.robertsspaceindustries.com/b2bx2kl8ewqej/source.jpg",
+      "reference": "https://robertsspaceindustries.com/en/comm-link/transmission/18836-RSI-Galaxy",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-244.jpg",
+      "sha256": "876c4a1d3977a9da85318df5563a202c3cbc21f698c841ac7cde3e49c8f2535f",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.5
+        ],
+        "hullSpanX": 0.73,
+        "macroCenter": [
+          0.61,
+          0.45
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.34648,
+          "macroEndViewportWidth": 0.422706,
+          "wideViewportWidth": 0.8614,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.193656,
+          "macroEndViewportWidth": 0.23626,
+          "wideViewportWidth": 0.7592,
+          "trackingDirectionX": -1
+        }
+      },
+      "sourceMatch": "Historical original CIG painting from the direct CIG media file, verified against the pinned art. The current replacement in Ship Matrix is different."
+    },
+    {
+      "id": 91,
+      "ship": "Genesis",
+      "source": "https://media.robertsspaceindustries.com/gpdjd9p1jnxj4/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/starliner/Genesis",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-91.jpg",
+      "sha256": "26501bf908a31c4b853a930f2617b03b65df7dd4b2c06ed03bf6f9e3f76e9d21",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.5
+        ],
+        "hullSpanX": 0.77,
+        "macroCenter": [
+          0.339,
+          0.561
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.260088,
+          "macroEndViewportWidth": 0.317307,
+          "wideViewportWidth": 0.9086,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.145369,
+          "macroEndViewportWidth": 0.17735,
+          "wideViewportWidth": 0.8008,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 93,
+      "ship": "Glaive",
+      "source": "https://media.robertsspaceindustries.com/msy0lud5dd4eg/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/esperia-glaive/Glaive",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-93.jpg",
+      "sha256": "a2013f9f9233d8d69863cd1b618c4f1b204efb48ab79218cecef80ab0a3e7a0e",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.46
+        ],
+        "hullSpanX": 0.76,
+        "macroCenter": [
+          0.55,
+          0.39
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.350222,
+          "macroEndViewportWidth": 0.427271,
+          "wideViewportWidth": 0.8968,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.195747,
+          "macroEndViewportWidth": 0.238812,
+          "wideViewportWidth": 0.7904,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 151,
+      "ship": "Hammerhead",
+      "source": "https://media.robertsspaceindustries.com/zuxffe2ckazbk/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/hammerhead/Hammerhead",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-151.jpg",
+      "sha256": "dd5a7f4ba62b066230d96cdba9ec452e2c1a33e46fb32a061d2fc608b90fa278",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.54,
+          0.5
+        ],
+        "hullSpanX": 0.75,
+        "macroCenter": [
+          0.42,
+          0.6
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.348975,
+          "macroEndViewportWidth": 0.425749,
+          "wideViewportWidth": 0.885,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.19505,
+          "macroEndViewportWidth": 0.237961,
+          "wideViewportWidth": 0.78,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 195,
+      "ship": "Hammerhead Best In Show Edition 2949",
+      "source": "https://media.robertsspaceindustries.com/tmuyqtlpfh64d/source.jpg",
+      "reference": null,
+      "plate": "studies/star-citizen/assets/display/ship-edition-rsi-195.jpg",
+      "sha256": "24152380110ed98d57900e7e63b24e005560e6d6f3f80b12223efeb0e7ef0a04",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.51,
+          0.5
+        ],
+        "hullSpanX": 0.47,
+        "macroCenter": [
+          0.52,
+          0.42
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.314048,
+          "macroEndViewportWidth": 0.383138,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.175528,
+          "macroEndViewportWidth": 0.214145,
+          "wideViewportWidth": 0.4888,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 41,
+      "ship": "Hull C",
+      "source": "https://media.robertsspaceindustries.com/0qokljtlegt4r/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/hull/Hull-C",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-41.jpg",
+      "sha256": "c6b1e0722ac8d58005108800456f6dd887a36cf8b1a860667fd5eabca6093bcb",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.56
+        ],
+        "hullSpanX": 0.76,
+        "macroCenter": [
+          0.52,
+          0.58
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.350222,
+          "macroEndViewportWidth": 0.427271,
+          "wideViewportWidth": 0.8968,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.195747,
+          "macroEndViewportWidth": 0.238812,
+          "wideViewportWidth": 0.7904,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 86,
+      "ship": "Hull D",
+      "source": "https://media.robertsspaceindustries.com/1j6650dnbblli/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/hull/Hull-D",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-86.jpg",
+      "sha256": "2899652d92a92980753b690f518e88645cdb3e5f2c08273dddba92091f845807",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.52
+        ],
+        "hullSpanX": 0.82,
+        "macroCenter": [
+          0.49,
+          0.49
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.357707,
+          "macroEndViewportWidth": 0.436402,
+          "wideViewportWidth": 0.9676,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.19993,
+          "macroEndViewportWidth": 0.243915,
+          "wideViewportWidth": 0.8528,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 87,
+      "ship": "Hull E",
+      "source": "https://media.robertsspaceindustries.com/k6fla3wync6cr/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/hull/Hull-E",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-87.jpg",
+      "sha256": "dd75023e3b0733ce0d98cbd3d2dd8d07eb0539b8904b39a6c741ade42e48a2a3",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.51
+        ],
+        "hullSpanX": 0.59,
+        "macroCenter": [
+          0.46,
+          0.55
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.329017,
+          "macroEndViewportWidth": 0.4014,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.183895,
+          "macroEndViewportWidth": 0.224352,
+          "wideViewportWidth": 0.6136,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 274,
+      "ship": "Ironclad",
+      "source": "https://media.robertsspaceindustries.com/g948zfjuiznu4/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/ironclad/Ironclad",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-274.jpg",
+      "sha256": "a4e817f7217f7dd5ffde42a67a305cd5a35f851da1f8af045a5a09438a350756",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.48,
+          0.54
+        ],
+        "hullSpanX": 0.46,
+        "macroCenter": [
+          0.49,
+          0.52
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.3128,
+          "macroEndViewportWidth": 0.381616,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.174831,
+          "macroEndViewportWidth": 0.213294,
+          "wideViewportWidth": 0.4784,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 275,
+      "ship": "Ironclad Assault",
+      "source": "https://media.robertsspaceindustries.com/llaw71tcvmgmy/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/ironclad/Ironclad-Assault",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-275.jpg",
+      "sha256": "86e2cd239acc7593f5049bd303d4b58a2d5e1c2eee888d090cca971e579aaa99",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.48,
+          0.48
+        ],
+        "hullSpanX": 0.65,
+        "macroCenter": [
+          0.52,
+          0.48
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.336501,
+          "macroEndViewportWidth": 0.410531,
+          "wideViewportWidth": 0.767,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.188078,
+          "macroEndViewportWidth": 0.229455,
+          "wideViewportWidth": 0.676,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 224,
+      "ship": "Liberator",
+      "source": null,
+      "reference": "https://robertsspaceindustries.com/en/comm-link/transmission/18353-Anvil-Liberator",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-224.jpg",
+      "sha256": "7e40e202a48ea376beacba8963fb8a21be17f5d004b958cec26e589f107d4ef5",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.48,
+          0.59
+        ],
+        "hullSpanX": 0.79,
+        "macroCenter": [
+          0.38,
+          0.53
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.353965,
+          "macroEndViewportWidth": 0.431837,
+          "wideViewportWidth": 0.9322,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.197839,
+          "macroEndViewportWidth": 0.241363,
+          "wideViewportWidth": 0.8216,
+          "trackingDirectionX": -1
+        }
+      },
+      "sourceArchive": "https://starcitizen.tools/File:Liberator-concept-store_slideshow_large.png",
+      "sourceMatch": "Historical CIG Pledge Store concept painting credited to CIG, recorded 2021-10-10. Published original differs from current Ship Matrix. Registration correlation to archived photograph 0.9997; direct original media file URL not recovered."
+    },
+    {
+      "id": 163,
+      "ship": "M2 Hercules",
+      "source": "https://media.robertsspaceindustries.com/3s79isis6qti3/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/crusader-starlifter/M2-Hercules",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-163.jpg",
+      "sha256": "ad9bda43d8fe28d48398bc60ff7e12b8b1cc6d3cdd36cb7c815cc09fd6674d8b",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.45
+        ],
+        "hullSpanX": 0.65,
+        "macroCenter": [
+          0.53,
+          0.47
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.336501,
+          "macroEndViewportWidth": 0.410531,
+          "wideViewportWidth": 0.767,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.188078,
+          "macroEndViewportWidth": 0.229455,
+          "wideViewportWidth": 0.676,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 315,
+      "ship": "M80",
+      "source": "https://media.robertsspaceindustries.com/nledgsyyzmjov/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/m80/M80",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-315.jpg",
+      "sha256": "56a3141ce8b64c5cfaf609681b7fd2662c5c7430c9d93e0bc5ee0ab2a71179ef",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.53
+        ],
+        "hullSpanX": 0.62,
+        "macroCenter": [
+          0.52,
+          0.52
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.332759,
+          "macroEndViewportWidth": 0.405966,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.185986,
+          "macroEndViewportWidth": 0.226903,
+          "wideViewportWidth": 0.6448,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 36,
+      "ship": "Merchantman",
+      "source": "https://media.robertsspaceindustries.com/gmtme5pca7eis/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/merchantman/Merchantman",
+      "plate": "studies/star-citizen/assets/display/ships-img-16.jpg",
+      "sha256": "203083412d77b930c2f55be4d1cc65a28346fd774d01ac5869ac7f1d8c36b0c8",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.43
+        ],
+        "hullSpanX": 0.65,
+        "macroCenter": [
+          0.52,
+          0.44
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.336501,
+          "macroEndViewportWidth": 0.410531,
+          "wideViewportWidth": 0.767,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.188078,
+          "macroEndViewportWidth": 0.229455,
+          "wideViewportWidth": 0.676,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 201,
+      "ship": "MOLE",
+      "source": "https://media.robertsspaceindustries.com/wgai60tvwa3vs/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/argo-mole/MOLE",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-201.jpg",
+      "sha256": "36c354623adf111bfc2a94ee30247d44997241b02f818c66e9b0ee455138735b",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.48,
+          0.53
+        ],
+        "hullSpanX": 0.64,
+        "macroCenter": [
+          0.52,
+          0.46
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.335254,
+          "macroEndViewportWidth": 0.409009,
+          "wideViewportWidth": 0.7552,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.187381,
+          "macroEndViewportWidth": 0.228605,
+          "wideViewportWidth": 0.6656,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 311,
+      "ship": "MOTH",
+      "source": "https://media.robertsspaceindustries.com/e6qe6d6cyguo3/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/moth/MOTH",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-311.jpg",
+      "sha256": "2e5aef80b3114e99941d73fccc8b9fe9159883ef14df29b52b63083f65fb0061",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.49
+        ],
+        "hullSpanX": 0.67,
+        "macroCenter": [
+          0.6,
+          0.45
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.338996,
+          "macroEndViewportWidth": 0.413575,
+          "wideViewportWidth": 0.7906,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.189472,
+          "macroEndViewportWidth": 0.231156,
+          "wideViewportWidth": 0.6968,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 186,
+      "ship": "Nautilus",
+      "source": "https://media.robertsspaceindustries.com/c6t6mr400hgx6/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/aegis-nautilus/Nautilus",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-186.jpg",
+      "sha256": "f84dbe9cebb1840959de14db3928fdfd8f1deeecf38ea2267d21dd65f7c9e255",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.49
+        ],
+        "hullSpanX": 0.74,
+        "macroCenter": [
+          0.46,
+          0.46
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.347728,
+          "macroEndViewportWidth": 0.424228,
+          "wideViewportWidth": 0.8732,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.194353,
+          "macroEndViewportWidth": 0.23711,
+          "wideViewportWidth": 0.7696,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 187,
+      "ship": "Nautilus Solstice Edition",
+      "source": "https://robertsspaceindustries.com/media/odq6eby24dbp1r/source/AEGIS_Nautilus_Promo_PaintScheme_Concierge_PJ01-Min.png",
+      "reference": "https://robertsspaceindustries.com/en/comm-link/transmission/17203-Aegis-Nautilus",
+      "plate": "studies/star-citizen/assets/display/ship-edition-rsi-187.jpg",
+      "sha256": "9e9238a80a652e6a72af6ff79224c5005504031d73d46409c1fce178006e1c24",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.5
+        ],
+        "hullSpanX": 0.86,
+        "macroCenter": [
+          0.55,
+          0.52
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.362696,
+          "macroEndViewportWidth": 0.44249,
+          "wideViewportWidth": 0.985,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.202719,
+          "macroEndViewportWidth": 0.247317,
+          "wideViewportWidth": 0.88,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 227,
+      "ship": "Odyssey",
+      "source": "https://media.robertsspaceindustries.com/xpz8d5rv7fl2n/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/odyssey/Odyssey",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-227.jpg",
+      "sha256": "933a55166b1dd02b788d351611f7e99e80fda730d83caaae7c4122d46d6b8995",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.58
+        ],
+        "hullSpanX": 0.75,
+        "macroCenter": [
+          0.63,
+          0.53
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.348975,
+          "macroEndViewportWidth": 0.425749,
+          "wideViewportWidth": 0.885,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.19505,
+          "macroEndViewportWidth": 0.237961,
+          "wideViewportWidth": 0.78,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 71,
+      "ship": "Orion",
+      "source": "https://media.robertsspaceindustries.com/b3nwvt5ye3zj0/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/orion/Orion",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-71.jpg",
+      "sha256": "c0a3cebac5e2e8237327ab64b3ad9c33ce8a272b904a0f6754b87c5688b8cb60",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.52
+        ],
+        "hullSpanX": 0.75,
+        "macroCenter": [
+          0.38,
+          0.48
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.348975,
+          "macroEndViewportWidth": 0.425749,
+          "wideViewportWidth": 0.885,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.19505,
+          "macroEndViewportWidth": 0.237961,
+          "wideViewportWidth": 0.78,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 282,
+      "ship": "Paladin",
+      "source": "https://media.robertsspaceindustries.com/5hz1jf9dkrfhc/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/paladin/Paladin",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-282.jpg",
+      "sha256": "a0af5c89928b78a897744e6bfacba5656e64ecc973bcef34ffe6457a34d8b6e7",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.5
+        ],
+        "hullSpanX": 0.67,
+        "macroCenter": [
+          0.397,
+          0.368
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.250857,
+          "macroEndViewportWidth": 0.306045,
+          "wideViewportWidth": 0.7906,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.14021,
+          "macroEndViewportWidth": 0.171056,
+          "wideViewportWidth": 0.6968,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 217,
+      "ship": "Perseus",
+      "source": "https://media.robertsspaceindustries.com/1zli0ngsh3vk7/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/perseus/Perseus",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-217.jpg",
+      "sha256": "16d6cf48a4e198d10406be307cb8916e31749f2e1b40e40bdcdcbfca7c412ec7",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.52
+        ],
+        "hullSpanX": 0.65,
+        "macroCenter": [
+          0.49,
+          0.49
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.336501,
+          "macroEndViewportWidth": 0.410531,
+          "wideViewportWidth": 0.767,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.188078,
+          "macroEndViewportWidth": 0.229455,
+          "wideViewportWidth": 0.676,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 116,
+      "ship": "Polaris",
+      "source": "https://media.robertsspaceindustries.com/oe0wikh6g3ltm/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/polaris/Polaris",
+      "plate": "studies/star-citizen/assets/display/ships-img-25.jpg",
+      "sha256": "8ccae42e77f185c3d6f692b647f502b7072dda164362792075d5536540d2a42e",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.5
+        ],
+        "hullSpanX": 0.62,
+        "macroCenter": [
+          0.56,
+          0.54
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.332759,
+          "macroEndViewportWidth": 0.405966,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.185986,
+          "macroEndViewportWidth": 0.226903,
+          "wideViewportWidth": 0.6448,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 117,
+      "ship": "Prowler",
+      "source": "https://media.robertsspaceindustries.com/iaps0ps9oo83s/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/prowler/Prowler",
+      "plate": "studies/star-citizen/assets/display/ships-img-13.jpg",
+      "sha256": "0a5f62dd17f7a8bb9d12086819ae7a2882002f1550b526fd5f41c04c4b56e133",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.51
+        ],
+        "hullSpanX": 0.72,
+        "macroCenter": [
+          0.51,
+          0.47
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.345233,
+          "macroEndViewportWidth": 0.421184,
+          "wideViewportWidth": 0.8496,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.192958,
+          "macroEndViewportWidth": 0.235409,
+          "wideViewportWidth": 0.7488,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 300,
+      "ship": "Prowler Utility",
+      "source": "https://media.robertsspaceindustries.com/ixg2xt4sauv1x/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/prowler/Prowler-Utility",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-300.jpg",
+      "sha256": "09f727a9a3d7e38f576d227b88c0da1d6e13a246c106cd0b6710538c300d2f28",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.51,
+          0.53
+        ],
+        "hullSpanX": 0.63,
+        "macroCenter": [
+          0.54,
+          0.5
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.334006,
+          "macroEndViewportWidth": 0.407488,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.186684,
+          "macroEndViewportWidth": 0.227754,
+          "wideViewportWidth": 0.6552,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 222,
+      "ship": "Railen",
+      "source": "https://media.robertsspaceindustries.com/3hlrf4bj6k5r7/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/railen/Railen",
+      "plate": "studies/star-citizen/assets/display/ships-img-29.jpg",
+      "sha256": "50f673222f427ae4d540196985d682b09bb969dc48ef537b24cbcbd60a5d3596",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.49,
+          0.51
+        ],
+        "hullSpanX": 0.45,
+        "macroCenter": [
+          0.49,
+          0.52
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.311553,
+          "macroEndViewportWidth": 0.380095,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.174134,
+          "macroEndViewportWidth": 0.212443,
+          "wideViewportWidth": 0.468,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 51,
+      "ship": "Reclaimer",
+      "source": "https://media.robertsspaceindustries.com/6hwlvqlaqgvs4/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/reclaimer/Reclaimer",
+      "plate": "studies/star-citizen/assets/display/ships-img-27.jpg",
+      "sha256": "8a5b5747e14530f9e87c0e3baed6a7f6a815ea29f41b9e5d01b42935d7c9dd35",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.5
+        ],
+        "hullSpanX": 0.46,
+        "macroCenter": [
+          0.46,
+          0.51
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.3128,
+          "macroEndViewportWidth": 0.381616,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.174831,
+          "macroEndViewportWidth": 0.213294,
+          "wideViewportWidth": 0.4784,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 196,
+      "ship": "Reclaimer Best In Show Edition 2949",
+      "source": "https://media.robertsspaceindustries.com/81432ksmdzn30/source.jpg",
+      "reference": null,
+      "plate": "studies/star-citizen/assets/display/ship-edition-rsi-196.jpg",
+      "sha256": "5b508707224814aeb4da7c527e8456a67fea04e5d527b6ed720fabdbbf79830e",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.49
+        ],
+        "hullSpanX": 0.47,
+        "macroCenter": [
+          0.56,
+          0.48
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.314048,
+          "macroEndViewportWidth": 0.383138,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.175528,
+          "macroEndViewportWidth": 0.214145,
+          "wideViewportWidth": 0.4888,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 59,
+      "ship": "Redeemer",
+      "source": "https://media.robertsspaceindustries.com/fi748d6hqv9jj/source.jpeg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/redeemer/Redeemer",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-59.jpg",
+      "sha256": "c83e3a985407481a18282cb06a72422a6ce308d200e8f5ff8ba4b29f4b94d815",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.57,
+          0.53
+        ],
+        "hullSpanX": 0.64,
+        "macroCenter": [
+          0.59,
+          0.52
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.335254,
+          "macroEndViewportWidth": 0.409009,
+          "wideViewportWidth": 0.7552,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.187381,
+          "macroEndViewportWidth": 0.228605,
+          "wideViewportWidth": 0.6656,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 26,
+      "ship": "Scythe",
+      "source": "https://media.robertsspaceindustries.com/kysobeqkurqyd/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/scythe/Scythe",
+      "plate": "studies/star-citizen/assets/display/ships-img-15.jpg",
+      "sha256": "3c17ad907441d3eb31ede4b2102bef6d2fa3bd71c200265975d55cc3e8333d18",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.53,
+          0.53
+        ],
+        "hullSpanX": 0.65,
+        "macroCenter": [
+          0.55,
+          0.49
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.336501,
+          "macroEndViewportWidth": 0.410531,
+          "wideViewportWidth": 0.767,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.188078,
+          "macroEndViewportWidth": 0.229455,
+          "wideViewportWidth": 0.676,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 88,
+      "ship": "Starfarer",
+      "source": "https://media.robertsspaceindustries.com/wcxbs18v57gxv/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/misc-starfarer/Starfarer",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-88.jpg",
+      "sha256": "1419dd5a5b18fe69563010f82b104d0ef83d3d364c7646a52c29da496fc73e1d",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.52
+        ],
+        "hullSpanX": 0.8,
+        "macroCenter": [
+          0.6,
+          0.55
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.355212,
+          "macroEndViewportWidth": 0.433359,
+          "wideViewportWidth": 0.944,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.198536,
+          "macroEndViewportWidth": 0.242214,
+          "wideViewportWidth": 0.832,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 89,
+      "ship": "Starfarer Gemini",
+      "source": "https://media.robertsspaceindustries.com/c6423etmvm52z/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/misc-starfarer/Starfarer-Gemini",
+      "plate": "studies/star-citizen/assets/display/ship-full-a-full-a-rsi-89.jpg",
+      "sha256": "435eb3156ccb268704da42cbc64c425ffe690cd14166fe2984b9575f1cb581ce",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.51,
+          0.53
+        ],
+        "hullSpanX": 0.77,
+        "macroCenter": [
+          0.52,
+          0.52
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.35147,
+          "macroEndViewportWidth": 0.428793,
+          "wideViewportWidth": 0.9086,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.196444,
+          "macroEndViewportWidth": 0.239662,
+          "wideViewportWidth": 0.8008,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 279,
+      "ship": "Starlancer TAC",
+      "source": "https://media.robertsspaceindustries.com/emx6dhzo9kbox/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/starlancer/Starlancer-TAC",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-279.jpg",
+      "sha256": "660a10558df00f291cad17da58b318cde333ec46d22bfcaedf5b9eb86ef31305",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.5,
+          0.48
+        ],
+        "hullSpanX": 0.48,
+        "macroCenter": [
+          0.45,
+          0.46
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.315295,
+          "macroEndViewportWidth": 0.38466,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.176226,
+          "macroEndViewportWidth": 0.214995,
+          "wideViewportWidth": 0.4992,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 303,
+      "ship": "Stinger",
+      "source": "https://media.robertsspaceindustries.com/90r0njd8ob87b/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/stinger/Stinger",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-303.jpg",
+      "sha256": "60d0bc7254fb08902757477c7b30c1266cdc4da2816b402db067535fd0952a22",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.59,
+          0.53
+        ],
+        "hullSpanX": 0.52,
+        "macroCenter": [
+          0.62,
+          0.52
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.320285,
+          "macroEndViewportWidth": 0.390747,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.179014,
+          "macroEndViewportWidth": 0.218398,
+          "wideViewportWidth": 0.5408,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 316,
+      "ship": "Tiburon",
+      "source": "https://media.robertsspaceindustries.com/yqgidk6parmtz/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/tiburon/Tiburon",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-316.jpg",
+      "sha256": "97cd4b3cbe315a25df8067c2a7ef692f74821b9295841359ee6a5962fb52b33e",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.54,
+          0.5
+        ],
+        "hullSpanX": 0.46,
+        "macroCenter": [
+          0.56,
+          0.42
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.3128,
+          "macroEndViewportWidth": 0.381616,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.174831,
+          "macroEndViewportWidth": 0.213294,
+          "wideViewportWidth": 0.4784,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 320,
+      "ship": "Tyilui",
+      "source": "https://media.robertsspaceindustries.com/fojrwsximct23/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/tyilui/Tyilui",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-320.jpg",
+      "sha256": "f2479486e0e05893b34d97ec78b0d670b765c8f76e55e17e906dcf4b1041d5b1",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.52,
+          0.47
+        ],
+        "hullSpanX": 0.29,
+        "macroCenter": [
+          0.52,
+          0.49
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.291595,
+          "macroEndViewportWidth": 0.355745,
+          "wideViewportWidth": 0.75,
+          "trackingDirectionX": -1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.162979,
+          "macroEndViewportWidth": 0.198834,
+          "wideViewportWidth": 0.43,
+          "trackingDirectionX": -1
+        }
+      }
+    },
+    {
+      "id": 169,
+      "ship": "Valkyrie",
+      "source": "https://media.robertsspaceindustries.com/yjh17ca5zprfr/source.jpg",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/anvil-valkyrie/Valkyrie",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-169.jpg",
+      "sha256": "9315daff4160ef37430290736e50c05be25781c5e05760bac3d05b3be788085d",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.56,
+          0.57
+        ],
+        "hullSpanX": 0.68,
+        "macroCenter": [
+          0.62,
+          0.55
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.340243,
+          "macroEndViewportWidth": 0.415097,
+          "wideViewportWidth": 0.8024,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.19017,
+          "macroEndViewportWidth": 0.232007,
+          "wideViewportWidth": 0.7072,
+          "trackingDirectionX": 1
+        }
+      }
+    },
+    {
+      "id": 171,
+      "ship": "Valkyrie Liberator Edition",
+      "source": "https://media.robertsspaceindustries.com/c67fpurhnm5jz/source.png",
+      "reference": "https://robertsspaceindustries.com/pledge/ships/anvil-valkyrie/Valkyrie-Liberator-Edition",
+      "plate": "studies/star-citizen/assets/display/ship-full-b-full-b-rsi-171.jpg",
+      "sha256": "d83942fa8b7ce58b1f6ea681f317ecef2f40ea24d01c6b8f184c4e1a0c2c5379",
+      "nativeNormalized": {
+        "hullCenter": [
+          0.55,
+          0.51
+        ],
+        "hullSpanX": 0.67,
+        "macroCenter": [
+          0.44,
+          0.5
+        ]
+      },
+      "view": {
+        "wide": {
+          "native": [
+            768,
+            432
+          ],
+          "macroInitialViewportWidth": 0.338996,
+          "macroEndViewportWidth": 0.413575,
+          "wideViewportWidth": 0.7906,
+          "trackingDirectionX": 1
+        },
+        "portrait": {
+          "native": [
+            432,
+            768
+          ],
+          "macroInitialViewportWidth": 0.189472,
+          "macroEndViewportWidth": 0.231156,
+          "wideViewportWidth": 0.6968,
+          "trackingDirectionX": 1
+        }
+      }
+    }
+  ]
+}

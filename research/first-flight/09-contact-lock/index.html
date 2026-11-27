@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111b22"><title>Orbital Wish · 도킹 호출</title><link rel="stylesheet" href="../07-playable-draw/style.css">
+<link rel="stylesheet" href="../08-fullscreen-score/theatre.css"><link rel="stylesheet" href="contact.css"><link rel="preload" as="image" href="visual/receiver.webp"></head>
+<body>
+<main id="deck">
+<header class="top"><div class="brand"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>ORBITAL <b>WISH</b></span></div><span class="service">도킹 관제</span><div class="toolset"><button type="button" id="sound" aria-pressed="true">음향 켬</button><span class="ticket"><i aria-hidden="true"></i>호출권 <b id="balance">120</b></span></div></header>
+<section id="banner" class="screen" aria-label="한정 함선 호출">
+<div class="banner-art"><img id="banner-image" alt=""><div class="b-shade"></div></div>
+<div class="banner-copy"><label class="field" for="pick">한정 픽업 <select id="pick"></select></label><div class="maker" id="banner-maker"></div><h1 id="banner-name"></h1><div class="banner-type"><span class="stars">★★★★★</span><span id="banner-type"></span></div></div>
+<div class="banner-foot"><div class="pity"><span id="guarantee">5성 함선 확정까지</span><b id="pity"></b><i><em id="meter"></em></i></div><div class="pulls"><button id="one" class="button mild">1회 호출 <small>×1</small></button><button id="ten" class="button brass">10회 호출 <small>×10</small></button><button id="refill" class="button mild" hidden>호출권 충전</button></div></div>
+</section>
+<section id="opening" class="screen" aria-label="호출 봉인 해제" hidden>
+<div class="gateart"><img id="gate-still" alt=""><video id="gate-video" muted playsinline preload="auto"></video></div>
+<div class="gate-copy"><small id="op-count"></small><h2>선적 승인</h2><p>봉인을 밀어 첫 기록을 여세요.</p><div class="seal-track" id="track"><div class="seal-fill"></div><button id="lever" type="button" aria-label="봉인 해제. 누르거나 오른쪽으로 밀기"><span aria-hidden="true">❯</span></button><span id="seal-label">봉인 해제</span></div></div>
+</section>
+<section id="reveal" class="screen" aria-label="보상 공개" hidden>
+<div id="reveal-head"><div><span class="lamp"></span> 선적 판독</div><div id="read-num"></div></div>
+<div id="stage"></div>
+<div id="reveal-foot"><div class="perfs" id="perfs" aria-label="공개 진행"></div><button class="button next" id="next" type="button">다음 보상 <b>→</b></button></div>
+</section>
+<section id="results" class="screen" aria-label="호출 결과" hidden>
+<div class="result-heading"><div><div class="maker">CARGO MANIFEST</div><h2>호출 기록</h2></div><span id="totals"></span></div>
+<div id="tiles"></div><div class="result-foot"><span id="result-status"></span><button class="button brass" id="close">확인 <b>↵</b></button></div>
+</section>
+<button id="skip" hidden type="button">전체 결과 <b>»</b></button><section id="theatre" aria-label="함선 신호 수신" hidden><div id="filmstage"></div><section id="receiver" aria-label="장거리 수신기" hidden><canvas id="scope" aria-hidden="true"></canvas><button id="identify" type="button" hidden><i aria-hidden="true"></i><span>응답 수신</span><b aria-hidden="true">↗</b></button></section><div id="cinema-tools"></div><div id="cinema-next"></div></section><div class="sr" id="say" role="status" aria-live="polite"></div>
+</main>
+<script src="../../../src/rules.js"></script><script src="../07-playable-draw/fleet-data.js"></script><script src="visual/manifest.js"></script><script src="audio/bank.js"></script><script src="audio-player.js"></script><script src="scope.js"></script><script src="view.js"></script><script src="../07-playable-draw/runtime.js"></script>
+</body></html>

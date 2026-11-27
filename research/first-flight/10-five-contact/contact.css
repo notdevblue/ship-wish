@@ -1,0 +1,12 @@
+#receiver{position:absolute;inset:0;z-index:6;isolation:isolate;overflow:hidden;touch-action:manipulation;background:#1b2326 url(visual/w-first.webp) center/cover}
+#scope{width:100%;height:100%;display:block}#receiver[hidden],#identify[hidden]{display:none!important}
+#receiver.handoff{pointer-events:none;animation:contact-handoff .18s linear both}
+@keyframes contact-handoff{from{opacity:1}to{opacity:0}}
+#identify{position:absolute;right:max(4.1vw,env(safe-area-inset-right));bottom:max(7.4vh,env(safe-area-inset-bottom));width:max-content;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:10px 21px;color:#ffe7b7;background:#111b1fe8;border:1px solid #c6aa76;border-radius:2px;font:650 clamp(14px,1.12vw,19px)/1.15 var(--ui);cursor:pointer}
+#identify i{width:6px;height:6px;background:#f1c678;transform:rotate(45deg);box-shadow:0 0 8px #dfa84c77}
+#identify b{color:#c8ad7d;font:550 1em var(--mono)}#identify:hover{background:#39362b}#identify:focus-visible{outline:2px solid #efcf94;outline-offset:4px}
+#theatre:not(.readable) #cinema-next{visibility:hidden}
+#filmstage .premium.clear .card-art video,#filmstage .premium.clear .card-art.catalogue-pass img{animation:hull-drift 5.4s cubic-bezier(.2,.48,.32,.92) both}
+@keyframes hull-drift{0%{transform:scale(1.012)}5%{transform:scale(1.002)}100%{transform:scale(1.027) translateY(.1%)}}
+@media(max-aspect-ratio:3/4){#receiver{background-image:url(visual/p-first.webp)}#identify{right:6vw;bottom:max(5vh,env(safe-area-inset-bottom));font-size:14px}}
+@media(prefers-reduced-motion:reduce){#receiver,#filmstage *{transition:none!important;animation:none!important}}

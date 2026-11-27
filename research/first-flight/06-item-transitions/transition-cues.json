@@ -1,0 +1,660 @@
+{
+  "film": "orbital-wish-item-transitions.mp4",
+  "fps": 24,
+  "frameIndexBase": 0,
+  "rangeEnd": "exclusive",
+  "frameCount": 2276,
+  "durationSeconds": 94.83333333333333,
+  "notation": "cutFrame은 앞뒤 샷이 만나는 기준 프레임이다. chapterRange와 filmRange는 전환 합성이 실제 적용되는 [시작, 끝) 구간이다.",
+  "previousRevealAndSourceCues": "../05-arrival-manifest/cue-sheet.json",
+  "chapters": [
+    {
+      "key": "mixed",
+      "filmRange": [
+        0,
+        911
+      ],
+      "timecode": "00:00:00",
+      "drawCount": 10,
+      "dropIds": [
+        "helmet",
+        "ship-215",
+        "pistol",
+        "ship-242",
+        "ship-261",
+        "rifle",
+        "ship-240",
+        "ship-165",
+        "ship-154",
+        "ship-28"
+      ],
+      "seams": [
+        {
+          "style": "desk",
+          "out": "console",
+          "in": "reader",
+          "fromEvent": "intro",
+          "toEvent": "feed",
+          "chapterCutFrame": 22,
+          "filmCutFrame": 22,
+          "cutTimecode": "00:00:22",
+          "chapterRange": [
+            17,
+            26
+          ],
+          "filmRange": [
+            17,
+            26
+          ],
+          "description": "버튼의 접점 빛에 맞춰 판독기로 초점을 옮긴다."
+        },
+        {
+          "style": "focus",
+          "out": "reader",
+          "in": "helmet",
+          "fromEvent": "feed",
+          "toEvent": "item",
+          "chapterCutFrame": 36,
+          "filmCutFrame": 36,
+          "cutTimecode": "00:01:12",
+          "chapterRange": [
+            32,
+            43
+          ],
+          "filmRange": [
+            32,
+            43
+          ],
+          "description": "판독창의 유리가 흐려지며 첫 실물이 떠오른다."
+        },
+        {
+          "style": "visor",
+          "out": "helmet",
+          "in": "ship-215",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 92,
+          "filmCutFrame": 92,
+          "cutTimecode": "00:03:20",
+          "chapterRange": [
+            80,
+            105
+          ],
+          "filmRange": [
+            80,
+            105
+          ],
+          "description": "헬멧 바이저에 서킷이 비치고, 카메라가 반사면을 통과한다."
+        },
+        {
+          "style": "case",
+          "out": "ship-215",
+          "in": "pistol",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 158,
+          "filmCutFrame": 158,
+          "cutTimecode": "00:06:14",
+          "chapterRange": [
+            149,
+            166
+          ],
+          "filmRange": [
+            149,
+            166
+          ],
+          "description": "코너의 타이어음 위로 검수함 걸쇠가 먼저 들리고 케이스 모서리가 지나간다."
+        },
+        {
+          "style": "index",
+          "out": "pistol",
+          "in": "ship-242",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 214,
+          "filmCutFrame": 214,
+          "cutTimecode": "00:08:22",
+          "chapterRange": [
+            204,
+            223
+          ],
+          "filmRange": [
+            204,
+            223
+          ],
+          "description": "상자를 읽은 필름이 다음 함선 노출면으로 이송된다."
+        },
+        {
+          "style": "spar",
+          "out": "ship-242",
+          "in": "ship-261",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 280,
+          "filmCutFrame": 280,
+          "cutTimecode": "00:11:16",
+          "chapterRange": [
+            271,
+            290
+          ],
+          "filmRange": [
+            271,
+            290
+          ],
+          "description": "Cutter의 상승 방향에 맞춰 격납고 빔을 지나 어두운 F8C로 들어간다."
+        },
+        {
+          "style": "case",
+          "out": "ship-261",
+          "in": "rifle",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 346,
+          "filmCutFrame": 346,
+          "cutTimecode": "00:14:10",
+          "chapterRange": [
+            337,
+            353
+          ],
+          "filmRange": [
+            337,
+            353
+          ],
+          "description": "그늘진 격납고에서 검수함 뚜껑의 경첩을 타고 공구대로 넘어간다."
+        },
+        {
+          "style": "focus",
+          "out": "rifle",
+          "in": "ship-240",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 402,
+          "filmCutFrame": 402,
+          "cutTimecode": "00:16:18",
+          "chapterRange": [
+            392,
+            411
+          ],
+          "filmRange": [
+            392,
+            411
+          ],
+          "description": "검사등의 빛을 물려받은 STV 헤드라이트에 초점이 잡힌다."
+        },
+        {
+          "style": "spar",
+          "out": "ship-240",
+          "in": "ship-165",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 468,
+          "filmCutFrame": 468,
+          "cutTimecode": "00:19:12",
+          "chapterRange": [
+            458,
+            478
+          ],
+          "filmRange": [
+            458,
+            478
+          ],
+          "description": "회전하는 차량을 따라 전경 프레임을 지나 인양선 쪽으로 나온다."
+        },
+        {
+          "style": "index",
+          "out": "ship-165",
+          "in": "ship-154",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 534,
+          "filmCutFrame": 534,
+          "cutTimecode": "00:22:06",
+          "chapterRange": [
+            525,
+            544
+          ],
+          "filmRange": [
+            525,
+            544
+          ],
+          "description": "인양 암에서 궤도차의 다음 노출면으로 한 칸 넘어간다."
+        },
+        {
+          "style": "gate_in",
+          "out": "ship-154",
+          "in": "gate",
+          "fromEvent": "item",
+          "toEvent": "gate",
+          "chapterCutFrame": 600,
+          "filmCutFrame": 600,
+          "cutTimecode": "00:25:00",
+          "chapterRange": [
+            591,
+            609
+          ],
+          "filmRange": [
+            591,
+            609
+          ],
+          "description": "Nova의 묵직한 저음이 남은 채 판독기 압착부에 멈춘다."
+        },
+        {
+          "style": "gate_out",
+          "out": "gate",
+          "in": "ship-28",
+          "fromEvent": "gate",
+          "toEvent": "item",
+          "chapterCutFrame": 635,
+          "filmCutFrame": 635,
+          "cutTimecode": "00:26:11",
+          "chapterRange": [
+            629,
+            646
+          ],
+          "filmRange": [
+            629,
+            646
+          ],
+          "description": "판독부 너머로 이드리스의 함교와 함장이 보인다. 구름 속 P형 외관과 함명은 뒤의 공개 컷에서 등장한다."
+        }
+      ],
+      "landing": {
+        "itemId": "ship-28",
+        "slot": 10,
+        "filmRange": [
+          822,
+          853
+        ],
+        "holdFrames": 58
+      }
+    },
+    {
+      "key": "single",
+      "filmRange": [
+        911,
+        1258
+      ],
+      "timecode": "00:37:23",
+      "drawCount": 1,
+      "dropIds": [
+        "ship-27"
+      ],
+      "seams": [
+        {
+          "style": "desk",
+          "out": "console",
+          "in": "reader",
+          "fromEvent": "intro",
+          "toEvent": "feed",
+          "chapterCutFrame": 22,
+          "filmCutFrame": 933,
+          "cutTimecode": "00:38:21",
+          "chapterRange": [
+            17,
+            26
+          ],
+          "filmRange": [
+            928,
+            937
+          ],
+          "description": "버튼의 접점 빛에 맞춰 판독기로 초점을 옮긴다."
+        },
+        {
+          "style": "reader_push",
+          "out": "reader",
+          "in": "gate",
+          "fromEvent": "feed",
+          "toEvent": "gate",
+          "chapterCutFrame": 36,
+          "filmCutFrame": 947,
+          "cutTimecode": "00:39:11",
+          "chapterRange": [
+            32,
+            42
+          ],
+          "filmRange": [
+            943,
+            953
+          ],
+          "description": "판독기의 바닥과 돌출된 경첩을 각각 추적해 같은 장치의 접점으로 접근한다."
+        },
+        {
+          "style": "gate_out",
+          "out": "gate",
+          "in": "ship-27",
+          "fromEvent": "gate",
+          "toEvent": "item",
+          "chapterCutFrame": 71,
+          "filmCutFrame": 982,
+          "cutTimecode": "00:40:22",
+          "chapterRange": [
+            65,
+            82
+          ],
+          "filmRange": [
+            976,
+            993
+          ],
+          "description": "동일한 5성 판독음 뒤에 다른 이드리스의 공간이 열린다."
+        }
+      ],
+      "landing": {
+        "itemId": "ship-27",
+        "slot": 1,
+        "filmRange": [
+          1169,
+          1200
+        ],
+        "holdFrames": 58
+      }
+    },
+    {
+      "key": "bonus",
+      "filmRange": [
+        1258,
+        2192
+      ],
+      "timecode": "00:52:10",
+      "drawCount": 10,
+      "dropIds": [
+        "ship-242",
+        "ship-242",
+        "ship-330",
+        "ship-261",
+        "ship-165",
+        "ship-175",
+        "ship-242",
+        "ship-125",
+        "ship-261",
+        "ship-242",
+        "ship-215"
+      ],
+      "seams": [
+        {
+          "style": "desk",
+          "out": "console",
+          "in": "reader",
+          "fromEvent": "intro",
+          "toEvent": "feed",
+          "chapterCutFrame": 22,
+          "filmCutFrame": 1280,
+          "cutTimecode": "00:53:08",
+          "chapterRange": [
+            17,
+            26
+          ],
+          "filmRange": [
+            1275,
+            1284
+          ],
+          "description": "버튼의 접점 빛에 맞춰 판독기로 초점을 옮긴다."
+        },
+        {
+          "style": "focus",
+          "out": "reader",
+          "in": "ship-242",
+          "fromEvent": "feed",
+          "toEvent": "item",
+          "chapterCutFrame": 36,
+          "filmCutFrame": 1294,
+          "cutTimecode": "00:53:22",
+          "chapterRange": [
+            32,
+            43
+          ],
+          "filmRange": [
+            1290,
+            1301
+          ],
+          "description": "판독창의 유리가 흐려지며 첫 실물이 떠오른다."
+        },
+        {
+          "style": "repeat",
+          "out": "ship-242",
+          "in": "ship-242",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 102,
+          "filmCutFrame": 1360,
+          "cutTimecode": "00:56:16",
+          "chapterRange": [
+            96,
+            108
+          ],
+          "filmRange": [
+            1354,
+            1366
+          ],
+          "description": "같은 Cutter 화면이 필름 한 칸만 전진하고 02로 바뀐다."
+        },
+        {
+          "style": "index",
+          "out": "ship-242",
+          "in": "ship-330",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 134,
+          "filmCutFrame": 1392,
+          "cutTimecode": "00:58:00",
+          "chapterRange": [
+            126,
+            141
+          ],
+          "filmRange": [
+            1384,
+            1399
+          ],
+          "description": "광학 필름 프레임이 함선 등록표로 넘어간다."
+        },
+        {
+          "style": "focus",
+          "out": "ship-330",
+          "in": "ship-261",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 180,
+          "filmCutFrame": 1438,
+          "cutTimecode": "00:59:22",
+          "chapterRange": [
+            172,
+            190
+          ],
+          "filmRange": [
+            1430,
+            1448
+          ],
+          "description": "선적표의 검사광이 어두운 격납고 조명으로 이어진다."
+        },
+        {
+          "style": "spar",
+          "out": "ship-261",
+          "in": "ship-165",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 246,
+          "filmCutFrame": 1504,
+          "cutTimecode": "01:02:16",
+          "chapterRange": [
+            237,
+            255
+          ],
+          "filmRange": [
+            1495,
+            1513
+          ],
+          "description": "격납고 전경을 스치며 인양선 외부로 넘어간다."
+        },
+        {
+          "style": "gate_in",
+          "out": "ship-165",
+          "in": "gate",
+          "fromEvent": "item",
+          "toEvent": "gate",
+          "chapterCutFrame": 312,
+          "filmCutFrame": 1570,
+          "cutTimecode": "01:05:10",
+          "chapterRange": [
+            303,
+            321
+          ],
+          "filmRange": [
+            1561,
+            1579
+          ],
+          "description": "인양선 소리가 멀어지며 고등급 판독부가 걸린다."
+        },
+        {
+          "style": "gate_out",
+          "out": "gate",
+          "in": "ship-175",
+          "fromEvent": "gate",
+          "toEvent": "item",
+          "chapterCutFrame": 347,
+          "filmCutFrame": 1605,
+          "cutTimecode": "01:06:21",
+          "chapterRange": [
+            341,
+            357
+          ],
+          "filmRange": [
+            1599,
+            1615
+          ],
+          "description": "판독부에서 항모의 작업자 쪽으로 들어간 뒤 시장과 호이스트를 만난다."
+        },
+        {
+          "style": "index",
+          "out": "ship-175",
+          "in": "ship-242",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 585,
+          "filmCutFrame": 1843,
+          "cutTimecode": "01:16:19",
+          "chapterRange": [
+            576,
+            592
+          ],
+          "filmRange": [
+            1834,
+            1850
+          ],
+          "description": "대표 기체의 여운 위로 다음 칸의 필름이 이송된다."
+        },
+        {
+          "style": "gate_in",
+          "out": "ship-242",
+          "in": "gate",
+          "fromEvent": "item",
+          "toEvent": "gate",
+          "chapterCutFrame": 617,
+          "filmCutFrame": 1875,
+          "cutTimecode": "01:18:03",
+          "chapterRange": [
+            609,
+            625
+          ],
+          "filmRange": [
+            1867,
+            1883
+          ],
+          "description": "두 번째 고등급 접점으로 이동한다."
+        },
+        {
+          "style": "gate_out",
+          "out": "gate",
+          "in": "ship-125",
+          "fromEvent": "gate",
+          "toEvent": "item",
+          "chapterCutFrame": 652,
+          "filmCutFrame": 1910,
+          "cutTimecode": "01:19:14",
+          "chapterRange": [
+            646,
+            659
+          ],
+          "filmRange": [
+            1904,
+            1917
+          ],
+          "description": "판독등 뒤로 일반 5성의 선적표가 드러난다."
+        },
+        {
+          "style": "focus",
+          "out": "ship-125",
+          "in": "ship-261",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 710,
+          "filmCutFrame": 1968,
+          "cutTimecode": "01:22:00",
+          "chapterRange": [
+            701,
+            717
+          ],
+          "filmRange": [
+            1959,
+            1975
+          ],
+          "description": "선적표의 반사광을 따라 F8C의 격납고로 간다."
+        },
+        {
+          "style": "index",
+          "out": "ship-261",
+          "in": "ship-242",
+          "fromEvent": "item",
+          "toEvent": "item",
+          "chapterCutFrame": 742,
+          "filmCutFrame": 2000,
+          "cutTimecode": "01:23:08",
+          "chapterRange": [
+            735,
+            749
+          ],
+          "filmRange": [
+            1993,
+            2007
+          ],
+          "description": "다시 돌아온 Cutter를 다음 한 칸에 독립적으로 건다."
+        },
+        {
+          "style": "extra",
+          "out": "ship-242",
+          "in": "ship-215",
+          "fromEvent": "bonusTag",
+          "toEvent": "item",
+          "chapterCutFrame": 789,
+          "filmCutFrame": 2047,
+          "cutTimecode": "01:25:07",
+          "chapterRange": [
+            780,
+            801
+          ],
+          "filmRange": [
+            2038,
+            2059
+          ],
+          "description": "추가 등록 걸쇠가 열리고, 이어서 움직이는 Cutter 노출면 옆에서 11번째 PTV 필름이 한 칸 이송된다."
+        }
+      ],
+      "landing": {
+        "itemId": "ship-215",
+        "slot": 11,
+        "filmRange": [
+          2096,
+          2127
+        ],
+        "holdFrames": 65
+      }
+    },
+    {
+      "key": "credits",
+      "filmRange": [
+        2192,
+        2276
+      ],
+      "timecode": "01:31:08"
+    }
+  ],
+  "transitionCount": 29
+}

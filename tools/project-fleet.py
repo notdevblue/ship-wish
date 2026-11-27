@@ -19,11 +19,13 @@ def project(rows):
     approved = {asset['path']: asset['sha256'] for asset in manifest}
     for asset in manifest:
         name = asset['path']
-        if match := re.fullmatch(r'assets/display/ship-full-[ab]-full-[ab]-rsi-([0-9]+)\.jpg', name):
+        if match := re.fullmatch(r'assets/display/ship-(?:full-[ab]-full-[ab]|edition)-rsi-([0-9]+)\.jpg', name):
             file = STUDY / name
             if hashlib.sha256(file.read_bytes()).hexdigest() != asset['sha256']:
                 raise ValueError(f'Image hash mismatch: {name}')
-            art[int(match[1])] = name
+            identity = int(match[1])
+            if identity not in art or name.startswith('assets/display/ship-edition-'):
+                art[identity] = name
     for image in json.loads((STUDY / 'data/ship-rosters/images-manifest.json').read_text()):
         match = re.fullmatch(r'rsi-([0-9]+)', image['ship_id'])
         if not match or not re.fullmatch(r'img-[0-9]+', image['id']):

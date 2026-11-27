@@ -1,0 +1,536 @@
+{
+  "fps": 24,
+  "frameIndexBase": 0,
+  "frameEndExclusive": true,
+  "size": [
+    1600,
+    900
+  ],
+  "sampleRate": 48000,
+  "clickFrame": 16,
+  "middleFrame": 104,
+  "contactFrames": [
+    40,
+    45,
+    50,
+    55,
+    60,
+    65
+  ],
+  "expectedNextFrame": 70,
+  "goldLeakFrame": 87,
+  "gradeFrame": 95,
+  "breathFrames": [
+    224,
+    231
+  ],
+  "heroFrame": 231,
+  "nameFrame": 238,
+  "variantFrame": 244,
+  "badgeFrame": 265,
+  "inventoryFrame": 296,
+  "endFrame": 336,
+  "normalContactFrames": [
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85
+  ],
+  "normalInventoryFrame": 94,
+  "normalEndFrame": 144,
+  "baseNotes": "예시 10회 호출. 프레임 0은 배너 프리롤 시작, 실제 입력은 F16. 게임에서 입력 이후 시간은 (f - 16) / 24초. 7번은 이 녹화에서 선택한 결과 슬롯이다.",
+  "branches": {
+    "normal": {
+      "label": "일반 호출",
+      "start": 0,
+      "len": 6.0,
+      "src": "orbital-wish-six.mp4",
+      "bannerId": 28,
+      "resultIds": [
+        "helmet",
+        "pistol",
+        "ship-215",
+        "rifle",
+        "helmet",
+        "ship-4",
+        "ship-240",
+        "pistol",
+        "helmet",
+        "rifle"
+      ],
+      "middleCues": [],
+      "sources": []
+    },
+    "idris": {
+      "label": "Idris-P",
+      "start": 6.0,
+      "len": 14.0,
+      "src": "orbital-wish-six.mp4",
+      "bannerId": 28,
+      "resultIds": [
+        "helmet",
+        "pistol",
+        "ship-215",
+        "rifle",
+        "helmet",
+        "ship-4",
+        "ship-28",
+        "pistol",
+        "helmet",
+        "rifle"
+      ],
+      "middleCues": [
+        {
+          "localFrame": 0,
+          "frame": 104,
+          "action": "격납고 접근"
+        },
+        {
+          "localFrame": 48,
+          "frame": 152,
+          "action": "방호문 폐쇄"
+        },
+        {
+          "localFrame": 68,
+          "frame": 172,
+          "action": "첫 잠금"
+        },
+        {
+          "localFrame": 72,
+          "frame": 176,
+          "action": "두 번째 잠금"
+        },
+        {
+          "localFrame": 74,
+          "frame": 178,
+          "action": "선수 맞댐선"
+        }
+      ],
+      "sources": [
+        {
+          "title": "공식 이드리스-P 원화",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20460-Aegis-Idris-P"
+        },
+        {
+          "title": "P형 기술서",
+          "url": "https://media.robertsspaceindustries.com/z7y4v16krcyk2/source.pdf"
+        },
+        {
+          "title": "결과 카드의 외형 도판",
+          "url": "https://media.robertsspaceindustries.com/yfj9hnf0hrali/source.jpg"
+        }
+      ]
+    },
+    "origin": {
+      "label": "890 Jump",
+      "start": 20.0,
+      "len": 14.0,
+      "src": "orbital-wish-six.mp4",
+      "bannerId": 55,
+      "resultIds": [
+        "helmet",
+        "pistol",
+        "ship-215",
+        "rifle",
+        "helmet",
+        "ship-4",
+        "ship-55",
+        "pistol",
+        "helmet",
+        "rifle"
+      ],
+      "middleCues": [
+        {
+          "localFrame": 0,
+          "frame": 104,
+          "action": "은빛 궤도"
+        },
+        {
+          "localFrame": 10,
+          "frame": 114,
+          "action": "유리음"
+        },
+        {
+          "localFrame": 34,
+          "frame": 138,
+          "action": "아트리움"
+        },
+        {
+          "localFrame": 40,
+          "frame": 144,
+          "action": "좌측 계단"
+        },
+        {
+          "localFrame": 57,
+          "frame": 161,
+          "action": "맞은편 계단"
+        },
+        {
+          "localFrame": 75,
+          "frame": 179,
+          "action": "상층 난간"
+        }
+      ],
+      "sources": [
+        {
+          "title": "공식 890 Jump 갤러리",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/17204-Origin-890-Jump"
+        },
+        {
+          "title": "Grande Atrium 원화",
+          "url": "https://media.robertsspaceindustries.com/srhofp47jhvdl/source.jpg"
+        },
+        {
+          "title": "결과 카드의 외형 도판",
+          "url": "https://media.robertsspaceindustries.com/jjrak4nmqgx8a/source.jpg"
+        }
+      ]
+    },
+    "kraken": {
+      "label": "Kraken",
+      "start": 34.0,
+      "len": 14.0,
+      "src": "orbital-wish-six.mp4",
+      "bannerId": 170,
+      "resultIds": [
+        "helmet",
+        "pistol",
+        "ship-215",
+        "rifle",
+        "helmet",
+        "ship-4",
+        "ship-170",
+        "pistol",
+        "helmet",
+        "rifle"
+      ],
+      "middleCues": [
+        {
+          "localFrame": 0,
+          "frame": 104,
+          "action": "셔틀 접근"
+        },
+        {
+          "localFrame": 30,
+          "frame": 134,
+          "action": "갑판 끝"
+        },
+        {
+          "localFrame": 65,
+          "frame": 169,
+          "action": "궤도 갑판"
+        },
+        {
+          "localFrame": 68,
+          "frame": 172,
+          "action": "유도등 응답"
+        },
+        {
+          "localFrame": 102,
+          "frame": 206,
+          "action": "갑판 잔향"
+        }
+      ],
+      "sources": [
+        {
+          "title": "크라켄 공개 자료",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/16772-Release-The-Kraken"
+        },
+        {
+          "title": "갑판 원화 · PDF 9쪽",
+          "url": "https://robertsspaceindustries.com/media/dnjkpy932wyg9r/source/Kraken_Brochure.pdf#page=9"
+        },
+        {
+          "title": "결과 카드의 외형 도판",
+          "url": "https://media.robertsspaceindustries.com/nnpwaac1eqp4p/source.jpg"
+        }
+      ]
+    },
+    "privateer": {
+      "label": "Kraken Privateer",
+      "start": 48.0,
+      "len": 14.0,
+      "src": "orbital-wish-six.mp4",
+      "bannerId": 175,
+      "resultIds": [
+        "helmet",
+        "pistol",
+        "ship-215",
+        "rifle",
+        "helmet",
+        "ship-4",
+        "ship-175",
+        "pistol",
+        "helmet",
+        "rifle"
+      ],
+      "middleCues": [
+        {
+          "localFrame": 0,
+          "frame": 104,
+          "action": "공통 셔틀"
+        },
+        {
+          "localFrame": 18,
+          "frame": 122,
+          "action": "승강장"
+        },
+        {
+          "localFrame": 34,
+          "frame": 138,
+          "action": "승강기 하강"
+        },
+        {
+          "localFrame": 55,
+          "frame": 159,
+          "action": "브레이크"
+        },
+        {
+          "localFrame": 65,
+          "frame": 169,
+          "action": "닫힌 문 너머의 군중"
+        },
+        {
+          "localFrame": 73,
+          "frame": 177,
+          "action": "따뜻한 빛"
+        },
+        {
+          "localFrame": 79,
+          "frame": 183,
+          "action": "시장 개방"
+        },
+        {
+          "localFrame": 102,
+          "frame": 206,
+          "action": "보행교와 사람"
+        }
+      ],
+      "sources": [
+        {
+          "title": "프라이비티어 공식 공개",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/16890-Kraken-Privateer"
+        },
+        {
+          "title": "시장 원화",
+          "url": "https://media.robertsspaceindustries.com/pvlo65ks7nfcp/source.jpg"
+        },
+        {
+          "title": "결과 카드의 외형 도판",
+          "url": "https://media.robertsspaceindustries.com/50lfloihj1oul/source.jpg"
+        }
+      ]
+    },
+    "pioneer": {
+      "label": "Pioneer",
+      "start": 62.0,
+      "len": 14.0,
+      "src": "orbital-wish-six.mp4",
+      "bannerId": 149,
+      "resultIds": [
+        "helmet",
+        "pistol",
+        "ship-215",
+        "rifle",
+        "helmet",
+        "ship-4",
+        "ship-149",
+        "pistol",
+        "helmet",
+        "rifle"
+      ],
+      "middleCues": [
+        {
+          "localFrame": 0,
+          "frame": 104,
+          "action": "작업 드론"
+        },
+        {
+          "localFrame": 28,
+          "frame": 132,
+          "action": "작업등 셔터"
+        },
+        {
+          "localFrame": 40,
+          "frame": 144,
+          "action": "귀환 편대"
+        },
+        {
+          "localFrame": 42,
+          "frame": 146,
+          "action": "첫 모터"
+        },
+        {
+          "localFrame": 56,
+          "frame": 160,
+          "action": "둘째 모터"
+        },
+        {
+          "localFrame": 70,
+          "frame": 174,
+          "action": "셋째 모터"
+        },
+        {
+          "localFrame": 86,
+          "frame": 190,
+          "action": "넷째 모터"
+        },
+        {
+          "localFrame": 92,
+          "frame": 196,
+          "action": "모터 정지"
+        },
+        {
+          "localFrame": 100,
+          "frame": 204,
+          "action": "시설 상승"
+        }
+      ],
+      "sources": [
+        {
+          "title": "2024 CitizenCon 재설계",
+          "url": "https://www.youtube.com/watch?v=k-mlcAxu53I&t=1557s"
+        },
+        {
+          "title": "2017년 설원 콘셉트",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/16200-Consolidated-Outland-Pioneer"
+        },
+        {
+          "title": "결과 카드의 외형 도판",
+          "url": "https://starcitizen.tools/File:Pioneer_on_landed_pad_CitizenCon_concept.jpg"
+        }
+      ]
+    },
+    "javelin": {
+      "label": "Javelin",
+      "start": 76.0,
+      "len": 14.0,
+      "src": "orbital-wish-six.mp4",
+      "bannerId": 63,
+      "resultIds": [
+        "helmet",
+        "pistol",
+        "ship-215",
+        "rifle",
+        "helmet",
+        "ship-4",
+        "ship-63",
+        "pistol",
+        "helmet",
+        "rifle"
+      ],
+      "middleCues": [
+        {
+          "localFrame": 0,
+          "frame": 104,
+          "action": "첫 격벽"
+        },
+        {
+          "localFrame": 4,
+          "frame": 108,
+          "action": "첫 릴레이"
+        },
+        {
+          "localFrame": 36,
+          "frame": 140,
+          "action": "직각 회전"
+        },
+        {
+          "localFrame": 50,
+          "frame": 154,
+          "action": "두 번째 복도"
+        },
+        {
+          "localFrame": 78,
+          "frame": 182,
+          "action": "지휘 함교"
+        },
+        {
+          "localFrame": 108,
+          "frame": 212,
+          "action": "마지막 에코"
+        }
+      ],
+      "sources": [
+        {
+          "title": "2014년 원형 설계·인테리어",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/14335-Introducing-The-Javelin-Destroyer"
+        },
+        {
+          "title": "함교 원화",
+          "url": "https://robertsspaceindustries.com/media/wkbouh6ati77cr/source/Bridge-Paintover_final.jpg"
+        },
+        {
+          "title": "결과 카드의 외형 도판",
+          "url": "https://media.robertsspaceindustries.com/oc89p5ksizcla/source.jpg"
+        }
+      ]
+    },
+    "idris-m": {
+      "label": "Idris-M · 일반 5성",
+      "start": 0,
+      "len": 14.0,
+      "src": "idris-m-comparison.mp4",
+      "bannerId": 28,
+      "resultIds": [
+        "helmet",
+        "pistol",
+        "ship-215",
+        "rifle",
+        "helmet",
+        "ship-4",
+        "ship-27",
+        "pistol",
+        "helmet",
+        "rifle"
+      ],
+      "middleCues": [
+        {
+          "localFrame": 0,
+          "frame": 104,
+          "action": "공통 격납고"
+        },
+        {
+          "localFrame": 48,
+          "frame": 152,
+          "action": "방호문 폐쇄"
+        },
+        {
+          "localFrame": 68,
+          "frame": 172,
+          "action": "첫 잠금"
+        },
+        {
+          "localFrame": 72,
+          "frame": 176,
+          "action": "두 번째 잠금"
+        },
+        {
+          "localFrame": 74,
+          "frame": 178,
+          "action": "M형 선수"
+        }
+      ],
+      "sources": [
+        {
+          "title": "공식 M형 외장 도판",
+          "url": "https://media.robertsspaceindustries.com/59wd4xwt2qms4/source.jpeg"
+        },
+        {
+          "title": "이드리스 계열 해설",
+          "url": "https://robertsspaceindustries.com/en/comm-link/spectrum-dispatch/20238-Whitleys-Guide-Idris"
+        },
+        {
+          "title": "결과 카드의 외형 도판",
+          "url": "https://media.robertsspaceindustries.com/59wd4xwt2qms4/source.jpeg"
+        }
+      ]
+    }
+  }
+}

@@ -6,26 +6,36 @@
 - [콘셉트 아카이브](archive/README.md) — 배너 탐색부터 Fleet Dispatch까지. 영상 시안은 데모에 적용된 버전과 별개다.
 - [초기 오프라인판](legacy/ship-wish.html)과 현재 웹 데모의 7개 원본 작업 커밋을 보존했다. 원본은 `design-rnd`의 `sites/ship-wish` (`b2209d3`)이며, 별도 저장소로 복제한 뒤 독립 실행 경로를 더했다. 기존 `/ship-wish/` 배포는 이 복제본으로 전환하지 않았다.
 
-## 웹판 / Fleet Index
+## Orbital Wish 실행
+
+저장소의 [fleet-wish.html](fleet-wish.html)을 브라우저로 열면 된다. 로컬 서버를 쓰려면 저장소 루트에서 다음 명령을 실행하고 <http://127.0.0.1:8897/fleet-wish.html>을 연다. 호출권과 기록은 같은 브라우저와 주소에서 이어진다.
 
 ```sh
-npm ci --ignore-scripts
-python3 tools/build.py
-python3 -m http.server 8897 --bind 127.0.0.1
+python3 -m http.server 8897 --bind 127.0.0.1 --protocol HTTP/1.1
 ```
 
-브라우저에서 <http://127.0.0.1:8897/fleet-wish.html>을 연다. 이미지 256장은 함께 보존한 표시본이며, 외부 요청 없이 로컬 서버에서 읽는다. 빌드 산출물은 직접 수정하지 않는다. 테스트는 `python3 tests/build.test.py`, `node --test tests/rules.cjs`, `npx playwright install chromium` 후 서버를 켠 상태에서 `node tests/browser.cjs`와 `node tests/cinema.cjs`.
+여섯 한정 픽업 중 하나를 고른 뒤 1회 또는 10회 호출을 누르고 봉인을 민다. 봉인을 당기면 이번 호출에서 가장 높은 등급이 판독기에 비친다. 4성은 보라색 접점 네 개, 5성은 금색 접점 다섯 개다. 클릭과 Enter로 봉인을 열 때도 같은 신호가 나온다. 장비와 차량도 받은 순서대로 공개되며, 마지막 카드는 결과표의 자기 자리로 들어간다. 5성에서는 네 접점이 켜진 뒤 수신기의 잠금 링을 잡는다. 시계 방향으로 돌려 홈에 맞추고 손을 놓으면 다섯 번째 접점이 붙는다. 도중에 놓으면 스프링이 링을 돌려보낸다. 키보드에서는 방향키로 돌리고 Enter로 체결할 수 있다. 관측창이 한 번에 열리며 그 틈에서 함선 영상의 첫 장면이 시작된다. 승무원이나 선체의 일부를 먼저 보여주고, 전경과 함명을 차례로 공개한다. 다음 보상으로 넘길 때까지 도크와 선체 주변의 움직임이 이어진다. 이드리스는 함급 이름 뒤에 P/M 형식과 픽업 여부가 따라온다. **5성 연출 체험**도 50:50으로 추첨한다. 일반 5성을 체험하면 같은 탭의 다음 체험은 그때 선택한 픽업이다. 실제 호출의 보장과 체험의 보장은 독립적이다.
 
-- `src/`: `index.html`·`styles.css`·`app.js`가 화면과 연출을 담당한다. `rules.js`가 추첨과 상태 전이를, `storage.js`가 저장과 마이그레이션을 담당한다. 화면의 두 확률표는 규칙 모듈 값을 공유한다.
-- `data/`, `assets/`: 함선 스냅샷, 픽업 ID, 커뮤니티 로고. 함선 이미지는 기존 `/studies/star-citizen/assets/display/`를 사용한다.
-- `tools/`: 원본 데이터 가공과 공개판 빌드. `tests/`: `python3 tests/build.test.py`, `node --test tests/rules.cjs`, `node tests/browser.cjs URL` (Playwright 필요).
-- `legacy/`: 오프라인 초판 소스와 산출물. 공개판 빌드의 입력이 아니다.
+- 호출권 차감과 동시에 뽑기 결과를 브라우저에 저장한다. 스킵 버튼과 Esc는 다음 미공개 5성의 신호 수신 화면에서 멈춘다. 함선과 이름을 확인한 뒤 다시 스킵하면 다음 5성으로 이동한다. 남은 5성이 없으면 결과표가 열린다. 창을 다시 열어도 같은 보상과 공개 단계가 이어진다. 미리보기는 뽑기 기록에 남지 않는다.
+- 공개 화면은 가로·세로 전용 영상과 판독기 프레임을 사용한다. 한정과 일반 5성 모두 관측창이 열리기 전까지 같은 판독기와 닫힌 문을 본다. 67척 모두 자기 함선의 가로·세로 공개 영상과 전경을 갖는다. 공식 영상과 원화를 편집한 7척, 해당 기체·도장의 도판에 근접 촬영과 전경 카메라를 새로 붙인 60척이 같은 판독·개방·함명 타이밍을 쓴다. 모션 감소 설정에서는 짧은 단계로 진행한다.
+- [영상·음향 크레딧](assets/draw/credits.md)에 함선별 장면 출처, 원본 녹음, 음악과 이용 조건을 정리했다. [픽뚫에서 다음 픽업 확정까지](research/first-flight/14-five-star-arrival/off-banner-guarantee.mp4), [5성 잠금 링과 공개 영상](research/first-flight/14-five-star-arrival/five-star-arrival.mp4)과 [가챠 음향 조사·전후 비교](research/first-flight/14-five-star-arrival/sound-direction.md)에서 공개 순서와 소리를 확인할 수 있다.
 
-### Orbital Transfer 연출
+### 빌드와 검증
 
-엔드필드 후반부 레퍼런스의 근접→궤도 와이드 전환 및 명조의 정체 공개 전 암전을 도크 클램프→행성/갠트리→구조물 통과→함선 공개로 응용했다. `dock-scene.js`는 Three.js 실시간 도크·카메라·행성이고, `cinema.js`가 컷/스킵과 자체 합성 Web Audio 큐를 담당한다. 함선 공개는 기존 아트이며 공식 3D 모델이나 OST는 포함하지 않는다. `5★ 연출 체험`은 활성 픽업 연출만 재생하며 티켓이나 기록을 바꾸지 않는다. WebGL 미지원 또는 모션 감소 설정에서는 결과 직행. `node tests/cinema.cjs URL`로 Chromium 데스크톱 및 모바일 뷰포트, 실제 추첨/스킵과 미지원 경로를 검증한다.
+```sh
+python3 tools/build.py
+python3 tests/build.test.py
+node --test tests/rules.cjs tests/transactions.cjs
+npm ci --ignore-scripts
+npx playwright install chromium
+node tests/browser.cjs http://127.0.0.1:8897/fleet-wish.html
+node tests/cinema.cjs http://127.0.0.1:8897/fleet-wish.html
+node tests/skip.cjs http://127.0.0.1:8897/fleet-wish.html
+```
 
-2026-11-27 [Star Citizen Wiki Ship Matrix](https://api.star-citizen.wiki/ship-matrix/vehicles) 공개 API 3개 페이지(100, 100, 67)에서 267개 ID를 대조했다. 플라이트 레디 238 / 컨셉 29는 매트릭스 표기이며, 실제 게임의 플레이 검증이나 구매 가능 여부를 뜻하지 않는다. 도감에는 지상차량과 장비도 포함된다. 비차량 장비(비컨) 두 건은 도감 전용. 공개 승인된 연구용 표시 이미지 256개를 RSI ID 기준으로 재사용한다. 매핑되지 않은 11개는 다른 모델 이미지로 대체하지 않는다. [RSI 팬 사이트 안내](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ)에 따라 비공식 고지 및 이미지 출처 표식을 넣었다.
+화면은 `src/index.html`, `src/app.js`와 같은 폴더의 스타일시트에서 수정한다. `src/rules.js`는 추첨, `src/storage.js`는 저장 데이터 복원, `src/draw.js`는 호출과 공개 단계, `src/fleet-index.js`는 도감·확률·기록을 담당한다. `src/draw-media.js`, `src/draw-gate.js`, `src/draw-coupler.js`, `src/draw-audio.js`가 재생 타이밍과 로컬 자산을 연결한다. `tools/build.py`는 화면, 스크립트, 데이터, 폰트를 `fleet-wish.html`로 묶는다. 실행 시에는 `assets/draw/`와 `studies/star-citizen/assets/display/`도 같은 상대 경로에 있어야 한다.
+
+2026-11-27 [Star Citizen Wiki Ship Matrix](https://api.star-citizen.wiki/ship-matrix/vehicles) 공개 API 3개 페이지(100, 100, 67)에서 267개 ID를 대조했다. 플라이트 레디 238 / 컨셉 29는 매트릭스 표기이며, 실제 게임의 플레이 검증이나 구매 가능 여부를 뜻하지 않는다. 도감에는 지상차량과 장비도 포함된다. 비차량 장비(비컨) 두 건은 도감 전용. 도감은 RSI ID로 261종의 표시 이미지를 연결한다. 도색형 6종에는 각 에디션의 CIG 원화를 사용하고, 노틸러스 솔스티스는 흰색·금색 원화를 도감과 호출 영상에 함께 반영했다. 나머지 미등록 항목 6개는 도감에 표시한다. [RSI 팬 사이트 안내](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ)에 따라 비공식 고지 및 이미지 출처 표식을 넣었다.
 
 가격은 Wiki 매트릭스의 USD MSRP(세금·할인·재고·현행 결제 가격 아님). 3★ <$100, 4★ $100–299, 5★ ≥$300, MSRP 누락 9건은 미분류. 개발 상태는 표시용이고 일반 함선·차량 풀과 90회 천장을 공유한다. [RSI IAE 2956 FAQ](https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/iae-2956-faq-choose-your-adventure)의 수량 한정 6종을 일반 풀에서 빼고 5★ 결과의 50%에서 선택한 한정 함선을 지급한다. Kraken은 가격 미확인 상태를 유지하며 한정 픽업용 5★만 부여한다. 90회에는 5★가 확정된다. 일반 5★가 나오면 다음 5★는 선택한 한정 픽업이 확정되고, 픽업 획득 후 50/50으로 돌아간다. 반천 상태는 픽업 변경과 새로고침에도 유지된다. 기존 티켓·기록과 진행 횟수는 유지하며, 구버전의 두 천장은 높은 값을 이어받는다. 후원이나 실제 구매는 없다. `fleet-data.py --date YYYY-MM-DD PAGE1 PAGE2 PAGE3`로 보유 스냅샷을 갱신할 수 있다. 웹 요청 시 외부 가격 API를 읽지 않는다.
 

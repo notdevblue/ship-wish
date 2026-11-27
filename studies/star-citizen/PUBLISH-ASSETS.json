@@ -1,5 +1,35 @@
 [
   {
+    "path": "assets/display/ship-edition-rsi-125.jpg",
+    "sha256": "8927f8a51501075edb0fe42e0e615b904eb1b120eece182282cd2ffcc307971b",
+    "source": "https://robertsspaceindustries.com/media/pfcqs9q0t4mwqr/source/Pirate_Caterpillar.jpg"
+  },
+  {
+    "path": "assets/display/ship-edition-rsi-156.jpg",
+    "sha256": "dfebff1e4f314d00361f5040a88ed5f243b34a2c4080de61397ca13221f5d681",
+    "source": "https://robertsspaceindustries.com/media/kkakjxny421xfr/source/Connie_Emerald.jpg"
+  },
+  {
+    "path": "assets/display/ship-edition-rsi-187.jpg",
+    "sha256": "9e9238a80a652e6a72af6ff79224c5005504031d73d46409c1fce178006e1c24",
+    "source": "https://robertsspaceindustries.com/media/odq6eby24dbp1r/source/AEGIS_Nautilus_Promo_PaintScheme_Concierge_PJ01-Min.png"
+  },
+  {
+    "path": "assets/display/ship-edition-rsi-194.jpg",
+    "sha256": "17b3f1637ff9d832b5fc660e4ea5d0534aba378b8d4b1ce5b8f8df64c5edc690",
+    "source": "https://media.robertsspaceindustries.com/1r1vf9peutpr0/source.jpg"
+  },
+  {
+    "path": "assets/display/ship-edition-rsi-195.jpg",
+    "sha256": "24152380110ed98d57900e7e63b24e005560e6d6f3f80b12223efeb0e7ef0a04",
+    "source": "https://media.robertsspaceindustries.com/tmuyqtlpfh64d/source.jpg"
+  },
+  {
+    "path": "assets/display/ship-edition-rsi-196.jpg",
+    "sha256": "5b508707224814aeb4da7c527e8456a67fea04e5d527b6ed720fabdbbf79830e",
+    "source": "https://media.robertsspaceindustries.com/81432ksmdzn30/source.jpg"
+  },
+  {
     "path": "assets/display/ship-full-a-full-a-rsi-10.jpg",
     "sha256": "6158d6333afef11d395a5f54ff39de4f76f339d4a4f57e120c7cc12364f94494"
   },

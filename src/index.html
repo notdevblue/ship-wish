@@ -2,160 +2,250 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <title>함선 기원 · STAR CITIZEN 팬 데모</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23132027'/%3E%3Cpath d='M5 23 12 7h4L9 23zm7 0 5-12h4l-5 12zm7 0 4-8h4l-4 8z' fill='%23edb273'/%3E%3C/svg%3E"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#111b22" />
+    <title>Orbital Wish · 스타 시티즌 함선 기원</title>
     <!-- STYLES -->
   </head>
   <body>
-    <div class="scene" aria-hidden="true"><div class="orbit"></div></div>
-    <main class="shell">
-      <header>
-        <div class="wordmark">
-          <b>✧</b> STAR CITIZEN <small>UNOFFICIAL FAN SIMULATOR</small>
+    <main id="deck">
+      <header class="top">
+        <div class="brand">
+          <span class="wings" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+          <span>
+            ORBITAL
+            <b>WISH</b>
+          </span>
         </div>
-        <div class="wallet">
-          <span class="coin" aria-hidden="true">◆</span
-          ><strong id="balance" aria-label="보유 티켓">120</strong
-          ><button type="button" id="refill" class="quiet">무료 충전</button>
-        </div>
-      </header>
-      <div class="board">
-        <aside class="rail" aria-label="확률 요약">
-          <h2>확률 안내</h2>
-          <span class="eyebrow">DROP INDEX / 01</span>
-          <h3>함선 등장 시</h3>
-          <dl id="tier-odds"></dl>
-          <h3>기본 슬롯 확률</h3>
-          <dl id="slot-odds"></dl>
-          <p class="sub">확정 보상은 별도 적용</p>
-        </aside>
-        <div class="stage">
-          <label class="banner-tabs"
-            >한정 픽업
-            <select class="quiet" id="pickup"></select
-          ></label>
-          <section class="banner" aria-labelledby="headline">
-            <img id="hero" class="heroart" alt="" width="390" height="232" />
-            <div class="copy">
-              <span class="label">✦ 이벤트 한정 기원</span>
-              <h1 id="headline">함선 <span class="gold">픽업 기원</span></h1>
-              <p id="intro"></p>
-              <div class="ribbons">
-                <div class="ribbon"><b>10연차</b> · 지상차량 최소 1대</div>
-                <div class="ribbon"><b>90회 천장</b> · 5★ 함선 확정</div>
-              </div>
-            </div>
-            <div class="nameplate">
-              <div class="tech" id="maker"></div>
-              <h2 id="shipname"></h2>
-              <div class="stars" id="shipclass"></div>
-            </div>
-          </section>
-          <div id="featured" class="catalog" aria-label="등장 함선 예시"></div>
-        </div>
-      </div>
-      <div class="pity">
-        <div class="dial">
-          <span>5★ 천장 · <span id="pity-mode"></span></span
-          ><b><span id="pity">0</span> / 90</b>
-        </div>
-        <div class="meter" aria-hidden="true"><i id="fill"></i></div>
-      </div>
-      <footer class="dock">
-        <nav aria-label="기원 정보">
-          <button type="button" id="fleet-open" class="quiet">함선 도감</button
-          ><button type="button" id="rates" class="quiet">상세 확률</button
-          ><button type="button" id="history" class="quiet">뽑기 기록</button>
-        </nav>
-        <div class="actions">
-          <button type="button" class="quiet" id="preview">5★ 연출 체험</button>
-          <button type="button" class="quiet" id="wish-sound" aria-pressed="true">사운드 ON</button>
-          <button type="button" class="draw" id="one">
-            기원 1회 <strong>◆ ×1</strong></button
-          ><button type="button" class="draw primary" id="ten">
-            기원 10회 <strong>◆ ×10</strong>
+        <span class="service">도킹 관제 · 비공식 팬 데모</span>
+        <div class="toolset">
+          <button type="button" id="sound" aria-pressed="true">음향 켬</button>
+          <span class="ticket">
+            <i aria-hidden="true"></i>
+            호출권
+            <b id="balance">120</b>
+          </span>
+          <button type="button" id="refill" aria-label="호출권 무료 충전" title="호출권 무료 충전">
+            ＋
           </button>
         </div>
-      </footer>
-      <p class="sub" id="notice" role="status">
-        비공식 팬 데모 · 실제 구매나 게임 연동 없음
-      </p>
-      <p class="fan">
-        This is an unofficial Star Citizen fan site, not affiliated with the
-        Cloud Imperium group of companies. All content on this site not authored
-        by its host or users are property of their respective owners.
-        <a href="https://robertsspaceindustries.com/">공식 사이트</a> · Star
-        Citizen® © Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.
-      </p>
-    </main>
-    <dialog id="modal" aria-label="함선 기원">
-      <div id="cinema" hidden>
-        <canvas id="dock-canvas" aria-hidden="true"></canvas>
-        <div id="flight-hero">
-          <img id="flight-art" alt="" />
-          <div class="flight-nameplate"><p id="flight-class"></p><h2 id="flight-name"></h2></div>
+      </header>
+      <section id="banner" class="screen" aria-label="한정 함선 호출">
+        <div class="banner-art">
+          <img id="banner-image" alt="" />
+          <div class="b-shade"></div>
+          <span class="banner-credit" aria-label="함선 이미지 저작권 Cloud Imperium">
+            <img class="community-logo" alt="" />
+            © Cloud Imperium
+          </span>
         </div>
-        <div class="flight-shutter" aria-hidden="true"></div>
-        <header class="flight-head"><span id="flight-source"></span><b>ORBITAL TRANSFER</b></header>
-        <div class="flight-readout"><b id="flight-stars"></b><span id="flight-status"></span></div>
-        <button type="button" id="skip" class="quiet">건너뛰기 ›</button>
-      </div>
-      <section id="reveal" hidden>
-        <div class="eyebrow">CARGO MANIFEST / ACQUIRED</div>
-        <h2 id="result-title" tabindex="-1">기원 결과</h2>
-        <div id="results" class="drops"></div>
-        <div class="bar">
-          <small id="joke"></small
-          ><button type="button" id="done" class="quiet">확인</button>
+        <nav class="banner-nav" aria-label="기원 정보">
+          <button type="button" id="fleet-open">함선 도감</button>
+          <button type="button" id="rates">상세 확률</button>
+          <button type="button" id="history">뽑기 기록</button>
+        </nav>
+        <div class="banner-copy">
+          <label class="field" for="pick">
+            한정 픽업
+            <select id="pick"></select>
+          </label>
+          <div class="maker" id="banner-maker"></div>
+          <h1 id="banner-name"></h1>
+          <div class="banner-type">
+            <span class="stars">★★★★★</span>
+            <span id="banner-type"></span>
+          </div>
+          <p id="banner-meta"></p>
+          <button id="preview" type="button">
+            <span aria-hidden="true">▷</span>
+            <span id="preview-label">5성 연출 체험</span>
+          </button>
+        </div>
+        <div class="banner-foot">
+          <div class="pity">
+            <span id="guarantee">5성 함선 확정까지</span>
+            <b id="pity"></b>
+            <i><em id="meter"></em></i>
+          </div>
+          <div class="pulls">
+            <button id="one" class="button mild">
+              1회 호출
+              <small>×1</small>
+            </button>
+            <button id="ten" class="button brass">
+              10회 호출
+              <small>×10</small>
+            </button>
+          </div>
         </div>
       </section>
-    </dialog>
+      <section id="opening" class="screen" aria-label="호출 봉인 해제" hidden>
+        <div class="gateart" aria-hidden="true">
+          <div class="gate-camera">
+            <img id="gate-still" alt="" />
+            <canvas id="gate-reel" width="960" height="540" hidden></canvas>
+            <video id="gate-video" muted playsinline preload="auto"></video>
+            <canvas id="gate-signal" width="960" height="540" hidden></canvas>
+          </div>
+        </div>
+        <div class="gate-copy">
+          <small id="op-count"></small>
+          <h2>선적 승인</h2>
+          <p id="seal-signal">봉인을 밀어 첫 기록을 여세요.</p>
+          <div class="seal-track" id="track">
+            <div class="seal-fill"></div>
+            <button
+              id="lever"
+              type="button"
+              aria-label="봉인 해제. 누르거나 오른쪽으로 밀기"
+              aria-describedby="seal-signal"
+            >
+              <span aria-hidden="true">❯</span>
+            </button>
+            <span id="seal-label">봉인 해제</span>
+          </div>
+        </div>
+      </section>
+      <section id="reveal" class="screen" aria-label="보상 공개" hidden>
+        <div id="reveal-head">
+          <div>
+            <span class="lamp"></span>
+            선적 판독
+          </div>
+          <div id="read-num"></div>
+        </div>
+        <div id="stage"></div>
+        <div id="reveal-foot">
+          <div class="perfs" id="perfs" aria-label="공개 진행"></div>
+          <button class="button next" id="next" type="button">
+            <span id="next-label">다음 보상</span>
+            <b aria-hidden="true">→</b>
+          </button>
+        </div>
+      </section>
+      <section id="results" class="screen" aria-label="호출 결과" hidden>
+        <div class="result-heading">
+          <div>
+            <div class="maker">CARGO MANIFEST</div>
+            <h2 id="result-title">호출 결과</h2>
+          </div>
+          <span id="totals"></span>
+        </div>
+        <div id="tiles"></div>
+        <div class="result-foot">
+          <span id="result-status"></span>
+          <button class="button brass" id="close">
+            확인
+            <b>↵</b>
+          </button>
+        </div>
+      </section>
+      <button id="skip" hidden type="button" title="미공개 5성에서 멈춥니다 (Esc)">
+        스킵
+        <b aria-hidden="true">»</b>
+      </button>
+      <section id="theatre" aria-label="함선 신호 수신" hidden>
+        <div id="filmstage"></div>
+        <span id="cinema-slot" hidden></span>
+        <section id="receiver" aria-label="필름 접점 판독기" hidden>
+          <canvas id="scope" aria-hidden="true"></canvas>
+          <div id="coupler-scene" hidden>
+            <canvas id="coupler-view" aria-hidden="true"></canvas>
+            <div id="coupler" role="slider" tabindex="0" aria-label="수신기 잠금 링" aria-describedby="coupler-help coupler-keys" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0"></div>
+            <p id="coupler-help"></p>
+            <span class="sr" id="coupler-keys">키보드는 방향키로 회전하고 Enter로 체결합니다.</span>
+          </div>
+        </section>
+        <div id="cinema-tools"></div>
+        <div id="cinema-next"></div>
+      </section>
+      <div id="save-notice" role="alert" hidden>
+        <span>저장 공간을 확인한 뒤 다시 시도해 주세요.</span>
+        <button type="button" id="save-retry">저장 다시 시도</button>
+      </div>
+      <div class="sr" id="say" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer id="fan-info">
+      <p class="fan">
+        This is an unofficial Star Citizen fan site, not affiliated with the Cloud Imperium group of
+        companies. All content on this site not authored by its host or users are property of their
+        respective owners.
+        <a href="https://robertsspaceindustries.com/">공식 사이트</a>
+        · Star Citizen® © Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd. ·
+        <a href="assets/draw/credits.md">영상·음향 출처</a>
+      </p>
+    </footer>
     <dialog id="info" aria-labelledby="info-title">
       <form method="dialog" class="topline">
         <h2 id="info-title"></h2>
         <button class="quiet" aria-label="닫기">닫기</button>
       </form>
       <section id="odds" hidden>
+        <p id="current-five-odds"></p>
         <ul class="rates">
-          <li>기본 슬롯: <span id="slot-odds-detail"></span></li>
           <li>
-            함선 등장 시: <span id="tier-odds-detail"></span>. 일반 풀은 컨셉과
-            플라이트 레디 공통.
+            기본 슬롯:
+            <span id="slot-odds-detail"></span>
           </li>
           <li>
-            USD MSRP 기준: 3★ $100 미만 · 4★ $100–299 · 5★ $300 이상. 가격이
-            없으면 미분류. 성능 등급이나 현재 구매가는 아니에요.
+            함선 등장 시:
+            <span id="tier-odds-detail"></span>
+            . 일반 풀은 컨셉과 플라이트 레디 공통.
           </li>
           <li>
-            반천 상태에서 5★가 나오면 <span id="pickup-odds"></span>는 선택한
-            한정 함선, 나머지 <span id="ordinary-five-odds"></span>는 일반 5★ 중
-            균등 추첨. 한정 함선은 일반 풀에 나오지 않아요. Kraken은 가격
-            미확인인 한정 5★ 예외예요.
+            USD MSRP 기준: 3★ $100 미만 · 4★ $100–299 · 5★ $300 이상. 가격이 없으면 미분류. 성능 등급이나
+            현재 구매가는 아니에요.
+          </li>
+          <li>
+            픽업 확정이 없을 때 5★가 나오면
+            <span id="pickup-odds"></span>
+            는 선택한 한정 함선, 나머지
+            <span id="ordinary-five-odds"></span>
+            는 일반 5★ 중 균등 추첨. 한정 함선은 일반 풀에 나오지 않아요. Kraken은 가격 미확인인 한정 5★
+            예외예요.
             <a
               href="https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/iae-2956-faq-choose-your-adventure"
-              >IAE 2956 수량 한정 목록</a
             >
+              IAE 2956 수량 한정 목록
+            </a>
             기준이며 현재 판매 여부와는 무관해요.
           </li>
           <li>
             출처:
-            <a href="https://api.star-citizen.wiki/ship-matrix/vehicles"
-              >Star Citizen Wiki Ship Matrix</a
-            >
-            (<span id="snapshot"></span> 수집). 상태는 매트릭스 표기이며, 라이브
-            서버 실탑승 검증은 아니에요.
+            <a href="https://api.star-citizen.wiki/ship-matrix/vehicles">
+              Star Citizen Wiki Ship Matrix
+            </a>
+            (
+            <span id="snapshot"></span>
+            수집). 상태는 매트릭스 표기이며, 라이브 서버 실탑승 검증은 아니에요.
           </li>
         </ul>
         <p>
-          10연에 지상차량이 없으면 장비 하나를 차량으로 교체하고, 10개가 전부
-          함선이면 차량을 추가 지급해요.
+          10연에 지상차량이 없으면 장비 하나를 차량으로 교체하고, 10개가 전부 함선이면 차량을 추가
+          지급해요.
         </p>
         <p>
-          5★ 없이 89회가 지나면 다음 슬롯은 5★ 확정. 반천에서 일반 5★가 나오면
-          다음 5★는 선택한 픽업 확정이에요. 픽업을 얻으면 다시 반천으로
-          돌아가고, 픽업을 바꾸거나 새로고침해도 천장과 확정은 이어져요.
+          5★ 없이 89회가 지나면 90회째에 5★ 함선이 나와요. 일반 5★를 얻으면 다음 5★는 그때
+          선택한 픽업으로 확정돼요. 픽업을 얻으면 다시 50/50이에요. 픽업을 바꾸거나 새로고침해도
+          호출 횟수와 픽업 확정은 이어져요.
         </p>
+        <p>
+          무료 체험도 50/50으로 시작해요. 일반 5★가 나오면 다음 체험은 픽업 확정이에요.
+          체험 확정은 이 페이지에서만 이어지고, 호출권을 쓰는 뽑기와 별도로 계산해요.
+        </p>
+        <details id="ordinary-five-pool">
+          <summary id="ordinary-five-summary">일반 5★ 함선 목록</summary>
+          <ul id="ordinary-five-list"></ul>
+        </details>
       </section>
       <section id="log" hidden>
         <p id="empty">아직 뽑기 기록이 없어요.</p>
@@ -168,16 +258,13 @@
         <button type="button" class="quiet" id="fleet-close">닫기</button>
       </div>
       <div class="fleet-controls">
-        <input
-          id="fleet-filter"
-          type="search"
-          placeholder="이름·제조사 검색"
-          aria-label="함선 검색"
-        /><select id="fleet-status" aria-label="개발 상태">
+        <input id="fleet-filter" type="search" placeholder="이름·제조사 검색" aria-label="함선 검색" />
+        <select id="fleet-status" aria-label="개발 상태">
           <option value="">모든 상태</option>
           <option value="flight-ready">플라이트 레디</option>
-          <option value="in-concept">컨셉</option></select
-        ><span id="fleet-count" aria-live="polite"></span>
+          <option value="in-concept">컨셉</option>
+        </select>
+        <span id="fleet-count" aria-live="polite"></span>
       </div>
       <ul id="fleet-list"></ul>
     </dialog>

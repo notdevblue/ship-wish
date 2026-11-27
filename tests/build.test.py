@@ -1,3 +1,4 @@
+import json
 import re
 import subprocess
 import tempfile
@@ -18,6 +19,28 @@ class BuildTest(unittest.TestCase):
             self.assertNotRegex(html, r'<!-- (?:STYLES|RUNTIME|LICENSE) -->')
             self.assertEqual(len(re.findall(r'<script>', html)), 1)
             self.assertNotIn('ship-wish/v1', html)
+            self.assertNotIn('ship-wish/playable-draw', html)
+            self.assertNotIn('research/first-flight/', html)
+            for path in ('assets/draw/sound-bank.js', 'assets/draw/flight-deck.js', 'assets/draw/w-first.webp',
+                         'assets/draw/p-first.webp', 'assets/draw/credits.md'):
+                self.assertIn(path, html)
+                self.assertTrue((ROOT / path).is_file(), path)
+            pickups = set(json.loads((ROOT / 'data/pickups.json').read_text()))
+            rows = json.loads((ROOT / 'data/fleet.json').read_text())['rows']
+            rare = [row['id'] for row in rows if row['id'] in pickups or
+                    (row['kind'] == 'ship' and (row['price'] or 0) >= 300)]
+            for layout in ('wide', 'portrait'):
+                port = f'port-closed-{layout}.webp'
+                self.assertIn(port, html)
+                self.assertTrue((ROOT / 'assets/draw' / port).is_file(), port)
+                for prefix in ['catalogue', *(f'ship-{ship}' for ship in rare)]:
+                    for extension in ('mp4', 'webp'):
+                        name = f'{prefix}-entry-{layout}.{extension}'
+                        self.assertTrue((ROOT / 'assets/draw' / name).is_file(), name)
+                for ship in set(rare) - pickups - {27}:
+                    for extension in ('mp4', 'webp'):
+                        name = f'ship-{ship}-orbit-{layout}.{extension}'
+                        self.assertTrue((ROOT / 'assets/draw' / name).is_file(), name)
 
 
 if __name__ == '__main__':

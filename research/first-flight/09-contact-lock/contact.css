@@ -1,0 +1,28 @@
+#receiver{z-index:6;position:absolute;inset:0;background:#101819;isolation:isolate;overflow:hidden;touch-action:manipulation}
+#scope{display:block;width:100%;height:100%}
+#receiver.transmit{pointer-events:none;animation:leave-receiver .80s both}
+@keyframes leave-receiver{0%,51%{opacity:1}90%,100%{opacity:0}}
+#identify{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:.8em;min-height:44px;min-width:116px;padding:8px 18px;border:1px solid #c89750;border-radius:2px;color:#ffe7b8;background:#28271ddc;font:650 clamp(14px,1.12vw,19px)/1.1 var(--ui,system-ui);letter-spacing:.045em;box-shadow:0 0 12px #d39e552a;cursor:pointer}
+#identify i{width:6px;height:6px;background:#ffcf77;box-shadow:0 0 7px #dfa64c;transform:rotate(45deg)}
+#identify b{font:500 1em var(--mono);color:#e3b568}
+#identify:hover{background:#4a3926;color:#fff3d8}
+#identify:focus-visible{outline:2px solid #f6d59b;outline-offset:3px}
+#identify[hidden],#receiver[hidden]{display:none!important}
+#theatre:not(.readable) #cinema-next{visibility:hidden}
+#filmstage .premium.transmitting .card-art{animation:receiver-exposure 1.61s linear both}
+@keyframes receiver-exposure{
+  0%,29%{filter:brightness(.43) saturate(.47)}
+  48%{filter:brightness(.86) saturate(.71)}
+  67%{filter:brightness(.60) saturate(.43)}
+  76%{filter:brightness(.12) saturate(.25)}
+  89%{filter:brightness(.055) saturate(.15)}
+  100%{filter:brightness(.075) saturate(.15)}
+}
+#filmstage .premium.clear .card-art video,#filmstage .premium.clear .card-art.catalogue-pass img{animation:hull-drift 5.8s cubic-bezier(.2,.48,.32,.92) both}
+@keyframes hull-drift{0%{transform:scale(1.014) translateY(.15%)}4%{transform:scale(1.004) translateY(0)}100%{transform:scale(1.034) translateY(.15%)}}
+@media(max-width:600px){#identify{font-size:13px;padding:7px 12px;gap:8px;min-width:99px}}
+@media(prefers-reduced-motion:reduce){#receiver,#filmstage *{animation:none!important;transition:none!important}}
+#identify{width:max-content;white-space:nowrap}
+#identify i,#identify b{flex:none}
+/* The impact-frame swap opens exposure in the same paint as the wide image. */
+#filmstage .premium.transmitting.clear .card-art{animation:none;filter:none}

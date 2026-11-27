@@ -1,0 +1,607 @@
+#theatre {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  isolation: isolate;
+  background: #0b151b;
+  overflow: hidden;
+}
+#filmstage,
+#filmstage .premium,
+#filmstage .premium .card-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+  box-shadow: none;
+  border: 0;
+  background: #111b22;
+}
+#filmstage .premium {
+  isolation: isolate;
+}
+#filmstage .premium:before,
+#filmstage .card-art:before,
+#filmstage .card-art:after,
+#filmstage .card-sheet:before,
+#filmstage .sheetmark,
+#filmstage .band {
+  display: none;
+}
+#filmstage .premium .card-art img,
+#filmstage .premium .card-art video,
+#filmstage .blind-backup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  object-fit: cover;
+}
+#filmstage .blind-backup {
+  z-index: 1;
+  pointer-events: none;
+}
+#filmstage .blind-backup[hidden] {
+  display: none;
+}
+#filmstage .premium .card-sheet {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: none;
+  background:
+    radial-gradient(ellipse at 9% 93%, #081419a6 0, transparent 50%),
+    linear-gradient(0deg, #0a171d9e, transparent 32%);
+  opacity: 0;
+  transition: opacity 0.42s;
+}
+#filmstage .identified .card-sheet {
+  opacity: 1;
+}
+#filmstage .plate-copy {
+  left: max(5.4vw, env(safe-area-inset-left));
+  right: auto;
+  top: auto;
+  bottom: 14.8%;
+  width: 86%;
+  color: #f3efe0;
+  text-shadow: 0 2px 16px #07141c96;
+}
+#filmstage .plate-maker {
+  font: 650 clamp(12px, 1.12vw, 21px)/1.35 var(--mono);
+  letter-spacing: 0.21em;
+  color: #e1cfaf;
+}
+#filmstage .item-name {
+  margin: 0.12em 0 0.08em;
+  font: 750 clamp(69px, 8.2vw, 162px)/0.88 var(--display);
+  letter-spacing: -0.047em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+#filmstage .item-name.long {
+  font-size: clamp(50px, 5.8vw, 104px);
+  line-height: 0.97;
+}
+#filmstage .item-kind {
+  font-size: clamp(14px, 1.2vw, 23px);
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  color: #eee7d3;
+}
+#filmstage .card-type {
+  bottom: 7.8%;
+  left: 5.4vw;
+  font-size: clamp(12px, 1.04vw, 19px);
+  color: #dedbcf;
+}
+#filmstage .card-type .stars {
+  font-size: clamp(14px, 1.25vw, 22px);
+  color: #eaba81;
+  letter-spacing: 0.13em;
+}
+#filmstage .suffix {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+#filmstage .variant .suffix,
+#filmstage .ink-set .suffix {
+  opacity: 1;
+}
+#filmstage .pending-variant .item-kind {
+  opacity: 0;
+}
+#filmstage .variant .item-kind,
+#filmstage .ink-set .item-kind {
+  opacity: 1;
+  transition: opacity 0.18s;
+}
+#filmstage .premium .registry {
+  background: linear-gradient(112deg, #17272d, #32464a 59%, #1a282f);
+  gap: 16px;
+}
+#filmstage .premium .registry strong {
+  color: #b8c5bd;
+  font-size: clamp(36px, 7vw, 130px);
+}
+#filmstage .fallback-gate {
+  z-index: 2;
+  pointer-events: none;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  background: #15242a;
+}
+#cinema-slot {
+  position: absolute;
+  z-index: 8;
+  top: max(2.8vh, env(safe-area-inset-top));
+  left: max(3vw, env(safe-area-inset-left));
+  color: #ede3cf;
+  background: #101d25a6;
+  padding: 7px 10px;
+  font: 600 12px var(--mono);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+#cinema-tools,
+#cinema-next {
+  position: absolute;
+  z-index: 8;
+  right: max(3vw, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+#cinema-tools {
+  top: max(2.8vh, env(safe-area-inset-top));
+  opacity: 0.8;
+}
+#cinema-next {
+  bottom: max(6.8vh, env(safe-area-inset-bottom));
+}
+#cinema-tools button,
+#cinema-next button {
+  position: static;
+  min-height: 44px;
+  pointer-events: auto;
+  color: #eee9dd;
+  background: #101d25a6;
+  border: 1px solid #7d8a855c;
+  box-shadow: none;
+  font-size: 13px;
+  border-radius: 2px;
+  padding: 9px 13px;
+  text-shadow: 0 1px 4px #111;
+}
+#cinema-tools #sound {
+  min-width: 52px;
+}
+#cinema-tools #skip b {
+  margin-left: 6px;
+}
+#cinema-next #next {
+  min-width: 108px;
+  gap: 15px;
+  transition: opacity 0.22s;
+}
+#theatre:not(.readable) #cinema-next {
+  opacity: 0;
+}
+#cinema-tools:focus-within,
+#cinema-tools:hover,
+#cinema-next:hover,
+#theatre:not(.readable) #cinema-next:focus-within {
+  opacity: 1;
+}
+/* The catalogue plate and dock piers enter together on the wide cut. */
+.arrival-wide,
+.arrival-image,
+.hull-glimpse {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hull-glimpse {
+  z-index: 2;
+  pointer-events: none;
+  animation: detail-in 0.32s ease-out both;
+}
+#filmstage .hull-glimpse img {
+  transform-origin: 60% 42%;
+  animation: hull-tracking-shot 1.8s linear both;
+}
+.hull-glimpse .far {
+  animation: pier-crossing 1.8s ease-out both;
+}
+@keyframes detail-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hull-tracking-shot {
+  from {
+    transform: scale(3.2) translate(3%, 1%);
+    filter: brightness(0.74);
+  }
+  to {
+    transform: scale(2.55) translate(-3%, 0);
+    filter: brightness(0.93);
+  }
+}
+@keyframes pier-crossing {
+  from {
+    transform: translateX(54vw) scale(1.1);
+  }
+  to {
+    transform: translateX(-60vw) scale(1.22);
+  }
+}
+.arrival-wide {
+  isolation: isolate;
+  background: #15252a;
+}
+.arrival-wide::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  background:
+    linear-gradient(#14222a9c, #0c1920cf),
+    var(--plate-image, none) center / cover;
+  filter: blur(16px);
+}
+.arrival-gantry {
+  position: absolute;
+  top: -13%;
+  height: 126%;
+  width: clamp(125px, min(44vh, 36vw), 700px);
+  display: block;
+  pointer-events: none;
+  background: url(assets/draw/docking-pier.webp) center / 100% 100% no-repeat;
+  transform-origin: center;
+}
+.arrival-gantry.far {
+  left: 12%;
+  filter: brightness(0.67) saturate(0.73);
+}
+.arrival-gantry.near {
+  right: 8%;
+  filter: brightness(0.46) blur(1.1px);
+}
+.arrival-image {
+  transform-origin: 52% 43%;
+}
+.arrival-wide .far {
+  transform: translateX(-98vw) skewX(-7deg) scale(0.93);
+}
+.arrival-wide .near {
+  transform: translateX(94vw) rotate(3deg) scale(1.42);
+}
+.arrival-wide.arriving .arrival-image {
+  animation: hull-arrival 5.7s both;
+}
+.arrival-wide.arriving .far {
+  animation: release-pier-far 1.04s cubic-bezier(0.24, 0.42, 0.42, 0.99) both;
+}
+.arrival-wide.arriving .near {
+  animation: release-pier-near 0.76s cubic-bezier(0.15, 0.61, 0.41, 0.95) both;
+}
+#filmstage .arrival-wide .registry {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 6px, #b2d9d70a 7px),
+    radial-gradient(ellipse at 57% 30%, #46616a, #1f353c 55%, #14232a);
+  justify-content: center;
+  padding-bottom: 13vh;
+}
+#filmstage .arrival-wide .registry strong {
+  padding: 0.18em 0.37em;
+  color: #eed8ae;
+  border-block: 2px solid #c6a371;
+  letter-spacing: 0.09em;
+}
+#filmstage .pickup-outcome {
+  border-inline-start: 1px solid #c6ab7e88;
+  padding-inline-start: 0.8em;
+  color: #eacba1;
+}
+#filmstage .pending-variant:not(.variant):not(.ink-set) .pickup-outcome {
+  visibility: hidden;
+}
+/* Keep the camera breathing at the berth, including on a restored result. */
+.arrival-wide:is(.arriving, .berthed) .arrival-image img {
+  animation: berth-camera 22s ease-in-out infinite;
+}
+@keyframes berth-camera {
+  0%,
+  100% {
+    scale: 1.015;
+    translate: 0 0;
+  }
+  40% {
+    scale: 1.04;
+    translate: -0.65% 0.2%;
+  }
+  72% {
+    scale: 1.033;
+    translate: 0.35% -0.15%;
+  }
+}
+.arrival-wide:is(.arriving, .berthed)::after {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 83% 75%, #f9bb6520, transparent 44%);
+  animation: berth-light 14s ease-in-out infinite;
+}
+@keyframes berth-light {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translateX(0);
+  }
+  54% {
+    opacity: 0.84;
+    transform: translateX(-6%);
+  }
+}
+@keyframes hull-arrival {
+  0% {
+    transform: scale(1.39) translate(2.6%, 1.8%);
+    filter: brightness(0.78);
+    animation-timing-function: cubic-bezier(0.16, 0.62, 0.3, 1);
+  }
+  24% {
+    transform: scale(1.075) translate(0.5%, 0);
+    filter: brightness(1.04);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+    filter: brightness(1);
+  }
+}
+@keyframes release-pier-far {
+  from {
+    transform: translateX(5vw) skewX(-7deg) scale(0.76);
+  }
+  to {
+    transform: translateX(-98vw) skewX(-7deg) scale(0.93);
+  }
+}
+@keyframes release-pier-near {
+  from {
+    transform: translateX(-3vw) rotate(3deg) scale(1.08);
+  }
+  to {
+    transform: translateX(94vw) rotate(3deg) scale(1.42);
+  }
+}
+/* Preserve the full silhouette of the published panoramic plates on both axes. */
+#filmstage .arrival-wide.panorama .arrival-image img {
+  top: 47%;
+  bottom: auto;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(transparent, #000 10%, #000 91%, transparent);
+}
+@media (max-aspect-ratio: 3/4) {
+  #filmstage .generic .arrival-wide .arrival-image img {
+    top: 43%;
+    left: -6%;
+    width: 112%;
+    height: auto;
+    max-height: 67%;
+    object-fit: contain;
+    transform: translateY(-50%);
+    mask-image: linear-gradient(transparent, #000 11%, #000 89%, transparent);
+  }
+  #filmstage .generic .arrival-wide.panorama .arrival-image img {
+    left: -13%;
+    width: 126%;
+  }
+  .arrival-gantry {
+    width: 38vw;
+  }
+}
+@media (min-aspect-ratio: 21/9) {
+  #filmstage .premium .card-art img,
+  #filmstage .premium .card-art video,
+  #filmstage .blind-backup {
+    object-fit: contain;
+  }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  #filmstage .plate-copy {
+    left: 7vw;
+    width: 86%;
+    bottom: 17%;
+  }
+  #filmstage .plate-maker {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  #filmstage .item-name {
+    font-size: clamp(54px, 15vw, 93px);
+    line-height: 0.94;
+  }
+  #filmstage .item-name.long {
+    font-size: clamp(31px, 9vw, 55px);
+  }
+  #filmstage .item-kind {
+    font-size: 14px;
+  }
+  #filmstage .card-type {
+    left: 7vw;
+    bottom: 10.7%;
+    gap: 8px;
+    font-size: 11px;
+  }
+  #cinema-next {
+    bottom: 3.2%;
+    right: 5%;
+  }
+  #cinema-tools {
+    top: max(2%, env(safe-area-inset-top));
+    right: 5%;
+    gap: 5px;
+  }
+  #cinema-tools button,
+  #cinema-next button {
+    font-size: 11px;
+  }
+  #filmstage .generic .card-art {
+    background:
+      linear-gradient(#15252ac7, #112229d9),
+      var(--plate-image, none) center/cover;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #theatre,
+  #theatre * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+#receiver {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: manipulation;
+  background: #1b2326 url(assets/draw/w-first.webp) center/cover;
+}
+#scope {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#receiver[hidden] {
+  display: none !important;
+}
+#receiver.handoff {
+  pointer-events: none;
+  animation: contact-handoff 0.18s linear both;
+}
+@keyframes contact-handoff {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+#theatre:not(.readable) #cinema-next {
+  visibility: hidden;
+}
+#filmstage .identified:not(.ink-set) .plate-copy {
+  animation: name-on-film 0.36s cubic-bezier(0.16, 0.68, 0.18, 1) both;
+}
+@keyframes name-on-film {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  #receiver {
+    background-image: url(assets/draw/p-first.webp);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #receiver,
+  #filmstage .arrival-wide::after,
+  #filmstage * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+#coupler-scene,
+#coupler-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#coupler-scene {
+  animation: coupler-focus 0.24s ease-out both;
+}
+#coupler-scene[hidden] {
+  display: none;
+}
+#coupler {
+  position: absolute;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#coupler:active {
+  cursor: grabbing;
+}
+#coupler:focus-visible {
+  outline: 2px dashed #f6d99d;
+  outline-offset: 5px;
+}
+#coupler-help {
+  position: absolute;
+  bottom: max(7.8%, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 91%;
+  margin: 0;
+  padding: 0.45em 0.95em;
+  border-radius: 2px;
+  color: #f6e8d3;
+  background: #0c1115d9;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.4vw, 1.02rem);
+  font-weight: 500;
+  line-height: 1.55;
+  pointer-events: none;
+}
+@keyframes coupler-focus {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #coupler-scene {
+    animation: none;
+  }
+}
+
+@media (min-aspect-ratio: 6/5) {
+  #coupler-help {
+    left: 4%;
+    bottom: 7%;
+    max-width: 34%;
+    transform: none;
+    text-align: left;
+  }
+}

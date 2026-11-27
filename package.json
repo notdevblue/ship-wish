@@ -1,1 +1,1 @@
-{"name":"ship-wish-build","private":true,"devDependencies":{"esbuild":"0.28.2","playwright":"1.65.1","three":"0.183.2"}}
+{"name":"ship-wish-build","private":true,"devDependencies":{"playwright":"1.65.1"}}

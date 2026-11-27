@@ -1,0 +1,435 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const sources = ['src/rules.js', 'src/storage.js', 'src/draw.js'].map(read).join('\n');
+const assets = {fleet: JSON.parse(read('data/fleet.json')), pickupIds: JSON.parse(read('data/pickups.json'))};
+const key = 'ship-wish/v3';
+
+function memory() {
+  const map = new Map();
+  return {
+    getItem: k => map.get(k) ?? null,
+    setItem: (k, value) => map.set(k, value)
+  };
+}
+function tab(store, locks = null) {
+  const listeners = {};
+  const window = {localStorage: store, ShipDrawOptions: {locks}, navigator: {},
+    addEventListener: (name, fn) => { listeners[name] = fn; }};
+  const scope = vm.createContext({window, WishAssets: assets});
+  vm.runInContext(sources, scope);
+  return {api: window.ShipDraw, notify: () => listeners.storage({key}), rolls: values => {
+    scope.rolls = Array.from(values);
+    vm.runInContext('Math.random = () => rolls.shift() ?? .01', scope);
+  }};
+}
+const snapshot = store => JSON.parse(store.getItem(key));
+
+test('v2 split pity and v3 flat wallets retain balance, known copies and sound', () => {
+  const store = memory();
+  store.setItem('ship-wish/v2', JSON.stringify({balance: 13, pity: {'flight-ready': 12, 'in-concept': 24},
+    history: ['rifle', 'missing', 'rifle', 'pistol']}));
+  store.setItem('ship-wish/sound', 'off');
+  const {api, rolls} = tab(store);
+  assert.equal(store.getItem(key), null);
+  assert.equal(api.get().wallet.pity, 24);
+  assert.equal(api.get().sound, false);
+  assert.equal(api.get().owned.rifle, 2);
+  rolls([.1, 0]);
+  assert.equal(api.pull(1), true);
+  assert.equal(snapshot(store).balance, 12);
+  assert.equal(snapshot(store).owned.rifle, 3);
+  assert.equal(snapshot(store).pending.copies[0], 3);
+  assert.equal(snapshot(store).wallet, undefined);
+  store.setItem(key, JSON.stringify({balance: 7, pity: 63, guaranteed: true, history: ['pistol', 'pistol'],
+    owned: {pistol: 34, 'ship-28': 8}, sound: true}));
+  const loaded = tab(store).api.get();
+  assert.equal(loaded.wallet.balance, 7);
+  assert.equal(loaded.wallet.pity, 63);
+  assert.equal(loaded.wallet.guaranteed, true);
+  assert.equal(loaded.owned.pistol, 34);
+  assert.equal(loaded.owned['ship-28'], 8);
+  assert.equal(loaded.sound, true);
+});
+
+test('one atomic debit and eleven ordered rewards survive reload, skip and stale callbacks', () => {
+  const store = memory(), first = tab(store);
+  first.rolls([...Array(27).fill(.99), .99, .90, .01, 0]); // Nine ordinary ships, a pickup, bonus vehicle.
+  assert.equal(first.api.pull(10), true);
+  const open = first.api.get();
+  assert.equal(open.count, 10);
+  assert.equal(open.drops.length, 11);
+  assert.equal(open.items[open.drops[10]].kind, 'ground');
+  assert.equal(open.wallet.balance, 110);
+  assert.equal(first.api.pull(10), false);
+  assert.equal(first.api.settle(open.token), true);
+  assert.equal(first.api.settle(open.token), false);
+  const recovered = tab(store).api;
+  const reveal = recovered.get();
+  assert.equal(reveal.phase, 'reveal');
+  assert.deepEqual([...reveal.drops], [...open.drops]);
+  assert.equal(recovered.next(), false);
+  assert.equal(recovered.settle(reveal.token), true);
+  assert.equal(recovered.next(), true);
+  assert.equal(recovered.settle(reveal.token), false);
+  assert.equal(recovered.get().index, 1);
+  assert.equal(recovered.skip(), true);
+  assert.equal(recovered.get().index, 9);
+  assert.equal(recovered.get().current, open.banner);
+  assert.equal(recovered.skip(), false);
+  assert.equal(recovered.settle(recovered.get().token), true);
+  assert.equal(recovered.skip(), true);
+  assert.equal(recovered.get().index, 10);
+  assert.equal(recovered.get().phase, 'result');
+  assert.equal(recovered.close(), true);
+  assert.equal(recovered.get().wallet.balance, 110);
+  assert.equal(recovered.get().wallet.history.length, 11);
+  assert.equal(recovered.refill(), true);
+  assert.equal(recovered.get().wallet.balance, 120);
+});
+
+test('a single five-star in slot zero enters the reveal from the envelope and stays there until identified', () => {
+  const store = memory(), {api, rolls} = tab(store);
+  rolls([.99, .90, .01]);
+  api.pull(1);
+  const opening = api.get();
+  assert.equal(opening.canSkip, true);
+  assert.equal(api.skip(), true);
+  const parked = api.get();
+  assert.equal(parked.current, opening.banner);
+  assert.equal(parked.index, 0);
+  assert.equal(parked.phase, 'reveal');
+  assert.equal(parked.canSkip, false);
+  const raw = store.getItem(key);
+  assert.equal(api.skip(), false);
+  assert.equal(api.settle(opening.token), false);
+  assert.equal(store.getItem(key), raw);
+  const resumed = tab(store).api;
+  assert.equal(resumed.get().token, parked.token);
+  assert.equal(resumed.skip(), false);
+  assert.equal(resumed.settle(parked.token), true);
+  assert.equal(tab(store).api.get().canSkip, true);
+  assert.equal(resumed.skip(), true);
+  assert.equal(resumed.get().phase, 'result');
+  assert.equal(resumed.get().canSkip, false);
+  assert.equal(resumed.get().wallet.balance, 119);
+});
+
+test('skipping stops at each five in order, across repeated input, concurrent settlement and reload', async () => {
+  let tail = Promise.resolve();
+  const locks = {request(_, work) { return tail = tail.then(work); }};
+  const store = memory(), first = tab(store, locks);
+  // Rifle, off-banner five, rifle, guaranteed pickup, another pickup, ground, then gear.
+  first.rolls([0, 0, .99, .90, .8, 0, 0, 0, .99, .90, .99, .90, .1, .90, 0]);
+  await first.api.pull(10);
+  const paid = snapshot(store);
+  const {banner, drops} = paid.pending;
+  assert.notEqual(drops[1], banner);
+  assert.equal(first.api.get().items[drops[1]].tier, 5);
+  assert.equal(drops[3], banner);
+  assert.equal(drops[4], banner);
+
+  assert.deepEqual(await Promise.all([first.api.skip(), first.api.skip()]), [true, false]);
+  assert.equal(first.api.get().index, 1);
+  assert.equal(await first.api.refill(), false);
+  const second = tab(store, locks).api;
+  // A skip pressed while the second tab still sees the fourth contact must not
+  // pass the ship just because the first tab's name settlement wins the lock.
+  assert.deepEqual(await Promise.all([first.api.settle(first.api.get().token), second.skip()]), [true, false]);
+  assert.equal(second.get().index, 1);
+  assert.equal(second.get().ready, true);
+  assert.equal(await second.next(), true);
+  assert.equal(second.get().current, 'rifle');
+  assert.equal(await second.skip(), true);
+  assert.equal(second.get().index, 3);
+  assert.equal(await second.skip(), false);
+  assert.equal(await second.settle(second.get().token), true);
+  assert.equal(await second.skip(), true);
+  assert.equal(second.get().index, 4);
+  assert.equal(second.get().canSkip, false);
+  const last = tab(store).api;
+  assert.equal(last.skip(), false);
+  assert.equal(last.settle(last.get().token), true);
+  assert.equal(last.skip(), true);
+  assert.equal(last.get().phase, 'result');
+  assert.equal(last.get().index, 9);
+  assert.equal(last.close(), true);
+  assert.deepEqual(snapshot(store), {...paid, pending: null});
+});
+
+test('a featured preview uses the selected card, writes no receipt and disappears on reload', () => {
+  const store = memory(), {api, rolls} = tab(store);
+  rolls([.1]);
+  api.select('ship-170');
+  const before = store.getItem(key);
+  assert.equal(api.preview(), true);
+  const first = api.get();
+  assert.equal(first.preview, true);
+  assert.equal(first.current, 'ship-170');
+  assert.equal(first.items[first.current].artUrl.startsWith('studies/star-citizen/'), true);
+  assert.equal(api.pull(1), false);
+  assert.equal(tab(store).api.get().phase, 'banner');
+  assert.equal(api.settle(first.token), true);
+  assert.equal(api.next(), true);
+  assert.equal(api.settle(api.get().token), true);
+  assert.equal(api.close(), true);
+  assert.equal(store.getItem(key), before);
+  api.preview();
+  assert.notEqual(api.get().transactionId, first.transactionId);
+  assert.equal(api.settle(first.token), false);
+  assert.equal(api.skip(), false);
+  assert.equal(api.settle(api.get().token), true);
+  assert.equal(api.skip(), true);
+  assert.equal(api.close(), true);
+  assert.equal(store.getItem(key), before);
+});
+
+test('preview misses, cross-banner guarantees and paid guarantees use independent progress', () => {
+  const store = memory();
+  store.setItem(key, JSON.stringify({balance: 20, pity: 89, guaranteed: true, history: []}));
+  const {api, rolls} = tab(store);
+  function finish() {
+    assert.equal(api.settle(api.get().token), true);
+    assert.equal(api.skip(), true);
+    assert.equal(api.close(), true);
+  }
+  let paid = store.getItem(key);
+  rolls([.5, 0]);
+  assert.equal(api.preview(), true);
+  const miss = api.get();
+  assert.equal(miss.current, miss.ordinaryFive[0]);
+  assert.equal(miss.previewGuaranteed, true);
+  assert.equal(miss.wallet.guaranteed, true);
+  assert.equal(api.preview(), false);
+  finish();
+  assert.equal(store.getItem(key), paid);
+  assert.equal(tab(store).api.get().previewGuaranteed, false);
+
+  api.select('ship-175');
+  paid = store.getItem(key);
+  rolls([.99, .5, .75]);
+  api.preview();
+  assert.equal(api.get().current, 'ship-175');
+  assert.equal(api.get().previewGuaranteed, false);
+  finish();
+  api.preview();
+  assert.ok(api.get().ordinaryFive.includes(api.get().current));
+  assert.equal(api.get().previewGuaranteed, true);
+  finish();
+  assert.equal(store.getItem(key), paid);
+
+  assert.equal(api.pull(1), true);
+  assert.equal(api.get().drops[0], 'ship-175');
+  assert.equal(api.get().previewGuaranteed, true);
+  assert.equal(api.get().wallet.guaranteed, false);
+  assert.equal(api.get().wallet.balance, 19);
+  assert.deepEqual([...api.get().wallet.history], ['ship-175']);
+  assert.equal(tab(store).api.get().wallet.guaranteed, false);
+  api.skip();
+  finish();
+  api.select('ship-63');
+  api.preview();
+  assert.equal(api.get().current, 'ship-63');
+  assert.equal(api.get().previewGuaranteed, false);
+  assert.equal(api.get().wallet.guaranteed, false);
+});
+
+test('a remote paid receipt supersedes free preview without advancing or overwriting it', () => {
+  const store = memory(), a = tab(store), b = tab(store);
+  a.api.preview();
+  const stale = a.api.get().token;
+  b.rolls([.01, .01]);
+  assert.equal(b.api.pull(1), true);
+  const paid = store.getItem(key);
+  assert.equal(a.api.settle(stale), false);
+  assert.equal(a.api.get().preview, false);
+  assert.equal(a.api.get().phase, 'opening');
+  assert.equal(a.api.preview(), false);
+  assert.equal(store.getItem(key), paid);
+  b.api.skip();
+  a.notify();
+  assert.equal(a.api.get().phase, 'result');
+  assert.equal(a.api.get().owned.rifle, 1);
+});
+
+test('queued tabs serialize the same banner input and reject stale paid/preview callbacks', async () => {
+  let tail = Promise.resolve();
+  const locks = {request(name, action) {
+    assert.equal(name, key);
+    const done = tail.then(action);
+    tail = done.catch(() => {});
+    return done;
+  }};
+  const store = memory(), a = tab(store, locks), b = tab(store, locks);
+  a.rolls([]);
+  b.rolls([]);
+  assert.deepEqual(await Promise.all([a.api.pull(10), b.api.pull(10), a.api.preview()]), [true, false, false]);
+  assert.equal(snapshot(store).balance, 110);
+  assert.equal(snapshot(store).pending.count, 10);
+  const opening = b.api.get().token;
+  assert.deepEqual(await Promise.all([a.api.skip(), b.api.settle(opening)]), [true, false]);
+  assert.equal(snapshot(store).pending.phase, 'result');
+});
+
+test('failed storage writes keep the prior wallet and receipt, while denied storage can play in memory', () => {
+  const store = memory();
+  store.setItem(key, JSON.stringify({balance: 17, pity: 89, guaranteed: true, history: []}));
+  const write = store.setItem;
+  store.setItem = () => { throw Object.assign(new Error('full'), {name: 'QuotaExceededError'}); };
+  const {api} = tab(store);
+  assert.equal(api.pull(1), false);
+  assert.equal(api.get().error, 'save');
+  assert.equal(api.get().wallet.balance, 17);
+  assert.equal(api.get().phase, 'banner');
+  store.setItem = write;
+  assert.equal(api.pull(1), true);
+  assert.equal(api.get().wallet.balance, 16);
+  assert.equal(api.get().current, 'ship-28');
+  assert.equal(api.get().error, null);
+  const blocked = tab({getItem() { throw new Error('denied'); }}).api;
+  assert.equal(blocked.get().persistent, false);
+  assert.equal(blocked.pull(1), true);
+  assert.equal(blocked.get().wallet.balance, 119);
+});
+
+test('a zero balance and capped historical copies survive missing optional fields', () => {
+  const store = memory();
+  store.setItem(key, JSON.stringify({balance: 0, history: Array(180).fill('helmet'), pending: {count: 1}}));
+  const {api} = tab(store);
+  assert.equal(api.get().wallet.balance, 0);
+  assert.equal(api.get().owned.helmet, 180);
+  assert.equal(api.pull(1), false);
+  const before = store.getItem(key);
+  assert.equal(api.preview(), true);
+  assert.equal(api.skip(), false);
+  assert.equal(api.settle(api.get().token), true);
+  assert.equal(api.skip(), true);
+  assert.equal(api.close(), true);
+  assert.equal(store.getItem(key), before);
+  assert.equal(api.refill(), true);
+  assert.equal(snapshot(store).owned.helmet, 180);
+});
+
+test('write-only permission denial keeps the previously readable wallet in memory', () => {
+  const store = memory();
+  store.setItem(key, JSON.stringify({balance: 3, pity: 7, history: []}));
+  store.setItem = () => { throw Object.assign(new Error('denied'), {name: 'SecurityError'}); };
+  const {api, rolls} = tab(store);
+  rolls([]);
+  assert.equal(api.pull(1), true);
+  assert.equal(api.get().wallet.balance, 2);
+  assert.equal(api.get().persistent, false);
+  assert.equal(api.skip(), true);
+  assert.equal(api.close(), true);
+  assert.equal(api.get().wallet.balance, 2);
+  assert.equal(snapshot(store).balance, 3);
+});
+
+function failWrites(store) {
+  const set = store.setItem;
+  const attempts = [];
+  store.setItem = (k, raw) => {
+    attempts.push(JSON.parse(raw));
+    throw Object.assign(new Error('full'), {name: 'QuotaExceededError'});
+  };
+  return {attempts, restore: () => { store.setItem = set; }};
+}
+
+test('retry commits exactly the original rolled items and does not spend twice', () => {
+  for (const useOriginalButton of [true, false]) {
+    const store = memory(), {api, rolls} = tab(store);
+    rolls([.99, .90, .01]);
+    const failing = failWrites(store);
+    assert.equal(api.pull(1), false);
+    const original = failing.attempts[0];
+    assert.equal(original.pending.drops[0], 'ship-28');
+    rolls([.01, .01]);
+    assert.equal(api.retry(), false);
+    assert.deepEqual(failing.attempts[1], original);
+    failing.restore();
+    assert.equal(useOriginalButton ? api.pull(1) : api.retry(), true);
+    assert.deepEqual(snapshot(store), original);
+    assert.equal(api.retry(), false);
+    assert.equal(api.get().wallet.balance, 119);
+  }
+});
+
+test('retry resumes the same paid phase and preserves sound changes from this or another tab', () => {
+  const store = memory(), a = tab(store);
+  a.rolls([.01, .01]);
+  a.api.pull(1);
+  const open = a.api.get(), b = tab(store);
+  const failing = failWrites(store);
+  assert.equal(a.api.settle(open.token), false);
+  assert.equal(a.api.get().phase, 'opening');
+  assert.equal(a.api.sound(false), false);
+  failing.restore();
+  assert.equal(a.api.sound(false), true);
+  assert.equal(a.api.get().error, 'save');
+  assert.equal(a.api.sound(true), true);
+  assert.equal(b.api.sound(false), true);
+  a.notify();
+  assert.equal(a.api.get().error, 'save');
+  assert.equal(a.api.retry(), true);
+  assert.equal(a.api.get().sound, false);
+  assert.equal(a.api.get().phase, 'reveal');
+  assert.equal(a.api.get().transactionId, open.transactionId);
+  assert.deepEqual([...a.api.get().wallet.history], [...open.wallet.history]);
+  const failedReady = failWrites(store);
+  assert.equal(a.api.settle(a.api.get().token), false);
+  failedReady.restore();
+  assert.equal(a.api.retry(), true);
+  assert.equal(a.api.next(), true);
+  const failedArrival = failWrites(store);
+  assert.equal(a.api.settle(a.api.get().token), false);
+  failedArrival.restore();
+  assert.equal(a.api.retry(), true);
+  assert.equal(a.api.get().phase, 'result');
+  assert.equal(a.api.get().wallet.balance, 119);
+});
+
+test('two purchase clicks queued before a write failure share their original rolled receipt', async () => {
+  const store = memory(), locks = {request: (_, work) => Promise.resolve().then(work)};
+  const {api, rolls} = tab(store, locks);
+  rolls([.99, .90, .01, .01, .01]);
+  const failing = failWrites(store);
+  assert.deepEqual(await Promise.all([api.pull(1), api.pull(1)]), [false, false]);
+  assert.equal(failing.attempts.length, 2);
+  assert.equal(failing.attempts[0].pending.drops[0], 'ship-28');
+  assert.deepEqual(failing.attempts[0], failing.attempts[1]);
+  failing.restore();
+  assert.equal(await api.retry(), true);
+  assert.deepEqual(snapshot(store), failing.attempts[0]);
+});
+
+test('stale retry never replaces a changed wallet or a remotely advanced receipt', () => {
+  const store = memory();
+  store.setItem(key, JSON.stringify({balance: 10, pity: 2, history: []}));
+  const a = tab(store), b = tab(store);
+  a.rolls([]);
+  const failPurchase = failWrites(store);
+  assert.equal(a.api.pull(10), false);
+  failPurchase.restore();
+  assert.equal(b.api.refill(), true); // Banner token is identical, wallet balance is different.
+  const refilled = store.getItem(key);
+  assert.equal(a.api.retry(), false);
+  assert.equal(a.api.get().error, null);
+  assert.equal(a.api.get().wallet.balance, 120);
+  assert.equal(store.getItem(key), refilled);
+  assert.equal(a.api.pull(1), true);
+  const open = a.api.get();
+  const failProgress = failWrites(store);
+  assert.equal(a.api.settle(open.token), false);
+  failProgress.restore();
+  b.notify();
+  assert.equal(b.api.skip(), true);
+  const completed = store.getItem(key);
+  assert.equal(a.api.retry(), false);
+  assert.equal(a.api.get().phase, 'result');
+  assert.equal(store.getItem(key), completed);
+});

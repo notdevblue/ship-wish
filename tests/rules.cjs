@@ -22,6 +22,28 @@ test('hard pity miss and guarantee carry across pickups without mutating the inp
   assert.equal(win.state.pity,0);
 });
 
+test('50/50 selects only the active pickup or one of the equally sized standard five-star intervals', () => {
+  const expected = Object.keys(game.items).filter(id => {
+    const item = game.items[id];
+    return item.kind === 'ship' && item.tier === 5 && !game.limited.has(id);
+  });
+  assert.deepEqual([...game.ordinaryFive], expected);
+  assert.ok(expected.length > 0);
+  for (const banner of game.limited) {
+    const justUnderHalf = draw(R.initial(), 1, banner, .99, .90, .5 - Number.EPSILON);
+    assert.equal(justUnderHalf.drops[0], banner);
+    for (const [index, id] of expected.entries()) {
+      const halfwayThroughInterval = (index + .5) / expected.length;
+      const miss = draw(R.initial(), 1, banner, .99, .90, .5, halfwayThroughInterval);
+      assert.equal(miss.drops[0], id);
+      assert.equal(miss.state.guaranteed, true);
+    }
+    const win = game.drawFive(banner, true, () => assert.fail('A guaranteed five must not reroll'));
+    assert.equal(win.id, banner);
+    assert.equal(win.guaranteed, false);
+  }
+});
+
 test('a ten-pull that rolls only ships adds a vehicle without replacing the ships',()=>{
   const run=game.draw(R.initial(),10,'ship-28',()=>.99);
   assert.equal(run.drops.length,11);

@@ -37,6 +37,14 @@ const WishRules = (() => {
     }
     if (!ground.length || tiers.some((tier) => !ships[tier].length))
       throw new Error("Incomplete draw pool");
+    const ordinaryFive = Object.freeze(ships[5]);
+
+    function drawFive(active, guaranteed, random) {
+      if (guaranteed || random() < pickupRate / 100)
+        return { id: active, guaranteed: false };
+      const id = ordinaryFive[Math.floor(random() * ordinaryFive.length)];
+      return { id, guaranteed: true };
+    }
 
     function draw(state, count, active, random = Math.random) {
       if (
@@ -62,10 +70,10 @@ const WishRules = (() => {
           ? 5
           : tiers[tierRates.findIndex((rate) => roll < (sum += rate) / 100)];
         if (tier !== 5) return pick(ships[tier]);
-        const featured = guaranteed || random() < pickupRate / 100;
-        guaranteed = !featured;
+        const five = drawFive(active, guaranteed, random);
+        guaranteed = five.guaranteed;
         pity = 0;
-        return featured ? active : pick(ships[5]);
+        return five.id;
       });
       if (count === 10 && !drops.some((id) => items[id].kind === "ground")) {
         const slot = drops.findLastIndex((id) => items[id].kind === "gear");
@@ -85,7 +93,7 @@ const WishRules = (() => {
         },
       };
     }
-    return { items, limited, draw };
+    return { items, limited, ordinaryFive, drawFive, draw };
   }
   return {
     create,

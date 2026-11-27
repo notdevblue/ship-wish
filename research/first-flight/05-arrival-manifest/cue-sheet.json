@@ -1,0 +1,2186 @@
+{
+  "format": "Orbital Wish · 도킹 호출 / 선적 기록",
+  "fps": 24,
+  "frameIndexBase": 0,
+  "slotIndexBase": 1,
+  "rangeEnd": "exclusive",
+  "timecode": "MM:SS:FF, 24 fps non-drop",
+  "coordinates": "chapterFrame은 해당 장의 첫 프레임, filmFrame은 해당 MP4의 첫 프레임, item.sourceRange는 제작한 개별 장면의 첫 프레임을 기준으로 한다. 원본 영상의 초 단위 구간은 자료 항목에 있다.",
+  "files": {
+    "catalog": "catalog.html",
+    "pool": "pool.json",
+    "previousCut": "../04-docking-sequence/cut-list.json"
+  },
+  "inventory": {
+    "snapshot": "2026-11-27",
+    "totalAcrossBanners": 268,
+    "availablePerBanner": 263,
+    "ordinaryCount": 262,
+    "counts": {
+      "limited-5": 6,
+      "ship-3": 59,
+      "ship-4": 91,
+      "ship-5": 61,
+      "ship-0": 7,
+      "ground-4": 6,
+      "ground-3": 34,
+      "ground-0": 1,
+      "gear-3": 3
+    },
+    "rosterExclusions": [
+      {
+        "id": "ship-152",
+        "name": "Geotack Planetary Beacon",
+        "reason": "equipment, outside draw pools"
+      },
+      {
+        "id": "ship-153",
+        "name": "Geotack-X Planetary Beacon",
+        "reason": "equipment, outside draw pools"
+      }
+    ],
+    "noVerifiedFleetArt": [
+      "ship-194",
+      "ship-125",
+      "ship-156",
+      "ship-193",
+      "ship-195",
+      "ship-330",
+      "ship-329",
+      "ship-196",
+      "ship-72"
+    ]
+  },
+  "movies": [
+    {
+      "file": "orbital-wish-manifest.mp4",
+      "frameCount": 2276,
+      "durationSeconds": 94.83333333333333,
+      "durationTimecode": "01:34:20",
+      "chapters": [
+        {
+          "key": "mixed",
+          "label": "10회 호출 · 모든 보상 판독",
+          "startFrame": 0,
+          "endFrame": 911,
+          "timecode": "00:00:00",
+          "mode": "full_draw",
+          "activeBanner": "ship-28",
+          "ticketsSpent": 10,
+          "resultCount": 10,
+          "leadId": "ship-28",
+          "leadSlot": 10,
+          "before": {
+            "balance": 120,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "after": {
+            "balance": 110,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "drops": [
+            "helmet",
+            "ship-215",
+            "pistol",
+            "ship-242",
+            "ship-261",
+            "rifle",
+            "ship-240",
+            "ship-165",
+            "ship-154",
+            "ship-28"
+          ],
+          "landing": {
+            "slot": 10,
+            "itemId": "ship-28",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 822,
+              "filmFrame": 822
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 852,
+              "filmFrame": 852
+            },
+            "boardFirst": {
+              "chapterFrame": 853,
+              "filmFrame": 853
+            },
+            "holdFrames": 58,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 853,
+              "filmFrame": 853
+            }
+          },
+          "events": [
+            {
+              "op": "intro",
+              "chapterRange": [
+                0,
+                22
+              ],
+              "filmRange": [
+                0,
+                22
+              ],
+              "press": {
+                "chapterFrame": 12,
+                "filmFrame": 12
+              }
+            },
+            {
+              "op": "feed",
+              "chapterRange": [
+                22,
+                36
+              ],
+              "filmRange": [
+                22,
+                36
+              ]
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                36,
+                92
+              ],
+              "filmRange": [
+                36,
+                92
+              ],
+              "itemId": "helmet",
+              "slot": 1,
+              "name": "탐사 헬멧",
+              "kind": "gear",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                56
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "case_reconstruction",
+              "nameFirst": {
+                "chapterFrame": 62,
+                "filmFrame": 62
+              },
+              "nameCue": {
+                "chapterFrame": 63,
+                "filmFrame": 63
+              },
+              "provenanceRef": "gear:helmet"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                92,
+                158
+              ],
+              "filmRange": [
+                92,
+                158
+              ],
+              "itemId": "ship-215",
+              "slot": 2,
+              "name": "PTV",
+              "kind": "ground",
+              "tier": 0,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 122,
+                "filmFrame": 122
+              },
+              "nameCue": {
+                "chapterFrame": 123,
+                "filmFrame": 123
+              },
+              "provenanceRef": "fleet:ship-215"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                158,
+                214
+              ],
+              "filmRange": [
+                158,
+                214
+              ],
+              "itemId": "pistol",
+              "slot": 3,
+              "name": "Coda 권총",
+              "kind": "gear",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                56
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "case_reconstruction",
+              "nameFirst": {
+                "chapterFrame": 184,
+                "filmFrame": 184
+              },
+              "nameCue": {
+                "chapterFrame": 185,
+                "filmFrame": 185
+              },
+              "provenanceRef": "gear:pistol"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                214,
+                280
+              ],
+              "filmRange": [
+                214,
+                280
+              ],
+              "itemId": "ship-242",
+              "slot": 4,
+              "name": "Cutter",
+              "kind": "ship",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 233,
+                "filmFrame": 233
+              },
+              "nameCue": {
+                "chapterFrame": 234,
+                "filmFrame": 234
+              },
+              "provenanceRef": "fleet:ship-242"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                280,
+                346
+              ],
+              "filmRange": [
+                280,
+                346
+              ],
+              "itemId": "ship-261",
+              "slot": 5,
+              "name": "F8C Lightning",
+              "kind": "ship",
+              "tier": 0,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 315,
+                "filmFrame": 315
+              },
+              "nameCue": {
+                "chapterFrame": 316,
+                "filmFrame": 316
+              },
+              "provenanceRef": "fleet:ship-261"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                346,
+                402
+              ],
+              "filmRange": [
+                346,
+                402
+              ],
+              "itemId": "rifle",
+              "slot": 6,
+              "name": "P4-AR 소총",
+              "kind": "gear",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                56
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "case_reconstruction",
+              "nameFirst": {
+                "chapterFrame": 372,
+                "filmFrame": 372
+              },
+              "nameCue": {
+                "chapterFrame": 373,
+                "filmFrame": 373
+              },
+              "provenanceRef": "gear:rifle"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                402,
+                468
+              ],
+              "filmRange": [
+                402,
+                468
+              ],
+              "itemId": "ship-240",
+              "slot": 7,
+              "name": "STV",
+              "kind": "ground",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 423,
+                "filmFrame": 423
+              },
+              "nameCue": {
+                "chapterFrame": 424,
+                "filmFrame": 424
+              },
+              "provenanceRef": "fleet:ship-240"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                468,
+                534
+              ],
+              "filmRange": [
+                468,
+                534
+              ],
+              "itemId": "ship-165",
+              "slot": 8,
+              "name": "Vulture",
+              "kind": "ship",
+              "tier": 4,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 490,
+                "filmFrame": 490
+              },
+              "nameCue": {
+                "chapterFrame": 491,
+                "filmFrame": 491
+              },
+              "provenanceRef": "fleet:ship-165"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                534,
+                600
+              ],
+              "filmRange": [
+                534,
+                600
+              ],
+              "itemId": "ship-154",
+              "slot": 9,
+              "name": "Nova",
+              "kind": "ground",
+              "tier": 4,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 559,
+                "filmFrame": 559
+              },
+              "nameCue": {
+                "chapterFrame": 560,
+                "filmFrame": 560
+              },
+              "provenanceRef": "fleet:ship-154"
+            },
+            {
+              "op": "gate",
+              "chapterRange": [
+                600,
+                635
+              ],
+              "filmRange": [
+                600,
+                635
+              ],
+              "itemId": "ship-28",
+              "slot": 10,
+              "fiveContacts": {
+                "chapterFrame": 620,
+                "filmFrame": 620
+              }
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                635,
+                851
+              ],
+              "filmRange": [
+                635,
+                851
+              ],
+              "itemId": "ship-28",
+              "slot": 10,
+              "name": "Idris-P",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": true,
+              "sourceRange": [
+                0,
+                216
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 787,
+                "filmFrame": 787
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 800,
+                "filmFrame": 800
+              },
+              "wholeSubject": {
+                "chapterFrame": 769,
+                "filmFrame": 769
+              },
+              "provenanceRef": "previousCut:idris"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                851,
+                853
+              ],
+              "filmRange": [
+                851,
+                853
+              ],
+              "itemId": "ship-28",
+              "slot": 10
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                853,
+                911
+              ],
+              "filmRange": [
+                853,
+                911
+              ],
+              "itemId": "ship-28",
+              "slot": 10
+            }
+          ]
+        },
+        {
+          "key": "single",
+          "label": "1회 호출 · 일반 5성",
+          "startFrame": 911,
+          "endFrame": 1258,
+          "timecode": "00:37:23",
+          "mode": "full_draw",
+          "activeBanner": "ship-28",
+          "ticketsSpent": 1,
+          "resultCount": 1,
+          "leadId": "ship-27",
+          "leadSlot": 1,
+          "before": {
+            "balance": 110,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "after": {
+            "balance": 109,
+            "pity": 0,
+            "guaranteed": true
+          },
+          "drops": [
+            "ship-27"
+          ],
+          "landing": {
+            "slot": 1,
+            "itemId": "ship-27",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 258,
+              "filmFrame": 1169
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 288,
+              "filmFrame": 1199
+            },
+            "boardFirst": {
+              "chapterFrame": 289,
+              "filmFrame": 1200
+            },
+            "holdFrames": 58,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 289,
+              "filmFrame": 1200
+            }
+          },
+          "events": [
+            {
+              "op": "intro",
+              "chapterRange": [
+                0,
+                22
+              ],
+              "filmRange": [
+                911,
+                933
+              ],
+              "press": {
+                "chapterFrame": 12,
+                "filmFrame": 923
+              }
+            },
+            {
+              "op": "feed",
+              "chapterRange": [
+                22,
+                36
+              ],
+              "filmRange": [
+                933,
+                947
+              ]
+            },
+            {
+              "op": "gate",
+              "chapterRange": [
+                36,
+                71
+              ],
+              "filmRange": [
+                947,
+                982
+              ],
+              "itemId": "ship-27",
+              "slot": 1,
+              "fiveContacts": {
+                "chapterFrame": 56,
+                "filmFrame": 967
+              }
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                71,
+                287
+              ],
+              "filmRange": [
+                982,
+                1198
+              ],
+              "itemId": "ship-27",
+              "slot": 1,
+              "name": "Idris-M",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                216
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 223,
+                "filmFrame": 1134
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 236,
+                "filmFrame": 1147
+              },
+              "wholeSubject": {
+                "chapterFrame": 205,
+                "filmFrame": 1116
+              },
+              "provenanceRef": "previousCut:idris-m"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                287,
+                289
+              ],
+              "filmRange": [
+                1198,
+                1200
+              ],
+              "itemId": "ship-27",
+              "slot": 1
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                289,
+                347
+              ],
+              "filmRange": [
+                1200,
+                1258
+              ],
+              "itemId": "ship-27",
+              "slot": 1
+            }
+          ]
+        },
+        {
+          "key": "bonus",
+          "label": "10회 호출 · 11건 등록",
+          "startFrame": 1258,
+          "endFrame": 2192,
+          "timecode": "00:52:10",
+          "mode": "full_draw",
+          "activeBanner": "ship-175",
+          "ticketsSpent": 10,
+          "resultCount": 11,
+          "leadId": "ship-175",
+          "leadSlot": 6,
+          "before": {
+            "balance": 109,
+            "pity": 0,
+            "guaranteed": true
+          },
+          "after": {
+            "balance": 99,
+            "pity": 2,
+            "guaranteed": true
+          },
+          "drops": [
+            "ship-242",
+            "ship-242",
+            "ship-330",
+            "ship-261",
+            "ship-165",
+            "ship-175",
+            "ship-242",
+            "ship-125",
+            "ship-261",
+            "ship-242",
+            "ship-215"
+          ],
+          "landing": {
+            "slot": 11,
+            "itemId": "ship-215",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 838,
+              "filmFrame": 2096
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 868,
+              "filmFrame": 2126
+            },
+            "boardFirst": {
+              "chapterFrame": 869,
+              "filmFrame": 2127
+            },
+            "holdFrames": 65,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 869,
+              "filmFrame": 2127
+            },
+            "contiguousSourceHandle": {
+              "frames": 30,
+              "sourceStarts": {
+                "chapterFrame": 855,
+                "filmFrame": 2113
+              },
+              "firstFullyLandedMovingFrames": 16
+            }
+          },
+          "events": [
+            {
+              "op": "intro",
+              "chapterRange": [
+                0,
+                22
+              ],
+              "filmRange": [
+                1258,
+                1280
+              ],
+              "press": {
+                "chapterFrame": 12,
+                "filmFrame": 1270
+              }
+            },
+            {
+              "op": "feed",
+              "chapterRange": [
+                22,
+                36
+              ],
+              "filmRange": [
+                1280,
+                1294
+              ]
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                36,
+                102
+              ],
+              "filmRange": [
+                1294,
+                1360
+              ],
+              "itemId": "ship-242",
+              "slot": 1,
+              "name": "Cutter",
+              "kind": "ship",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 55,
+                "filmFrame": 1313
+              },
+              "nameCue": {
+                "chapterFrame": 56,
+                "filmFrame": 1314
+              },
+              "provenanceRef": "fleet:ship-242"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                102,
+                134
+              ],
+              "filmRange": [
+                1360,
+                1392
+              ],
+              "itemId": "ship-242",
+              "slot": 2,
+              "name": "Cutter",
+              "kind": "ship",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                34,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 104,
+                "filmFrame": 1362
+              },
+              "nameCue": {
+                "chapterFrame": 105,
+                "filmFrame": 1363
+              },
+              "provenanceRef": "fleet:ship-242",
+              "priorOccurrences": 1
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                134,
+                180
+              ],
+              "filmRange": [
+                1392,
+                1438
+              ],
+              "itemId": "ship-330",
+              "slot": 3,
+              "name": "Hyūn",
+              "kind": "ship",
+              "tier": 4,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                46
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "registry_plate",
+              "nameFirst": {
+                "chapterFrame": 143,
+                "filmFrame": 1401
+              },
+              "completePrintedName": {
+                "chapterFrame": 145,
+                "filmFrame": 1403
+              },
+              "readingCue": {
+                "chapterFrame": 146,
+                "filmFrame": 1404
+              },
+              "provenanceRef": "pool:ship-330"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                180,
+                246
+              ],
+              "filmRange": [
+                1438,
+                1504
+              ],
+              "itemId": "ship-261",
+              "slot": 4,
+              "name": "F8C Lightning",
+              "kind": "ship",
+              "tier": 0,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 215,
+                "filmFrame": 1473
+              },
+              "nameCue": {
+                "chapterFrame": 216,
+                "filmFrame": 1474
+              },
+              "provenanceRef": "fleet:ship-261"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                246,
+                312
+              ],
+              "filmRange": [
+                1504,
+                1570
+              ],
+              "itemId": "ship-165",
+              "slot": 5,
+              "name": "Vulture",
+              "kind": "ship",
+              "tier": 4,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 268,
+                "filmFrame": 1526
+              },
+              "nameCue": {
+                "chapterFrame": 269,
+                "filmFrame": 1527
+              },
+              "provenanceRef": "fleet:ship-165"
+            },
+            {
+              "op": "gate",
+              "chapterRange": [
+                312,
+                347
+              ],
+              "filmRange": [
+                1570,
+                1605
+              ],
+              "itemId": "ship-175",
+              "slot": 6,
+              "fiveContacts": {
+                "chapterFrame": 332,
+                "filmFrame": 1590
+              }
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                347,
+                585
+              ],
+              "filmRange": [
+                1605,
+                1843
+              ],
+              "itemId": "ship-175",
+              "slot": 6,
+              "name": "Kraken Privateer",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": true,
+              "sourceRange": [
+                0,
+                238
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 538,
+                "filmFrame": 1796
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 544,
+                "filmFrame": 1802
+              },
+              "wholeSubject": {
+                "chapterFrame": 510,
+                "filmFrame": 1768
+              },
+              "provenanceRef": "previousCut:privateer"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                585,
+                617
+              ],
+              "filmRange": [
+                1843,
+                1875
+              ],
+              "itemId": "ship-242",
+              "slot": 7,
+              "name": "Cutter",
+              "kind": "ship",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                34,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 587,
+                "filmFrame": 1845
+              },
+              "nameCue": {
+                "chapterFrame": 588,
+                "filmFrame": 1846
+              },
+              "provenanceRef": "fleet:ship-242",
+              "priorOccurrences": 2
+            },
+            {
+              "op": "gate",
+              "chapterRange": [
+                617,
+                652
+              ],
+              "filmRange": [
+                1875,
+                1910
+              ],
+              "itemId": "ship-125",
+              "slot": 8,
+              "fiveContacts": {
+                "chapterFrame": 637,
+                "filmFrame": 1895
+              }
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                652,
+                710
+              ],
+              "filmRange": [
+                1910,
+                1968
+              ],
+              "itemId": "ship-125",
+              "slot": 8,
+              "name": "Caterpillar Pirate Edition",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                58
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "registry_plate",
+              "nameFirst": {
+                "chapterFrame": 661,
+                "filmFrame": 1919
+              },
+              "completePrintedName": {
+                "chapterFrame": 666,
+                "filmFrame": 1924
+              },
+              "readingCue": {
+                "chapterFrame": 664,
+                "filmFrame": 1922
+              },
+              "provenanceRef": "pool:ship-125"
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                710,
+                742
+              ],
+              "filmRange": [
+                1968,
+                2000
+              ],
+              "itemId": "ship-261",
+              "slot": 9,
+              "name": "F8C Lightning",
+              "kind": "ship",
+              "tier": 0,
+              "isActivePickup": false,
+              "sourceRange": [
+                34,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 712,
+                "filmFrame": 1970
+              },
+              "nameCue": {
+                "chapterFrame": 713,
+                "filmFrame": 1971
+              },
+              "provenanceRef": "fleet:ship-261",
+              "priorOccurrences": 1
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                742,
+                774
+              ],
+              "filmRange": [
+                2000,
+                2032
+              ],
+              "itemId": "ship-242",
+              "slot": 10,
+              "name": "Cutter",
+              "kind": "ship",
+              "tier": 3,
+              "isActivePickup": false,
+              "sourceRange": [
+                34,
+                66
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 744,
+                "filmFrame": 2002
+              },
+              "nameCue": {
+                "chapterFrame": 745,
+                "filmFrame": 2003
+              },
+              "provenanceRef": "fleet:ship-242",
+              "priorOccurrences": 3
+            },
+            {
+              "op": "bonusTag",
+              "chapterRange": [
+                774,
+                789
+              ],
+              "filmRange": [
+                2032,
+                2047
+              ],
+              "itemId": "ship-215",
+              "slot": 11
+            },
+            {
+              "op": "item",
+              "chapterRange": [
+                789,
+                855
+              ],
+              "filmRange": [
+                2047,
+                2113
+              ],
+              "itemId": "ship-215",
+              "slot": 11,
+              "name": "PTV",
+              "kind": "ground",
+              "tier": 0,
+              "isActivePickup": false,
+              "sourceRange": [
+                0,
+                66
+              ],
+              "additionalGroundSlot": true,
+              "visualMode": "fleet_footage",
+              "nameFirst": {
+                "chapterFrame": 819,
+                "filmFrame": 2077
+              },
+              "nameCue": {
+                "chapterFrame": 820,
+                "filmFrame": 2078
+              },
+              "provenanceRef": "fleet:ship-215"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                855,
+                869
+              ],
+              "filmRange": [
+                2113,
+                2127
+              ],
+              "itemId": "ship-215",
+              "slot": 11
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                869,
+                934
+              ],
+              "filmRange": [
+                2127,
+                2192
+              ],
+              "itemId": "ship-215",
+              "slot": 11
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "startFrame": 2192,
+          "endFrame": 2276,
+          "timecode": "01:31:08"
+        }
+      ]
+    },
+    {
+      "file": "fleet-endings.mp4",
+      "frameCount": 942,
+      "durationSeconds": 39.25,
+      "durationTimecode": "00:39:06",
+      "chapters": [
+        {
+          "key": "idris",
+          "label": "이드리스-P",
+          "startFrame": 0,
+          "endFrame": 143,
+          "timecode": "00:00:00",
+          "mode": "known_lead_replay",
+          "activeBanner": "ship-28",
+          "ticketsSpent": 10,
+          "resultCount": 10,
+          "leadId": "ship-28",
+          "leadSlot": 7,
+          "before": {
+            "balance": 120,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "after": {
+            "balance": 110,
+            "pity": 3,
+            "guaranteed": false
+          },
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-4",
+            "ship-28",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "landing": {
+            "slot": 7,
+            "itemId": "ship-28",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 60,
+              "filmFrame": 60
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 90,
+              "filmFrame": 90
+            },
+            "boardFirst": {
+              "chapterFrame": 91,
+              "filmFrame": 91
+            },
+            "holdFrames": 52,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 91,
+              "filmFrame": 91
+            }
+          },
+          "events": [
+            {
+              "op": "item",
+              "chapterRange": [
+                0,
+                89
+              ],
+              "filmRange": [
+                0,
+                89
+              ],
+              "itemId": "ship-28",
+              "slot": 7,
+              "name": "Idris-P",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": true,
+              "sourceRange": [
+                127,
+                216
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 25,
+                "filmFrame": 25
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 38,
+                "filmFrame": 38
+              },
+              "wholeSubject": {
+                "chapterFrame": 7,
+                "filmFrame": 7
+              },
+              "provenanceRef": "previousCut:idris"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                89,
+                91
+              ],
+              "filmRange": [
+                89,
+                91
+              ],
+              "itemId": "ship-28",
+              "slot": 7
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                91,
+                143
+              ],
+              "filmRange": [
+                91,
+                143
+              ],
+              "itemId": "ship-28",
+              "slot": 7
+            }
+          ]
+        },
+        {
+          "key": "privateer",
+          "label": "크라켄 프라이비티어",
+          "startFrame": 143,
+          "endFrame": 286,
+          "timecode": "00:05:23",
+          "mode": "known_lead_replay",
+          "activeBanner": "ship-175",
+          "ticketsSpent": 10,
+          "resultCount": 10,
+          "leadId": "ship-175",
+          "leadSlot": 4,
+          "before": {
+            "balance": 120,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "after": {
+            "balance": 110,
+            "pity": 6,
+            "guaranteed": false
+          },
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "ship-175",
+            "helmet",
+            "ship-4",
+            "rifle",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "landing": {
+            "slot": 4,
+            "itemId": "ship-175",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 60,
+              "filmFrame": 203
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 90,
+              "filmFrame": 233
+            },
+            "boardFirst": {
+              "chapterFrame": 91,
+              "filmFrame": 234
+            },
+            "holdFrames": 52,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 91,
+              "filmFrame": 234
+            }
+          },
+          "events": [
+            {
+              "op": "item",
+              "chapterRange": [
+                0,
+                89
+              ],
+              "filmRange": [
+                143,
+                232
+              ],
+              "itemId": "ship-175",
+              "slot": 4,
+              "name": "Kraken Privateer",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": true,
+              "sourceRange": [
+                149,
+                238
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 42,
+                "filmFrame": 185
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 48,
+                "filmFrame": 191
+              },
+              "wholeSubject": {
+                "chapterFrame": 14,
+                "filmFrame": 157
+              },
+              "provenanceRef": "previousCut:privateer"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                89,
+                91
+              ],
+              "filmRange": [
+                232,
+                234
+              ],
+              "itemId": "ship-175",
+              "slot": 4
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                91,
+                143
+              ],
+              "filmRange": [
+                234,
+                286
+              ],
+              "itemId": "ship-175",
+              "slot": 4
+            }
+          ]
+        },
+        {
+          "key": "origin",
+          "label": "890 점프",
+          "startFrame": 286,
+          "endFrame": 429,
+          "timecode": "00:11:22",
+          "mode": "known_lead_replay",
+          "activeBanner": "ship-55",
+          "ticketsSpent": 10,
+          "resultCount": 10,
+          "leadId": "ship-55",
+          "leadSlot": 6,
+          "before": {
+            "balance": 120,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "after": {
+            "balance": 110,
+            "pity": 4,
+            "guaranteed": false
+          },
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-55",
+            "ship-4",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "landing": {
+            "slot": 6,
+            "itemId": "ship-55",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 60,
+              "filmFrame": 346
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 90,
+              "filmFrame": 376
+            },
+            "boardFirst": {
+              "chapterFrame": 91,
+              "filmFrame": 377
+            },
+            "holdFrames": 52,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 91,
+              "filmFrame": 377
+            }
+          },
+          "events": [
+            {
+              "op": "item",
+              "chapterRange": [
+                0,
+                89
+              ],
+              "filmRange": [
+                286,
+                375
+              ],
+              "itemId": "ship-55",
+              "slot": 6,
+              "name": "890 Jump",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": true,
+              "sourceRange": [
+                143,
+                232
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 25,
+                "filmFrame": 311
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 31,
+                "filmFrame": 317
+              },
+              "wholeSubject": {
+                "chapterFrame": 6,
+                "filmFrame": 292
+              },
+              "provenanceRef": "previousCut:origin"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                89,
+                91
+              ],
+              "filmRange": [
+                375,
+                377
+              ],
+              "itemId": "ship-55",
+              "slot": 6
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                91,
+                143
+              ],
+              "filmRange": [
+                377,
+                429
+              ],
+              "itemId": "ship-55",
+              "slot": 6
+            }
+          ]
+        },
+        {
+          "key": "javelin",
+          "label": "재블린",
+          "startFrame": 429,
+          "endFrame": 572,
+          "timecode": "00:17:21",
+          "mode": "known_lead_replay",
+          "activeBanner": "ship-63",
+          "ticketsSpent": 10,
+          "resultCount": 10,
+          "leadId": "ship-63",
+          "leadSlot": 8,
+          "before": {
+            "balance": 120,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "after": {
+            "balance": 110,
+            "pity": 2,
+            "guaranteed": false
+          },
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-4",
+            "pistol",
+            "ship-63",
+            "helmet",
+            "rifle"
+          ],
+          "landing": {
+            "slot": 8,
+            "itemId": "ship-63",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 60,
+              "filmFrame": 489
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 90,
+              "filmFrame": 519
+            },
+            "boardFirst": {
+              "chapterFrame": 91,
+              "filmFrame": 520
+            },
+            "holdFrames": 52,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 91,
+              "filmFrame": 520
+            }
+          },
+          "events": [
+            {
+              "op": "item",
+              "chapterRange": [
+                0,
+                89
+              ],
+              "filmRange": [
+                429,
+                518
+              ],
+              "itemId": "ship-63",
+              "slot": 8,
+              "name": "Javelin",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": true,
+              "sourceRange": [
+                139,
+                228
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 31,
+                "filmFrame": 460
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 37,
+                "filmFrame": 466
+              },
+              "wholeSubject": {
+                "chapterFrame": 7,
+                "filmFrame": 436
+              },
+              "provenanceRef": "previousCut:javelin"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                89,
+                91
+              ],
+              "filmRange": [
+                518,
+                520
+              ],
+              "itemId": "ship-63",
+              "slot": 8
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                91,
+                143
+              ],
+              "filmRange": [
+                520,
+                572
+              ],
+              "itemId": "ship-63",
+              "slot": 8
+            }
+          ]
+        },
+        {
+          "key": "pioneer",
+          "label": "파이오니어",
+          "startFrame": 572,
+          "endFrame": 715,
+          "timecode": "00:23:20",
+          "mode": "known_lead_replay",
+          "activeBanner": "ship-149",
+          "ticketsSpent": 10,
+          "resultCount": 10,
+          "leadId": "ship-149",
+          "leadSlot": 5,
+          "before": {
+            "balance": 120,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "after": {
+            "balance": 110,
+            "pity": 5,
+            "guaranteed": false
+          },
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "ship-149",
+            "ship-4",
+            "helmet",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "landing": {
+            "slot": 5,
+            "itemId": "ship-149",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 60,
+              "filmFrame": 632
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 90,
+              "filmFrame": 662
+            },
+            "boardFirst": {
+              "chapterFrame": 91,
+              "filmFrame": 663
+            },
+            "holdFrames": 52,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 91,
+              "filmFrame": 663
+            }
+          },
+          "events": [
+            {
+              "op": "item",
+              "chapterRange": [
+                0,
+                89
+              ],
+              "filmRange": [
+                572,
+                661
+              ],
+              "itemId": "ship-149",
+              "slot": 5,
+              "name": "Pioneer",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": true,
+              "sourceRange": [
+                159,
+                248
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 36,
+                "filmFrame": 608
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 42,
+                "filmFrame": 614
+              },
+              "wholeSubject": {
+                "chapterFrame": 16,
+                "filmFrame": 588
+              },
+              "provenanceRef": "previousCut:pioneer"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                89,
+                91
+              ],
+              "filmRange": [
+                661,
+                663
+              ],
+              "itemId": "ship-149",
+              "slot": 5
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                91,
+                143
+              ],
+              "filmRange": [
+                663,
+                715
+              ],
+              "itemId": "ship-149",
+              "slot": 5
+            }
+          ]
+        },
+        {
+          "key": "kraken",
+          "label": "크라켄",
+          "startFrame": 715,
+          "endFrame": 858,
+          "timecode": "00:29:19",
+          "mode": "known_lead_replay",
+          "activeBanner": "ship-170",
+          "ticketsSpent": 10,
+          "resultCount": 10,
+          "leadId": "ship-170",
+          "leadSlot": 9,
+          "before": {
+            "balance": 120,
+            "pity": 0,
+            "guaranteed": false
+          },
+          "after": {
+            "balance": 110,
+            "pity": 1,
+            "guaranteed": false
+          },
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-4",
+            "helmet",
+            "pistol",
+            "ship-170",
+            "rifle"
+          ],
+          "landing": {
+            "slot": 9,
+            "itemId": "ship-170",
+            "durationFrames": 31,
+            "start": {
+              "chapterFrame": 60,
+              "filmFrame": 775
+            },
+            "lastMovingTransform": {
+              "chapterFrame": 90,
+              "filmFrame": 805
+            },
+            "boardFirst": {
+              "chapterFrame": 91,
+              "filmFrame": 806
+            },
+            "holdFrames": 52,
+            "action": "carry_current_image_to_its_slot",
+            "seatSound": {
+              "chapterFrame": 91,
+              "filmFrame": 806
+            }
+          },
+          "events": [
+            {
+              "op": "item",
+              "chapterRange": [
+                0,
+                89
+              ],
+              "filmRange": [
+                715,
+                804
+              ],
+              "itemId": "ship-170",
+              "slot": 9,
+              "name": "Kraken",
+              "kind": "ship",
+              "tier": 5,
+              "isActivePickup": true,
+              "sourceRange": [
+                137,
+                226
+              ],
+              "additionalGroundSlot": false,
+              "visualMode": "dedicated_scene",
+              "nameFirst": {
+                "chapterFrame": 37,
+                "filmFrame": 752
+              },
+              "variantOrStatusFirst": {
+                "chapterFrame": 43,
+                "filmFrame": 758
+              },
+              "wholeSubject": {
+                "chapterFrame": 3,
+                "filmFrame": 718
+              },
+              "provenanceRef": "previousCut:kraken"
+            },
+            {
+              "op": "settle",
+              "chapterRange": [
+                89,
+                91
+              ],
+              "filmRange": [
+                804,
+                806
+              ],
+              "itemId": "ship-170",
+              "slot": 9
+            },
+            {
+              "op": "board",
+              "chapterRange": [
+                91,
+                143
+              ],
+              "filmRange": [
+                806,
+                858
+              ],
+              "itemId": "ship-170",
+              "slot": 9
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "startFrame": 858,
+          "endFrame": 942,
+          "timecode": "00:35:18"
+        }
+      ]
+    }
+  ],
+  "visualSources": {
+    "fleet": {
+      "ship-261": {
+        "name": "F8C Lightning",
+        "source_title": "Star Citizen — The Hunt Is On",
+        "source": "https://robertsspaceindustries.com/en/comm-link/transmission/19208-The-Hunt-Is-On",
+        "source_media": "https://media.robertsspaceindustries.com/yevnyhb197t5c/source.mp4",
+        "source_spans_seconds": [
+          [
+            4.18,
+            4.8
+          ],
+          [
+            5.9,
+            6.67
+          ],
+          [
+            6.855,
+            7.627
+          ]
+        ],
+        "action": "Nose and wing plates resolve in a hangar lightning pulse."
+      },
+      "ship-242": {
+        "name": "Cutter",
+        "source_title": "Star Citizen: IAE 2952 Part 1",
+        "source": "https://www.youtube.com/watch?v=az5Z8ZT1xNM",
+        "source_media": null,
+        "source_spans_seconds": [
+          [
+            206.68,
+            209.305
+          ]
+        ],
+        "action": "Lift jets light under the ramp, allowing the ship to climb clear of dust and lights."
+      },
+      "ship-165": {
+        "name": "Vulture",
+        "source_title": "Drake Vulture",
+        "source": "https://www.youtube.com/watch?v=BA7E1z8vMQE",
+        "source_media": null,
+        "source_spans_seconds": [
+          [
+            20.4,
+            21.995
+          ],
+          [
+            22.43,
+            23.8
+          ]
+        ],
+        "action": "Camera traverses the yellow housing and peels up to reveal the twin booms."
+      },
+      "ship-215": {
+        "name": "PTV",
+        "source_title": "Inside Star Citizen: Track Star",
+        "source": "https://www.youtube.com/watch?v=qkDTKDufQGw",
+        "source_media": null,
+        "source_spans_seconds": [
+          [
+            123.74,
+            124.79
+          ],
+          [
+            124.98,
+            125.751
+          ]
+        ],
+        "action": "Racing buggy rolls through from side detail to a frontal light band, then continues traveling.",
+        "tail_source_spans_seconds": [
+          [
+            125.773,
+            126.412
+          ]
+        ]
+      },
+      "ship-240": {
+        "name": "STV",
+        "source_title": "Greycat STV",
+        "source": "https://robertsspaceindustries.com/en/comm-link/transmission/18819-Greycat-STV",
+        "source_media": "https://media.robertsspaceindustries.com/dob8zy71lencg/source.mp4",
+        "source_spans_seconds": [
+          [
+            1.7,
+            5.45
+          ]
+        ],
+        "action": "Studio orbit brings both headlights into silhouette and reveals the orange open roll cage."
+      },
+      "ship-154": {
+        "name": "Nova",
+        "source_title": "Star Citizen: Hercules and Nova",
+        "source": "https://www.youtube.com/watch?v=TamoB9ubodE",
+        "source_media": null,
+        "source_spans_seconds": [
+          [
+            23.84,
+            24.8
+          ],
+          [
+            41.55,
+            43.05
+          ]
+        ],
+        "action": "Track and tread detail exits a shaded transport hold into the wider moving deck shot."
+      }
+    },
+    "gear": {
+      "helmet": {
+        "name": "탐사 헬멧",
+        "visualSource": "RSI Pembroke Helmet",
+        "captureArtist": "Weehamster",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourcePage": "https://starcitizen.tools/File:Pembroke_Helmet_-_In-game_SCT_logo.jpg",
+        "originalPublicationOrItem": "https://starcitizen.tools/Pembroke_Helmet",
+        "assetModification": "background isolation, crop, colour-balancing, depth relief, animated relighting and crate composite",
+        "castingNote": "The rules specify a generic exploration helmet; an RSI Pembroke image was cast in this role as a representative visual. Item/item name in the concept remains 탐사 헬멧."
+      },
+      "pistol": {
+        "name": "Coda 권총",
+        "visualSource": "Kastak Arms Coda",
+        "captureArtist": "Cloud Imperium Games",
+        "license": "Cloud Imperium IP",
+        "licenseUrl": "https://robertsspaceindustries.com/tos#intellectual_property",
+        "sourcePage": "https://starcitizen.tools/File:Coda_-_Flat_on_white_surface.png",
+        "originalPublicationOrItem": "https://robertsspaceindustries.com/media/9xrwqguf1mo7dr/source/JP08-03-March-Prowler-To-The-People.pdf",
+        "assetModification": "background isolation, crop, colour-balancing, depth relief, animated relighting and crate composite"
+      },
+      "rifle": {
+        "name": "P4-AR 소총",
+        "visualSource": "Behring P4-AR, Alpha 4.6 appearance",
+        "captureArtist": "Teizan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourcePage": "https://starcitizen.tools/File:P4-AR_4.6.png",
+        "originalPublicationOrItem": "https://starcitizen.tools/P4-AR_Rifle",
+        "assetModification": "background isolation, crop, colour-balancing, depth relief, animated relighting and crate composite"
+      }
+    },
+    "previousCut": {
+      "idris": {
+        "previousFilm": "orbital-wish-directors-cut.mp4",
+        "previousChapterKey": "idris",
+        "sceneFrameBase": 0
+      },
+      "idris-m": {
+        "previousFilm": "control-comparison.mp4",
+        "previousChapterKey": "idris-m",
+        "sceneFrameBase": 0
+      },
+      "origin": {
+        "previousFilm": "orbital-wish-directors-cut.mp4",
+        "previousChapterKey": "origin",
+        "sceneFrameBase": 0
+      },
+      "kraken": {
+        "previousFilm": "orbital-wish-directors-cut.mp4",
+        "previousChapterKey": "kraken",
+        "sceneFrameBase": 0
+      },
+      "privateer": {
+        "previousFilm": "orbital-wish-directors-cut.mp4",
+        "previousChapterKey": "privateer",
+        "sceneFrameBase": 0
+      },
+      "pioneer": {
+        "previousFilm": "orbital-wish-directors-cut.mp4",
+        "previousChapterKey": "pioneer",
+        "sceneFrameBase": 0
+      },
+      "javelin": {
+        "previousFilm": "orbital-wish-directors-cut.mp4",
+        "previousChapterKey": "javelin",
+        "sceneFrameBase": 0
+      }
+    }
+  },
+  "audioSources": [
+    {
+      "name": "VSCO 2 Community Edition",
+      "author": "Versilian Studios",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0",
+      "use": "오케스트라 실연 샘플을 연주해 새 악구 작성",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "CROWD",
+      "author": "SamuelGremaud",
+      "url": "https://freesound.org/people/SamuelGremaud/sounds/545756/",
+      "license": "CC0 1.0",
+      "use": "시장 현장음 발췌·공간 필터",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "100 CC0 SFX #2",
+      "author": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-sfx-2",
+      "license": "CC0 1.0",
+      "use": "효과음 편집·재조합",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "Mechanical Sounds",
+      "author": "Brian MacIntosh (BMacZero)",
+      "url": "https://opengameart.org/content/mechanical-sounds",
+      "license": "CC0 1.0",
+      "files": [
+        "lightclunk1.wav",
+        "mechanical2.wav",
+        "rattle1.wav"
+      ],
+      "use": "판독 장치 및 좌석·화물의 체결음",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "Propellor Plane Fly-By.wav",
+      "author": "digifishmusic",
+      "url": "https://freesound.org/people/digifishmusic/sounds/54968/",
+      "license": "CC BY 4.0",
+      "use": "발췌, 피치·재생 시간 조정, 필터링, 엔진음 합성",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

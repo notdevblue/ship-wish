@@ -1,0 +1,1538 @@
+{
+  "format": "Orbital Wish · 도킹 호출 편집 목록",
+  "frameRate": 24,
+  "frameIndexBase": 0,
+  "rangeEnd": "exclusive",
+  "timebaseNote": "filmFrame은 해당 MP4 첫 프레임, chapterFrame은 배너의 첫 프레임, shotSequenceFrame은 함선 컷신의 첫 프레임부터 센다. firstSourceSeconds/lastSourceSeconds는 양 끝 화면이 참조한 원본 시각의 근삿값이다. 뒤로 진행하는 숫자는 역방향 편집이다.",
+  "slotIndexBase": 1,
+  "readerModel": "optical-reader.blend",
+  "assetNotes": {
+    "kraken": "2018년 크라켄 계열 CGI",
+    "privateer": "2018년 크라켄 계열 CGI와 2019년 시장 원화를 바탕으로 새로 만든 호이스트 장면 조합",
+    "pioneer": "2017년 공개 형상. 후속 재설계의 외형과 구별",
+    "javelin": "UEES Gauntlet의 개발 중 영상을 사용한 재블린 함급 표현",
+    "sampleRights": "실연 샘플 및 녹음의 라이선스는 해당 소리에 적용된다. CIG 영상·미술의 권리는 별도다."
+  },
+  "sources": {
+    "aegis": {
+      "title": "Star Citizen | Behind the Ships: Aegis Idris-P · CIG, 2025",
+      "url": "https://www.youtube.com/watch?v=idFmqkJzXe8"
+    },
+    "gauntlet": {
+      "title": "Squadron 42 CitizenCon 2954 Live Gameplay Reveal · CIG, 2024",
+      "url": "https://www.youtube.com/watch?v=1H-0x4xk2Xk&t=250s"
+    },
+    "kraken": {
+      "title": "Drake Interplanetary – Kraken 2948 · CIG, 2018",
+      "url": "https://www.youtube.com/watch?v=to1kDbR4L4I"
+    },
+    "kraken-copy": {
+      "title": "Kraken 2948 · 영상 타임코드를 잰 30fps 사본",
+      "url": "https://www.gamereactor.eu/video/404743/Star+Citizen+-+Drake+Interplanetary+Kraken+2948/"
+    },
+    "privateer-art": {
+      "title": "Kraken Privateer · CIG, 2019, 시장 원화",
+      "url": "https://media.robertsspaceindustries.com/pvlo65ks7nfcp/source.jpg"
+    },
+    "privateer-page": {
+      "title": "Drake Kraken Privateer · CIG, 2019",
+      "url": "https://robertsspaceindustries.com/en/comm-link/transmission/16890-Kraken-Privateer"
+    },
+    "origin": {
+      "title": "Star Citizen: Origin 890 Jump · CIG, 2019",
+      "url": "https://www.youtube.com/watch?v=rvKS70FDZV8"
+    },
+    "kraken-page": {
+      "title": "Release the Kraken · CIG",
+      "url": "https://robertsspaceindustries.com/en/comm-link/transmission/16772-Release-The-Kraken"
+    },
+    "origin-page": {
+      "title": "Origin 890 Jump · CIG",
+      "url": "https://robertsspaceindustries.com/en/comm-link/transmission/17204-Origin-890-Jump"
+    },
+    "pioneer-page": {
+      "title": "Consolidated Outland Pioneer · CIG, 2017",
+      "url": "https://robertsspaceindustries.com/en/comm-link/transmission/16200-Consolidated-Outland-Pioneer"
+    },
+    "pioneer": {
+      "title": "Star Citizen: Meet the Consolidated Outland Pioneer · CIG, 2017",
+      "url": "https://www.youtube.com/watch?v=olxI7X7eac8"
+    }
+  },
+  "audioSources": [
+    {
+      "name": "VSCO 2 Community Edition",
+      "author": "Versilian Studios",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "license": "CC0 1.0",
+      "use": "오케스트라 실연 샘플을 연주해 새 악구 작성",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "CROWD",
+      "author": "SamuelGremaud",
+      "url": "https://freesound.org/people/SamuelGremaud/sounds/545756/",
+      "license": "CC0 1.0",
+      "use": "시장 현장음 발췌·공간 필터",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "100 CC0 SFX #2",
+      "author": "rubberduck",
+      "url": "https://opengameart.org/content/100-cc0-sfx-2",
+      "license": "CC0 1.0",
+      "use": "효과음 편집·재조합",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "Mechanical Sounds",
+      "author": "Brian MacIntosh (BMacZero)",
+      "url": "https://opengameart.org/content/mechanical-sounds",
+      "license": "CC0 1.0",
+      "files": [
+        "lightclunk1.wav",
+        "mechanical2.wav",
+        "rattle1.wav"
+      ],
+      "use": "판독 장치 및 좌석·화물의 체결음",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "Propellor Plane Fly-By.wav",
+      "author": "digifishmusic",
+      "url": "https://freesound.org/people/digifishmusic/sounds/54968/",
+      "license": "CC BY 4.0",
+      "use": "발췌, 피치·재생 시간 조정, 필터링, 엔진음 합성",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "movies": [
+    {
+      "file": "orbital-wish-directors-cut.mp4",
+      "frames": 2189,
+      "durationSeconds": 91.208333,
+      "chapters": [
+        {
+          "key": "idris",
+          "label": "이드리스-P",
+          "startFrame": 0,
+          "endFrame": 338,
+          "frameCount": 338,
+          "activeBannerId": "ship-28",
+          "pickupWin": true,
+          "pickupSlot": 7,
+          "featuredSlotInFilm": 7,
+          "featuredItemInFilm": "ship-28",
+          "drawLeadId": "ship-28",
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-4",
+            "ship-28",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "shots": [
+            {
+              "action": "함장이 자리에 앉는다",
+              "source": "aegis",
+              "sequenceRange": [
+                0,
+                44
+              ],
+              "chapterRange": [
+                88,
+                132
+              ],
+              "filmRange": [
+                88,
+                132
+              ],
+              "firstSourceSeconds": 396.94,
+              "lastSourceSeconds": 398.373
+            },
+            {
+              "action": "옆얼굴의 시선이 앞으로 향한다",
+              "source": "aegis",
+              "sequenceRange": [
+                44,
+                80
+              ],
+              "chapterRange": [
+                132,
+                168
+              ],
+              "filmRange": [
+                132,
+                168
+              ],
+              "firstSourceSeconds": 401.79,
+              "lastSourceSeconds": 402.957
+            },
+            {
+              "action": "구름 사이의 선수가 햇빛을 받는다",
+              "source": "aegis",
+              "sequenceRange": [
+                80,
+                134
+              ],
+              "chapterRange": [
+                168,
+                222
+              ],
+              "filmRange": [
+                168,
+                222
+              ],
+              "firstSourceSeconds": 523.92,
+              "lastSourceSeconds": 525.687
+            },
+            {
+              "action": "옆으로 지나가는 황색 P형",
+              "source": "aegis",
+              "sequenceRange": [
+                134,
+                216
+              ],
+              "chapterRange": [
+                222,
+                304
+              ],
+              "filmRange": [
+                222,
+                304
+              ],
+              "firstSourceSeconds": 525.877,
+              "lastSourceSeconds": 527.927
+            }
+          ],
+          "events": [
+            {
+              "key": "input",
+              "chapterFrame": 12,
+              "filmFrame": 12,
+              "description": "버튼 입력 / 추첨 저장"
+            },
+            {
+              "key": "feed",
+              "chapterFrame": 18,
+              "filmFrame": 18,
+              "description": "필름 이송 시작"
+            },
+            {
+              "key": "contact",
+              "chapterFrame": 53,
+              "filmFrame": 53,
+              "description": "선택 칸의 접점음이 빈다"
+            },
+            {
+              "key": "grade",
+              "chapterFrame": 73,
+              "filmFrame": 73,
+              "description": "다섯 발광 접점 / 5성 판독"
+            },
+            {
+              "key": "scene",
+              "chapterFrame": 88,
+              "filmFrame": 88,
+              "description": "함선별 공간의 첫 프레임"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 88,
+              "filmFrame": 88,
+              "description": "함장이 자리에 앉는다",
+              "shotSequenceFrame": 0
+            },
+            {
+              "key": "action",
+              "chapterFrame": 116,
+              "filmFrame": 116,
+              "description": "좌석 걸쇠",
+              "shotSequenceFrame": 28
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 132,
+              "filmFrame": 132,
+              "description": "옆얼굴의 시선이 앞으로 향한다",
+              "shotSequenceFrame": 44
+            },
+            {
+              "key": "action",
+              "chapterFrame": 156,
+              "filmFrame": 156,
+              "description": "함장의 시선",
+              "shotSequenceFrame": 68
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 168,
+              "filmFrame": 168,
+              "description": "구름 사이의 선수가 햇빛을 받는다",
+              "shotSequenceFrame": 80
+            },
+            {
+              "key": "action",
+              "chapterFrame": 214,
+              "filmFrame": 214,
+              "description": "선수 반사광",
+              "shotSequenceFrame": 126
+            },
+            {
+              "key": "wide",
+              "chapterFrame": 222,
+              "filmFrame": 222,
+              "description": "전신이 읽히는 박자"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 222,
+              "filmFrame": 222,
+              "description": "옆으로 지나가는 황색 P형",
+              "shotSequenceFrame": 134
+            },
+            {
+              "key": "title",
+              "chapterFrame": 240,
+              "filmFrame": 240,
+              "description": "제조사·함명 시작"
+            },
+            {
+              "key": "variant",
+              "chapterFrame": 253,
+              "filmFrame": 253,
+              "description": "형식 문자 및 상태 표시"
+            },
+            {
+              "key": "result",
+              "chapterFrame": 304,
+              "filmFrame": 304,
+              "description": "결과지 시작"
+            }
+          ]
+        },
+        {
+          "key": "privateer",
+          "label": "크라켄 프라이비티어",
+          "startFrame": 338,
+          "endFrame": 683,
+          "frameCount": 345,
+          "activeBannerId": "ship-175",
+          "pickupWin": true,
+          "pickupSlot": 4,
+          "featuredSlotInFilm": 4,
+          "featuredItemInFilm": "ship-175",
+          "drawLeadId": "ship-175",
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "ship-175",
+            "helmet",
+            "ship-4",
+            "rifle",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "shots": [
+            {
+              "action": "작업자가 진동에 돌아본다",
+              "source": "kraken-copy",
+              "sequenceRange": [
+                0,
+                42
+              ],
+              "chapterRange": [
+                73,
+                115
+              ],
+              "filmRange": [
+                411,
+                453
+              ],
+              "officialSource": "kraken",
+              "firstSourceSeconds": 75.0,
+              "lastSourceSeconds": 76.36667
+            },
+            {
+              "action": "호이스트 화물이 이동하며 상점가가 보인다",
+              "source": "privateer-art",
+              "sequenceRange": [
+                42,
+                163
+              ],
+              "chapterRange": [
+                115,
+                236
+              ],
+              "filmRange": [
+                453,
+                574
+              ],
+              "treatment": "공식 시장 원화를 공간에 투영하고 화물·호이스트·카메라를 새로 3D 렌더링"
+            },
+            {
+              "action": "빔의 대각선을 따라 선체 하부로 이어진다",
+              "source": "kraken-copy",
+              "sequenceRange": [
+                163,
+                238
+              ],
+              "chapterRange": [
+                236,
+                311
+              ],
+              "filmRange": [
+                574,
+                649
+              ],
+              "officialSource": "kraken",
+              "firstSourceSeconds": 100.1,
+              "lastSourceSeconds": 102.56667
+            }
+          ],
+          "events": [
+            {
+              "key": "input",
+              "chapterFrame": 12,
+              "filmFrame": 350,
+              "description": "버튼 입력 / 추첨 저장"
+            },
+            {
+              "key": "feed",
+              "chapterFrame": 18,
+              "filmFrame": 356,
+              "description": "필름 이송 시작"
+            },
+            {
+              "key": "contact",
+              "chapterFrame": 38,
+              "filmFrame": 376,
+              "description": "선택 칸의 접점음이 빈다"
+            },
+            {
+              "key": "grade",
+              "chapterFrame": 58,
+              "filmFrame": 396,
+              "description": "다섯 발광 접점 / 5성 판독"
+            },
+            {
+              "key": "scene",
+              "chapterFrame": 73,
+              "filmFrame": 411,
+              "description": "함선별 공간의 첫 프레임"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 73,
+              "filmFrame": 411,
+              "description": "작업자가 진동에 돌아본다",
+              "shotSequenceFrame": 0
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 115,
+              "filmFrame": 453,
+              "description": "호이스트 화물이 이동하며 상점가가 보인다",
+              "shotSequenceFrame": 42
+            },
+            {
+              "key": "action",
+              "chapterFrame": 136,
+              "filmFrame": 474,
+              "description": "와이어가 장력을 받는다",
+              "shotSequenceFrame": 63
+            },
+            {
+              "key": "action",
+              "chapterFrame": 164,
+              "filmFrame": 502,
+              "description": "시장 소리가 들린다",
+              "shotSequenceFrame": 91
+            },
+            {
+              "key": "action",
+              "chapterFrame": 191,
+              "filmFrame": 529,
+              "description": "호이스트가 멎는다",
+              "shotSequenceFrame": 118
+            },
+            {
+              "key": "action",
+              "chapterFrame": 225,
+              "filmFrame": 563,
+              "description": "대각선 빔이 카메라 앞을 지난다",
+              "shotSequenceFrame": 152
+            },
+            {
+              "key": "wide",
+              "chapterFrame": 236,
+              "filmFrame": 574,
+              "description": "전신이 읽히는 박자"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 236,
+              "filmFrame": 574,
+              "description": "빔의 대각선을 따라 선체 하부로 이어진다",
+              "shotSequenceFrame": 163
+            },
+            {
+              "key": "title",
+              "chapterFrame": 264,
+              "filmFrame": 602,
+              "description": "제조사·함명 시작"
+            },
+            {
+              "key": "status",
+              "chapterFrame": 270,
+              "filmFrame": 608,
+              "description": "픽업·일반 상태 표시"
+            },
+            {
+              "key": "result",
+              "chapterFrame": 311,
+              "filmFrame": 649,
+              "description": "결과지 시작"
+            }
+          ]
+        },
+        {
+          "key": "origin",
+          "label": "890 점프",
+          "startFrame": 683,
+          "endFrame": 1032,
+          "frameCount": 349,
+          "activeBannerId": "ship-55",
+          "pickupWin": true,
+          "pickupSlot": 6,
+          "featuredSlotInFilm": 6,
+          "featuredItemInFilm": "ship-55",
+          "drawLeadId": "ship-55",
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-55",
+            "ship-4",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "shots": [
+            {
+              "action": "손과 잔 받침",
+              "source": "origin",
+              "sequenceRange": [
+                0,
+                36
+              ],
+              "chapterRange": [
+                83,
+                119
+              ],
+              "filmRange": [
+                766,
+                802
+              ],
+              "firstSourceSeconds": 14.53333,
+              "lastSourceSeconds": 15.7
+            },
+            {
+              "action": "잔에 비친 햇빛",
+              "source": "origin",
+              "sequenceRange": [
+                36,
+                58
+              ],
+              "chapterRange": [
+                119,
+                141
+              ],
+              "filmRange": [
+                802,
+                824
+              ],
+              "firstSourceSeconds": 15.9,
+              "lastSourceSeconds": 16.6
+            },
+            {
+              "action": "창가 손님이 밖을 본다",
+              "source": "origin",
+              "sequenceRange": [
+                58,
+                110
+              ],
+              "chapterRange": [
+                141,
+                193
+              ],
+              "filmRange": [
+                824,
+                876
+              ],
+              "firstSourceSeconds": 90.36667,
+              "lastSourceSeconds": 92.06667
+            },
+            {
+              "action": "창밖으로 이어지는 선미",
+              "source": "origin",
+              "sequenceRange": [
+                110,
+                149
+              ],
+              "chapterRange": [
+                193,
+                232
+              ],
+              "filmRange": [
+                876,
+                915
+              ],
+              "firstSourceSeconds": 93.73333,
+              "lastSourceSeconds": 95.0
+            },
+            {
+              "action": "도시와 요트가 함께 드러난다",
+              "source": "origin",
+              "sequenceRange": [
+                149,
+                232
+              ],
+              "chapterRange": [
+                232,
+                315
+              ],
+              "filmRange": [
+                915,
+                998
+              ],
+              "firstSourceSeconds": 96.03333,
+              "lastSourceSeconds": 98.76667
+            }
+          ],
+          "events": [
+            {
+              "key": "input",
+              "chapterFrame": 12,
+              "filmFrame": 695,
+              "description": "버튼 입력 / 추첨 저장"
+            },
+            {
+              "key": "feed",
+              "chapterFrame": 18,
+              "filmFrame": 701,
+              "description": "필름 이송 시작"
+            },
+            {
+              "key": "contact",
+              "chapterFrame": 48,
+              "filmFrame": 731,
+              "description": "선택 칸의 접점음이 빈다"
+            },
+            {
+              "key": "grade",
+              "chapterFrame": 68,
+              "filmFrame": 751,
+              "description": "다섯 발광 접점 / 5성 판독"
+            },
+            {
+              "key": "scene",
+              "chapterFrame": 83,
+              "filmFrame": 766,
+              "description": "함선별 공간의 첫 프레임"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 83,
+              "filmFrame": 766,
+              "description": "손과 잔 받침",
+              "shotSequenceFrame": 0
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 119,
+              "filmFrame": 802,
+              "description": "잔에 비친 햇빛",
+              "shotSequenceFrame": 36
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 141,
+              "filmFrame": 824,
+              "description": "창가 손님이 밖을 본다",
+              "shotSequenceFrame": 58
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 193,
+              "filmFrame": 876,
+              "description": "창밖으로 이어지는 선미",
+              "shotSequenceFrame": 110
+            },
+            {
+              "key": "wide",
+              "chapterFrame": 232,
+              "filmFrame": 915,
+              "description": "전신이 읽히는 박자"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 232,
+              "filmFrame": 915,
+              "description": "도시와 요트가 함께 드러난다",
+              "shotSequenceFrame": 149
+            },
+            {
+              "key": "title",
+              "chapterFrame": 251,
+              "filmFrame": 934,
+              "description": "제조사·함명 시작"
+            },
+            {
+              "key": "status",
+              "chapterFrame": 257,
+              "filmFrame": 940,
+              "description": "픽업·일반 상태 표시"
+            },
+            {
+              "key": "result",
+              "chapterFrame": 315,
+              "filmFrame": 998,
+              "description": "결과지 시작"
+            }
+          ]
+        },
+        {
+          "key": "javelin",
+          "label": "재블린",
+          "startFrame": 1032,
+          "endFrame": 1387,
+          "frameCount": 355,
+          "activeBannerId": "ship-63",
+          "pickupWin": true,
+          "pickupSlot": 8,
+          "featuredSlotInFilm": 8,
+          "featuredItemInFilm": "ship-63",
+          "drawLeadId": "ship-63",
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-4",
+            "pistol",
+            "ship-63",
+            "helmet",
+            "rifle"
+          ],
+          "shots": [
+            {
+              "action": "난간에 선 인물에서 창밖으로 빠진다",
+              "source": "gauntlet",
+              "sequenceRange": [
+                0,
+                115
+              ],
+              "chapterRange": [
+                93,
+                208
+              ],
+              "filmRange": [
+                1125,
+                1240
+              ],
+              "firstSourceSeconds": 288.9,
+              "lastSourceSeconds": 272.43
+            },
+            {
+              "action": "같은 함선을 선수 쪽에서 따라간다",
+              "source": "gauntlet",
+              "sequenceRange": [
+                115,
+                228
+              ],
+              "chapterRange": [
+                208,
+                321
+              ],
+              "filmRange": [
+                1240,
+                1353
+              ],
+              "firstSourceSeconds": 258.49,
+              "lastSourceSeconds": 253.21
+            }
+          ],
+          "events": [
+            {
+              "key": "input",
+              "chapterFrame": 12,
+              "filmFrame": 1044,
+              "description": "버튼 입력 / 추첨 저장"
+            },
+            {
+              "key": "feed",
+              "chapterFrame": 18,
+              "filmFrame": 1050,
+              "description": "필름 이송 시작"
+            },
+            {
+              "key": "contact",
+              "chapterFrame": 58,
+              "filmFrame": 1090,
+              "description": "선택 칸의 접점음이 빈다"
+            },
+            {
+              "key": "grade",
+              "chapterFrame": 78,
+              "filmFrame": 1110,
+              "description": "다섯 발광 접점 / 5성 판독"
+            },
+            {
+              "key": "scene",
+              "chapterFrame": 93,
+              "filmFrame": 1125,
+              "description": "함선별 공간의 첫 프레임"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 93,
+              "filmFrame": 1125,
+              "description": "난간에 선 인물에서 창밖으로 빠진다",
+              "shotSequenceFrame": 0
+            },
+            {
+              "key": "action",
+              "chapterFrame": 125,
+              "filmFrame": 1157,
+              "description": "난간이 멀어진다",
+              "shotSequenceFrame": 32
+            },
+            {
+              "key": "action",
+              "chapterFrame": 141,
+              "filmFrame": 1173,
+              "description": "창틀 통과",
+              "shotSequenceFrame": 48
+            },
+            {
+              "key": "action",
+              "chapterFrame": 158,
+              "filmFrame": 1190,
+              "description": "창이 외판 한 칸으로 작아진다",
+              "shotSequenceFrame": 65
+            },
+            {
+              "key": "action",
+              "chapterFrame": 185,
+              "filmFrame": 1217,
+              "description": "두 번째 구획",
+              "shotSequenceFrame": 92
+            },
+            {
+              "key": "action",
+              "chapterFrame": 207,
+              "filmFrame": 1239,
+              "description": "가까운 선체가 시야를 덮는다",
+              "shotSequenceFrame": 114
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 208,
+              "filmFrame": 1240,
+              "description": "같은 함선을 선수 쪽에서 따라간다",
+              "shotSequenceFrame": 115
+            },
+            {
+              "key": "wide",
+              "chapterFrame": 239,
+              "filmFrame": 1271,
+              "description": "전신이 읽히는 박자"
+            },
+            {
+              "key": "title",
+              "chapterFrame": 263,
+              "filmFrame": 1295,
+              "description": "제조사·함명 시작"
+            },
+            {
+              "key": "status",
+              "chapterFrame": 269,
+              "filmFrame": 1301,
+              "description": "픽업·일반 상태 표시"
+            },
+            {
+              "key": "result",
+              "chapterFrame": 321,
+              "filmFrame": 1353,
+              "description": "결과지 시작"
+            }
+          ]
+        },
+        {
+          "key": "pioneer",
+          "label": "파이오니어",
+          "startFrame": 1387,
+          "endFrame": 1747,
+          "frameCount": 360,
+          "activeBannerId": "ship-149",
+          "pickupWin": true,
+          "pickupSlot": 5,
+          "featuredSlotInFilm": 5,
+          "featuredItemInFilm": "ship-149",
+          "drawLeadId": "ship-149",
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "ship-149",
+            "ship-4",
+            "helmet",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "shots": [
+            {
+              "action": "신호수가 들었던 장갑 낀 손을 내린다",
+              "source": "pioneer",
+              "sequenceRange": [
+                0,
+                44
+              ],
+              "chapterRange": [
+                78,
+                122
+              ],
+              "filmRange": [
+                1465,
+                1509
+              ],
+              "firstSourceSeconds": 317.93333,
+              "lastSourceSeconds": 319.36667
+            },
+            {
+              "action": "사람의 눈높이 위로 지나가는 선체",
+              "source": "pioneer",
+              "sequenceRange": [
+                44,
+                119
+              ],
+              "chapterRange": [
+                122,
+                197
+              ],
+              "filmRange": [
+                1509,
+                1584
+              ],
+              "firstSourceSeconds": 308.66667,
+              "lastSourceSeconds": 311.13333
+            },
+            {
+              "action": "추진기 먼지가 지상 인력을 덮는다",
+              "source": "pioneer",
+              "sequenceRange": [
+                119,
+                175
+              ],
+              "chapterRange": [
+                197,
+                253
+              ],
+              "filmRange": [
+                1584,
+                1640
+              ],
+              "firstSourceSeconds": 320.76667,
+              "lastSourceSeconds": 322.6
+            },
+            {
+              "action": "지면과 선체 사이가 벌어진다",
+              "source": "pioneer",
+              "sequenceRange": [
+                175,
+                248
+              ],
+              "chapterRange": [
+                253,
+                326
+              ],
+              "filmRange": [
+                1640,
+                1713
+              ],
+              "firstSourceSeconds": 322.63333,
+              "lastSourceSeconds": 325.03333
+            }
+          ],
+          "events": [
+            {
+              "key": "input",
+              "chapterFrame": 12,
+              "filmFrame": 1399,
+              "description": "버튼 입력 / 추첨 저장"
+            },
+            {
+              "key": "feed",
+              "chapterFrame": 18,
+              "filmFrame": 1405,
+              "description": "필름 이송 시작"
+            },
+            {
+              "key": "contact",
+              "chapterFrame": 43,
+              "filmFrame": 1430,
+              "description": "선택 칸의 접점음이 빈다"
+            },
+            {
+              "key": "grade",
+              "chapterFrame": 63,
+              "filmFrame": 1450,
+              "description": "다섯 발광 접점 / 5성 판독"
+            },
+            {
+              "key": "scene",
+              "chapterFrame": 78,
+              "filmFrame": 1465,
+              "description": "함선별 공간의 첫 프레임"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 78,
+              "filmFrame": 1465,
+              "description": "신호수가 들었던 장갑 낀 손을 내린다",
+              "shotSequenceFrame": 0
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 122,
+              "filmFrame": 1509,
+              "description": "사람의 눈높이 위로 지나가는 선체",
+              "shotSequenceFrame": 44
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 197,
+              "filmFrame": 1584,
+              "description": "추진기 먼지가 지상 인력을 덮는다",
+              "shotSequenceFrame": 119
+            },
+            {
+              "key": "wide",
+              "chapterFrame": 253,
+              "filmFrame": 1640,
+              "description": "전신이 읽히는 박자"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 253,
+              "filmFrame": 1640,
+              "description": "지면과 선체 사이가 벌어진다",
+              "shotSequenceFrame": 175
+            },
+            {
+              "key": "title",
+              "chapterFrame": 273,
+              "filmFrame": 1660,
+              "description": "제조사·함명 시작"
+            },
+            {
+              "key": "status",
+              "chapterFrame": 279,
+              "filmFrame": 1666,
+              "description": "픽업·일반 상태 표시"
+            },
+            {
+              "key": "result",
+              "chapterFrame": 326,
+              "filmFrame": 1713,
+              "description": "결과지 시작"
+            }
+          ]
+        },
+        {
+          "key": "kraken",
+          "label": "크라켄",
+          "startFrame": 1747,
+          "endFrame": 2105,
+          "frameCount": 358,
+          "activeBannerId": "ship-170",
+          "pickupWin": true,
+          "pickupSlot": 9,
+          "featuredSlotInFilm": 9,
+          "featuredItemInFilm": "ship-170",
+          "drawLeadId": "ship-170",
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-4",
+            "helmet",
+            "pistol",
+            "ship-170",
+            "rifle"
+          ],
+          "shots": [
+            {
+              "action": "작업자가 진동에 돌아본다",
+              "source": "kraken-copy",
+              "sequenceRange": [
+                0,
+                42
+              ],
+              "chapterRange": [
+                98,
+                140
+              ],
+              "filmRange": [
+                1845,
+                1887
+              ],
+              "officialSource": "kraken",
+              "firstSourceSeconds": 75.0,
+              "lastSourceSeconds": 76.36667
+            },
+            {
+              "action": "갑판의 소형기 엔진이 점화된다",
+              "source": "kraken-copy",
+              "sequenceRange": [
+                42,
+                104
+              ],
+              "chapterRange": [
+                140,
+                202
+              ],
+              "filmRange": [
+                1887,
+                1949
+              ],
+              "officialSource": "kraken",
+              "firstSourceSeconds": 104.13333,
+              "lastSourceSeconds": 106.16667
+            },
+            {
+              "action": "비행체가 카메라 옆을 스쳐 간다",
+              "source": "kraken-copy",
+              "sequenceRange": [
+                104,
+                140
+              ],
+              "chapterRange": [
+                202,
+                238
+              ],
+              "filmRange": [
+                1949,
+                1985
+              ],
+              "officialSource": "kraken",
+              "firstSourceSeconds": 107.8,
+              "lastSourceSeconds": 108.96667
+            },
+            {
+              "action": "노출 갑판 항모가 정면으로 접근한다",
+              "source": "kraken-copy",
+              "sequenceRange": [
+                140,
+                226
+              ],
+              "chapterRange": [
+                238,
+                324
+              ],
+              "filmRange": [
+                1985,
+                2071
+              ],
+              "officialSource": "kraken",
+              "firstSourceSeconds": 138.73333,
+              "lastSourceSeconds": 141.56667
+            }
+          ],
+          "events": [
+            {
+              "key": "input",
+              "chapterFrame": 12,
+              "filmFrame": 1759,
+              "description": "버튼 입력 / 추첨 저장"
+            },
+            {
+              "key": "feed",
+              "chapterFrame": 18,
+              "filmFrame": 1765,
+              "description": "필름 이송 시작"
+            },
+            {
+              "key": "contact",
+              "chapterFrame": 63,
+              "filmFrame": 1810,
+              "description": "선택 칸의 접점음이 빈다"
+            },
+            {
+              "key": "grade",
+              "chapterFrame": 83,
+              "filmFrame": 1830,
+              "description": "다섯 발광 접점 / 5성 판독"
+            },
+            {
+              "key": "scene",
+              "chapterFrame": 98,
+              "filmFrame": 1845,
+              "description": "함선별 공간의 첫 프레임"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 98,
+              "filmFrame": 1845,
+              "description": "작업자가 진동에 돌아본다",
+              "shotSequenceFrame": 0
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 140,
+              "filmFrame": 1887,
+              "description": "갑판의 소형기 엔진이 점화된다",
+              "shotSequenceFrame": 42
+            },
+            {
+              "key": "action",
+              "chapterFrame": 165,
+              "filmFrame": 1912,
+              "description": "엔진 점화",
+              "shotSequenceFrame": 67
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 202,
+              "filmFrame": 1949,
+              "description": "비행체가 카메라 옆을 스쳐 간다",
+              "shotSequenceFrame": 104
+            },
+            {
+              "key": "wide",
+              "chapterFrame": 238,
+              "filmFrame": 1985,
+              "description": "전신이 읽히는 박자"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 238,
+              "filmFrame": 1985,
+              "description": "노출 갑판 항모가 정면으로 접근한다",
+              "shotSequenceFrame": 140
+            },
+            {
+              "key": "action",
+              "chapterFrame": 265,
+              "filmFrame": 2012,
+              "description": "용골 아래 점광",
+              "shotSequenceFrame": 167
+            },
+            {
+              "key": "title",
+              "chapterFrame": 272,
+              "filmFrame": 2019,
+              "description": "제조사·함명 시작"
+            },
+            {
+              "key": "status",
+              "chapterFrame": 278,
+              "filmFrame": 2025,
+              "description": "픽업·일반 상태 표시"
+            },
+            {
+              "key": "result",
+              "chapterFrame": 324,
+              "filmFrame": 2071,
+              "description": "결과지 시작"
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "label": "엔드 크레디트",
+          "startFrame": 2105,
+          "endFrame": 2189,
+          "frameCount": 84
+        }
+      ]
+    },
+    {
+      "file": "control-comparison.mp4",
+      "frames": 442,
+      "durationSeconds": 18.416667,
+      "chapters": [
+        {
+          "key": "normal",
+          "label": "일반 호출",
+          "startFrame": 0,
+          "endFrame": 104,
+          "frameCount": 104,
+          "activeBannerId": "ship-28",
+          "pickupWin": false,
+          "pickupSlot": null,
+          "featuredSlotInFilm": 7,
+          "featuredItemInFilm": "ship-240",
+          "drawLeadId": "helmet",
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-4",
+            "ship-240",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "events": [
+            {
+              "key": "input",
+              "chapterFrame": 12,
+              "filmFrame": 12,
+              "description": "버튼 입력 / 추첨 저장"
+            },
+            {
+              "key": "feed",
+              "chapterFrame": 18,
+              "filmFrame": 18,
+              "description": "필름 이송 시작"
+            },
+            {
+              "key": "contact",
+              "chapterFrame": 53,
+              "filmFrame": 53,
+              "description": "정상 7번째 접점음"
+            },
+            {
+              "key": "result",
+              "chapterFrame": 70,
+              "filmFrame": 70,
+              "description": "결과지 시작"
+            }
+          ]
+        },
+        {
+          "key": "idris-m",
+          "label": "이드리스-M",
+          "startFrame": 104,
+          "endFrame": 442,
+          "frameCount": 338,
+          "activeBannerId": "ship-28",
+          "pickupWin": false,
+          "pickupSlot": null,
+          "featuredSlotInFilm": 7,
+          "featuredItemInFilm": "ship-27",
+          "drawLeadId": "ship-27",
+          "drops": [
+            "helmet",
+            "pistol",
+            "ship-215",
+            "rifle",
+            "helmet",
+            "ship-4",
+            "ship-27",
+            "pistol",
+            "helmet",
+            "rifle"
+          ],
+          "shots": [
+            {
+              "action": "함장이 자리에 앉는다",
+              "source": "aegis",
+              "sequenceRange": [
+                0,
+                44
+              ],
+              "chapterRange": [
+                88,
+                132
+              ],
+              "filmRange": [
+                192,
+                236
+              ],
+              "firstSourceSeconds": 396.94,
+              "lastSourceSeconds": 398.373
+            },
+            {
+              "action": "옆얼굴의 시선이 앞으로 향한다",
+              "source": "aegis",
+              "sequenceRange": [
+                44,
+                80
+              ],
+              "chapterRange": [
+                132,
+                168
+              ],
+              "filmRange": [
+                236,
+                272
+              ],
+              "firstSourceSeconds": 401.79,
+              "lastSourceSeconds": 402.957
+            },
+            {
+              "action": "올리브색 외판에 항해등이 깜박인다",
+              "source": "aegis",
+              "sequenceRange": [
+                80,
+                134
+              ],
+              "chapterRange": [
+                168,
+                222
+              ],
+              "filmRange": [
+                272,
+                326
+              ],
+              "firstSourceSeconds": 209.996,
+              "lastSourceSeconds": 211.763
+            },
+            {
+              "action": "정박지의 M형 전신",
+              "source": "aegis",
+              "sequenceRange": [
+                134,
+                216
+              ],
+              "chapterRange": [
+                222,
+                304
+              ],
+              "filmRange": [
+                326,
+                408
+              ],
+              "firstSourceSeconds": 179.84,
+              "lastSourceSeconds": 182.02
+            }
+          ],
+          "events": [
+            {
+              "key": "input",
+              "chapterFrame": 12,
+              "filmFrame": 116,
+              "description": "버튼 입력 / 추첨 저장"
+            },
+            {
+              "key": "feed",
+              "chapterFrame": 18,
+              "filmFrame": 122,
+              "description": "필름 이송 시작"
+            },
+            {
+              "key": "contact",
+              "chapterFrame": 53,
+              "filmFrame": 157,
+              "description": "선택 칸의 접점음이 빈다"
+            },
+            {
+              "key": "grade",
+              "chapterFrame": 73,
+              "filmFrame": 177,
+              "description": "다섯 발광 접점 / 5성 판독"
+            },
+            {
+              "key": "scene",
+              "chapterFrame": 88,
+              "filmFrame": 192,
+              "description": "함선별 공간의 첫 프레임"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 88,
+              "filmFrame": 192,
+              "description": "함장이 자리에 앉는다",
+              "shotSequenceFrame": 0
+            },
+            {
+              "key": "action",
+              "chapterFrame": 116,
+              "filmFrame": 220,
+              "description": "좌석 걸쇠",
+              "shotSequenceFrame": 28
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 132,
+              "filmFrame": 236,
+              "description": "옆얼굴의 시선이 앞으로 향한다",
+              "shotSequenceFrame": 44
+            },
+            {
+              "key": "action",
+              "chapterFrame": 156,
+              "filmFrame": 260,
+              "description": "함장의 시선",
+              "shotSequenceFrame": 68
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 168,
+              "filmFrame": 272,
+              "description": "올리브색 외판에 항해등이 깜박인다",
+              "shotSequenceFrame": 80
+            },
+            {
+              "key": "action",
+              "chapterFrame": 214,
+              "filmFrame": 318,
+              "description": "선체 공개 직전 잔향",
+              "shotSequenceFrame": 126
+            },
+            {
+              "key": "wide",
+              "chapterFrame": 222,
+              "filmFrame": 326,
+              "description": "전신이 읽히는 박자"
+            },
+            {
+              "key": "shot",
+              "chapterFrame": 222,
+              "filmFrame": 326,
+              "description": "정박지의 M형 전신",
+              "shotSequenceFrame": 134
+            },
+            {
+              "key": "title",
+              "chapterFrame": 240,
+              "filmFrame": 344,
+              "description": "제조사·함명 시작"
+            },
+            {
+              "key": "variant",
+              "chapterFrame": 253,
+              "filmFrame": 357,
+              "description": "형식 문자 및 상태 표시"
+            },
+            {
+              "key": "result",
+              "chapterFrame": 304,
+              "filmFrame": 408,
+              "description": "결과지 시작"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

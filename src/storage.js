@@ -1,40 +1,96 @@
-// Storage adapter: keep existing public saves and migrate the earlier split counters.
+// The wallet and its paid receipt share the public v3 key, so they commit together.
 const WishStorage = (() => {
   const key = "ship-wish/v3";
-  const validPity = (n) =>
-    Number.isInteger(n) && n >= 0 && n < WishRules.pityLimit;
-  function load(storage, items) {
+  const legacyKey = "ship-wish/v2";
+  const soundKey = "ship-wish/sound";
+  const integer = (n, min, max = Number.MAX_SAFE_INTEGER) =>
+    Number.isSafeInteger(n) && n >= min && n <= max;
+
+  function parse(raw) {
     try {
-      const current = storage().getItem(key);
-      const value = JSON.parse(current ?? storage().getItem("ship-wish/v2"));
-      if (!current && value?.pity) {
-        const split = [value.pity["flight-ready"], value.pity["in-concept"]];
-        if (split.every(validPity)) value.pity = Math.max(...split);
-      }
-      if (
-        value &&
-        Number.isInteger(value.balance) &&
-        value.balance >= 0 &&
-        value.balance <= WishRules.maxTickets &&
-        validPity(value.pity) &&
-        Array.isArray(value.history)
-      ) {
-        return {
-          balance: value.balance,
-          pity: value.pity,
-          guaranteed: value.guaranteed === true,
-          history: value.history
-            .filter((id) => typeof id === "string" && Object.hasOwn(items, id))
-            .slice(0, WishRules.historyLimit),
-        };
-      }
-    } catch {}
-    return WishRules.initial();
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  function restoreReceipt(value, items, banners) {
+    if (!value || ![1, 10].includes(value.count) || !banners.includes(value.banner)) return null;
+    const { count, drops, copies } = value;
+    if (
+      !Array.isArray(drops) ||
+      !(drops.length === count || (count === 10 && drops.length === 11)) ||
+      !drops.every((id) => typeof id === "string" && Object.hasOwn(items, id)) ||
+      !Array.isArray(copies) ||
+      copies.length !== drops.length ||
+      !copies.every((n) => integer(n, 1))
+    )
+      return null;
+    const validProgress =
+      ["opening", "reveal", "landing", "result"].includes(value.phase) &&
+      integer(value.index, 0, drops.length - 1);
+    return {
+      count,
+      drops,
+      copies,
+      banner: value.banner,
+      index: validProgress ? value.index : drops.length - 1,
+      phase: validProgress ? value.phase : "result",
+      ready: validProgress ? value.ready === true : true,
+    };
+  }
+
+  function read(store, items, banners = []) {
+    const current = store && parse(store.getItem(key));
+    const old = !current && store && parse(store.getItem(legacyKey));
+    const data = current || old || {};
+    let pity = data.pity;
+    if (old && typeof pity === "object" && pity) {
+      const counters = [pity["flight-ready"], pity["in-concept"]].filter((n) =>
+        integer(n, 0, WishRules.pityLimit - 1),
+      );
+      pity = Math.max(0, ...counters);
+    }
+    const history = Array.isArray(data.history)
+      ? data.history
+          .filter((id) => typeof id === "string" && Object.hasOwn(items, id))
+          .slice(0, WishRules.historyLimit)
+      : [];
+    const owned = {};
+    for (const id of history) owned[id] = (owned[id] || 0) + 1;
+    for (const [id, count] of Object.entries(data.owned || {})) {
+      if (Object.hasOwn(items, id) && integer(count, 1)) owned[id] = Math.max(owned[id] || 0, count);
+    }
+    const pending = restoreReceipt(data.pending, items, banners);
+    const sound = typeof data.sound === "boolean" ? data.sound : store?.getItem(soundKey) !== "off";
+    return {
+      balance: integer(data.balance, 0, WishRules.maxTickets) ? data.balance : WishRules.maxTickets,
+      pity: integer(pity, 0, WishRules.pityLimit - 1) ? pity : 0,
+      guaranteed: data.guaranteed === true,
+      history,
+      owned,
+      pending,
+      sound,
+      banner: pending?.banner || (banners.includes(data.banner) ? data.banner : banners[0]),
+      serial: integer(data.serial, 0) ? data.serial : 0,
+    };
+  }
+
+  // Keep the original storage adapter contract for existing public callers.
+  function load(storage, items, banners) {
+    try {
+      return read(storage(), items, banners);
+    } catch {
+      return read(null, items, banners);
+    }
   }
   function save(storage, state) {
     try {
       storage().setItem(key, JSON.stringify(state));
-    } catch {}
+      return true;
+    } catch {
+      return false;
+    }
   }
-  return { load, save };
+  return { key, legacyKey, soundKey, load, save, read };
 })();
