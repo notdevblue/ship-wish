@@ -13,14 +13,14 @@ dialog{max-height:94dvh;max-width:calc(100% - 24px);width:min(760px,100%);paddin
 <header><div class="wordmark"><b>✧</b> STAR CITIZEN <small>UNOFFICIAL FAN SIMULATOR</small></div><div class="wallet"><span class="coin" aria-hidden="true">◆</span><strong id="balance" aria-label="보유 티켓">120</strong><button type="button" id="refill" class="quiet">무료 충전</button></div></header>
 <div class="board">
 <aside class="rail" aria-label="확률 요약"><h2>확률 안내</h2><span class="eyebrow">DROP INDEX / 01</span><h3>함선 등장 시</h3><dl><div><dt class="blue">★★★</dt><dd>62%</dd></div><div><dt class="purple">★★★★</dt><dd>25%</dd></div><div><dt class="gold">★★★★★</dt><dd>9%</dd></div><div><dt>미분류</dt><dd>4%</dd></div></dl><h3>기본 슬롯 확률</h3><dl><div><dt>FPS 장비</dt><dd>85.0%</dd></div><div><dt>지상차량</dt><dd>10.0%</dd></div><div><dt>함선</dt><dd>5.0%</dd></div></dl><p class="sub">확정 보상은 별도 적용</p></aside>
-<div class="stage"><label class="banner-tabs">한정 픽업 <select class="quiet" id="pickup"></select></label><section class="banner" aria-labelledby="headline"><img id="hero" class="heroart" alt="" width="390" height="232"><div class="copy"><span class="label">✦  이벤트 한정 기원</span><h1 id="headline">함선 <span class="gold">픽업 기원</span></h1><p id="intro"></p><div class="ribbons"><div class="ribbon"><b>10연차</b> · 지상차량 최소 1대</div><div class="ribbon"><b>90회 천장</b> · 함선 최소 1대</div></div></div><div class="nameplate"><div class="tech" id="maker"></div><h2 id="shipname"></h2><div class="stars" id="shipclass"></div></div></section>
+<div class="stage"><label class="banner-tabs">한정 픽업 <select class="quiet" id="pickup"></select></label><section class="banner" aria-labelledby="headline"><img id="hero" class="heroart" alt="" width="390" height="232"><div class="copy"><span class="label">✦  이벤트 한정 기원</span><h1 id="headline">함선 <span class="gold">픽업 기원</span></h1><p id="intro"></p><div class="ribbons"><div class="ribbon"><b>10연차</b> · 지상차량 최소 1대</div><div class="ribbon"><b>90회 천장</b> · 5★ 함선 확정</div></div></div><div class="nameplate"><div class="tech" id="maker"></div><h2 id="shipname"></h2><div class="stars" id="shipclass"></div></div></section>
 <div id="featured" class="catalog" aria-label="등장 함선 예시"></div></div></div>
-<div class="pity"><div class="dial"><span>함선 천장 <span class="tech" style="display:inline">/ SHIP GUARANTEE</span></span><b><span id="pity">0</span> / 90</b></div><div class="meter" aria-hidden="true"><i id="fill"></i></div></div>
+<div class="pity"><div class="dial"><span>5★ 천장 · <span id="pity-mode"></span></span><b><span id="pity">0</span> / 90</b></div><div class="meter" aria-hidden="true"><i id="fill"></i></div></div>
 <footer class="dock"><nav aria-label="기원 정보"><button type="button" id="fleet-open" class="quiet">함선 도감</button><button type="button" id="rates" class="quiet">상세 확률</button><button type="button" id="history" class="quiet">뽑기 기록</button></nav><div class="actions"><button type="button" class="draw" id="one">기원 1회 <strong>◆ ×1</strong></button><button type="button" class="draw primary" id="ten">기원 10회 <strong>◆ ×10</strong></button></div></footer>
 <p class="sub" id="notice" role="status">비공식 팬 데모 · 실제 구매나 게임 연동 없음</p>
 <p class="fan">This is an unofficial Star Citizen fan site, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners. <a href="https://robertsspaceindustries.com/">공식 사이트</a> · Star Citizen® © Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd.</p></main>
 <dialog id="modal" aria-labelledby="result-title"><div id="cinema" hidden><div class="warp" aria-hidden="true"></div><div id="warp-caption">JUMP SIGNAL ACQUIRED</div><button type="button" id="skip" class="quiet">건너뛰기 ⏩</button></div><section id="reveal" hidden><div class="eyebrow">CARGO MANIFEST / ACQUIRED</div><h2 id="result-title" tabindex="-1">기원 결과</h2><div id="results" class="drops"></div><div class="bar"><small id="joke"></small><button type="button" id="done" class="quiet">확인</button></div></section></dialog>
-<dialog id="info" aria-labelledby="info-title"><form method="dialog" class="topline"><h2 id="info-title"></h2><button class="quiet" aria-label="닫기">닫기</button></form><section id="odds" hidden><ul class="rates"><li>기본 슬롯: FPS 장비 85% · 지상차량 10% · 함선 5%</li><li>함선 등장 시: 3★ 62% · 4★ 25% · 5★ 9% · 미분류 4%. 일반 풀은 컨셉과 플라이트 레디 공통.</li><li>USD MSRP 기준: 3★ $100 미만 · 4★ $100–299 · 5★ $300 이상. 가격이 없으면 미분류. 성능 등급이나 현재 구매가는 아니에요.</li><li>5★가 나오면 50%는 선택한 한정 함선, 나머지 50%는 일반 5★ 중 균등 추첨. 한정 함선은 일반 풀에 나오지 않아요. Kraken은 가격 미확인인 한정 5★ 예외예요. <a href="https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/iae-2956-faq-choose-your-adventure">IAE 2956 수량 한정 목록</a> 기준이며 현재 판매 여부와는 무관해요.</li><li>출처: <a href="https://api.star-citizen.wiki/ship-matrix/vehicles">Star Citizen Wiki Ship Matrix</a> (<span id="snapshot"></span> 수집). 상태는 매트릭스 표기이며, 라이브 서버 실탑승 검증은 아니에요.</li></ul><p>10연에 지상차량이 없으면 장비 하나를 차량으로 교체하고, 10개가 전부 함선이면 차량을 추가 지급해요.</p><p>함선 없이 89회가 지나면 다음 슬롯은 함선 확정. 픽업을 바꿔도 천장은 이어지고, 함선을 얻으면 초기화돼요. 지상차량은 천장에 포함되지 않아요.</p></section><section id="log" hidden><p id="empty">아직 뽑기 기록이 없어요.</p><ol id="records" reversed></ol></section></dialog>
+<dialog id="info" aria-labelledby="info-title"><form method="dialog" class="topline"><h2 id="info-title"></h2><button class="quiet" aria-label="닫기">닫기</button></form><section id="odds" hidden><ul class="rates"><li>기본 슬롯: FPS 장비 85% · 지상차량 10% · 함선 5%</li><li>함선 등장 시: 3★ 62% · 4★ 25% · 5★ 9% · 미분류 4%. 일반 풀은 컨셉과 플라이트 레디 공통.</li><li>USD MSRP 기준: 3★ $100 미만 · 4★ $100–299 · 5★ $300 이상. 가격이 없으면 미분류. 성능 등급이나 현재 구매가는 아니에요.</li><li>반천 상태에서 5★가 나오면 50%는 선택한 한정 함선, 나머지 50%는 일반 5★ 중 균등 추첨. 한정 함선은 일반 풀에 나오지 않아요. Kraken은 가격 미확인인 한정 5★ 예외예요. <a href="https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/iae-2956-faq-choose-your-adventure">IAE 2956 수량 한정 목록</a> 기준이며 현재 판매 여부와는 무관해요.</li><li>출처: <a href="https://api.star-citizen.wiki/ship-matrix/vehicles">Star Citizen Wiki Ship Matrix</a> (<span id="snapshot"></span> 수집). 상태는 매트릭스 표기이며, 라이브 서버 실탑승 검증은 아니에요.</li></ul><p>10연에 지상차량이 없으면 장비 하나를 차량으로 교체하고, 10개가 전부 함선이면 차량을 추가 지급해요.</p><p>5★ 없이 89회가 지나면 다음 슬롯은 5★ 확정. 반천에서 일반 5★가 나오면 다음 5★는 선택한 픽업 확정이에요. 픽업을 얻으면 다시 반천으로 돌아가고, 픽업을 바꾸거나 새로고침해도 천장과 확정은 이어져요.</p></section><section id="log" hidden><p id="empty">아직 뽑기 기록이 없어요.</p><ol id="records" reversed></ol></section></dialog>
 <dialog id="fleet-dialog" aria-labelledby="fleet-title"><div class="topline"><h2 id="fleet-title">함선 도감 · FLEET INDEX</h2><button type="button" class="quiet" id="fleet-close">닫기</button></div><div class="fleet-controls"><input id="fleet-filter" type="search" placeholder="이름·제조사 검색" aria-label="함선 검색"><select id="fleet-status" aria-label="개발 상태"><option value="">모든 상태</option><option value="flight-ready">플라이트 레디</option><option value="in-concept">컨셉</option></select><span id="fleet-count" aria-live="polite"></span></div><ul id="fleet-list"></ul></dialog><script>
 const art={};
 const items={rifle:{name:'P4-AR 소총',kind:'gear',tier:3},pistol:{name:'Coda 권총',kind:'gear',tier:3},helmet:{name:'탐사 헬멧',kind:'gear',tier:3}};
@@ -44,9 +44,13 @@ for(const row of fleet.rows){
 }
 const normal=Object.keys(items).filter(id=>!limited.has(id));
 const pool={ground:normal.filter(id=>items[id].kind==='ground'),tiers:[3,4,5,0].map(tier=>normal.filter(id=>items[id].kind==='ship'&&items[id].tier===tier))};
-function fleetShip(){
- const r=Math.random(), index=r<.62?0:r<.87?1:r<.96?2:3;
- return index===2&&Math.random()<.5?active:pick(pool.tiers[index]);
+function fleetShip(forceFive){
+ const r=forceFive ? .9 : Math.random(), index=r<.62?0:r<.87?1:r<.96?2:3;
+ if(index!==2)return pick(pool.tiers[index]);
+ const featured=state.guaranteed||Math.random()<.5;
+ state.guaranteed=!featured;
+ state.pity=0;
+ return featured?active:pick(pool.tiers[2]);
 }
 function setBanner(featured){
  if(!limited.has(featured))return;
@@ -108,18 +112,20 @@ function load(){
   const current=localStorage.getItem(key);
   const v=JSON.parse(current??localStorage.getItem('ship-wish/v2'));
   if(!current&&v?.pity&&[playable,planned].every(s=>Number.isInteger(v.pity[s])&&v.pity[s]>=0&&v.pity[s]<90))v.pity=Math.max(v.pity[playable],v.pity[planned]);
-  if(v&&Number.isInteger(v.balance)&&v.balance>=0&&v.balance<=120&&Number.isInteger(v.pity)&&v.pity>=0&&v.pity<90&&Array.isArray(v.history))return {...v,history:v.history.filter(x=>typeof x==='string'&&Object.hasOwn(items,x)).slice(0,180)};
- }catch{} return {balance:120,pity:0,history:[]};
+  if(v&&Number.isInteger(v.balance)&&v.balance>=0&&v.balance<=120&&Number.isInteger(v.pity)&&v.pity>=0&&v.pity<90&&Array.isArray(v.history))return {...v,guaranteed:v.guaranteed===true,history:v.history.filter(x=>typeof x==='string'&&Object.hasOwn(items,x)).slice(0,180)};
+ }catch{} return {balance:120,pity:0,guaranteed:false,history:[]};
 }
 let state=load(),timer;
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{} paint()}
-function paint(){ $('balance').textContent=state.balance; $('pity').textContent=state.pity; $('fill').style.width=`${state.pity/90*100}%`; $('one').disabled=state.balance<1; $('ten').disabled=state.balance<10; }
+function paint(){ $('balance').textContent=state.balance; $('pity').textContent=state.pity; $('pity-mode').textContent=state.guaranteed?'다음 5★ 픽업 확정':'반천 · 50/50'; $('fill').style.width=`${state.pity/90*100}%`; $('one').disabled=state.balance<1; $('ten').disabled=state.balance<10; }
 function pick(ids){return ids[Math.floor(Math.random()*ids.length)]}
 function ground(){return pick(pool.ground)}
 function roll(){
  const r=Math.random();
- if(state.pity===89||r>=.95){state.pity=0;return fleetShip()}
- state.pity++;return r>=.85?ground():pick(['rifle','pistol','helmet']);
+ if(state.pity===89)return fleetShip(true);
+ state.pity++;
+ if(r>=.95)return fleetShip(false);
+ return r>=.85?ground():pick(['rifle','pistol','helmet']);
 }
 function image(id){const img=document.createElement('img');img.src=art[id];img.alt='';img.loading='lazy';return decoratePhoto(img)}
 function draw(n){

@@ -15,9 +15,13 @@ for(const row of fleet.rows){
 }
 const normal=Object.keys(items).filter(id=>!limited.has(id));
 const pool={ground:normal.filter(id=>items[id].kind==='ground'),tiers:[3,4,5,0].map(tier=>normal.filter(id=>items[id].kind==='ship'&&items[id].tier===tier))};
-function fleetShip(){
- const r=Math.random(), index=r<.62?0:r<.87?1:r<.96?2:3;
- return index===2&&Math.random()<.5?active:pick(pool.tiers[index]);
+function fleetShip(forceFive){
+ const r=forceFive ? .9 : Math.random(), index=r<.62?0:r<.87?1:r<.96?2:3;
+ if(index!==2)return pick(pool.tiers[index]);
+ const featured=state.guaranteed||Math.random()<.5;
+ state.guaranteed=!featured;
+ state.pity=0;
+ return featured?active:pick(pool.tiers[2]);
 }
 function setBanner(featured){
  if(!limited.has(featured))return;

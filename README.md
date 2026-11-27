@@ -6,7 +6,7 @@
 
 2026-11-27 [Star Citizen Wiki Ship Matrix](https://api.star-citizen.wiki/ship-matrix/vehicles) 공개 API 3개 페이지(100, 100, 67)에서 267개 ID를 대조했다. 플라이트 레디 238 / 컨셉 29는 매트릭스 표기이며, 실제 게임의 플레이 검증이나 구매 가능 여부를 뜻하지 않는다. 도감에는 지상차량과 장비도 포함된다. 비차량 장비(비컨) 두 건은 도감 전용. 공개 승인된 연구용 표시 이미지 256개를 RSI ID 기준으로 재사용한다. 매핑되지 않은 11개는 다른 모델 이미지로 대체하지 않는다. [RSI 팬 사이트 안내](https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ)에 따라 비공식 고지 및 이미지 출처 표식을 넣었다.
 
-가격은 Wiki 매트릭스의 USD MSRP(세금·할인·재고·현행 결제 가격 아님). 3★ <$100, 4★ $100–299, 5★ ≥$300, MSRP 누락 9건은 미분류. 개발 상태는 표시용이고 일반 함선·차량 풀과 90회 천장을 공유한다. [RSI IAE 2956 FAQ](https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/iae-2956-faq-choose-your-adventure)의 수량 한정 6종을 일반 풀에서 빼고 5★ 결과의 50%에서 선택한 한정 함선을 지급한다. Kraken은 가격 미확인 상태를 유지하며 한정 픽업용 5★만 부여한다. 기존 티켓·기록은 유지하며, 기존 두 천장 중 높은 값을 이어받는다. 후원이나 실제 구매는 없다. `fleet-data.py --date YYYY-MM-DD PAGE1 PAGE2 PAGE3`로 보유 스냅샷을 갱신할 수 있다. 웹 요청 시 외부 가격 API를 읽지 않는다.
+가격은 Wiki 매트릭스의 USD MSRP(세금·할인·재고·현행 결제 가격 아님). 3★ <$100, 4★ $100–299, 5★ ≥$300, MSRP 누락 9건은 미분류. 개발 상태는 표시용이고 일반 함선·차량 풀과 90회 천장을 공유한다. [RSI IAE 2956 FAQ](https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/iae-2956-faq-choose-your-adventure)의 수량 한정 6종을 일반 풀에서 빼고 5★ 결과의 50%에서 선택한 한정 함선을 지급한다. Kraken은 가격 미확인 상태를 유지하며 한정 픽업용 5★만 부여한다. 90회에는 5★가 확정된다. 일반 5★가 나오면 다음 5★는 선택한 한정 픽업이 확정되고, 픽업 획득 후 50/50으로 돌아간다. 반천 상태는 픽업 변경과 새로고침에도 유지된다. 기존 티켓·기록과 진행 횟수는 유지하며, 구버전의 두 천장은 높은 값을 이어받는다. 후원이나 실제 구매는 없다. `fleet-data.py --date YYYY-MM-DD PAGE1 PAGE2 PAGE3`로 보유 스냅샷을 갱신할 수 있다. 웹 요청 시 외부 가격 API를 읽지 않는다.
 
 ## 오프라인 초판
 
