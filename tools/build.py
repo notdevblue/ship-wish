@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT = ROOT.parent / 'eva-experiments/assets'
+FONT = ROOT / 'assets'
 SRC = ROOT / 'src'
 
 

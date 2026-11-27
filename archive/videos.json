@@ -1,0 +1,56 @@
+[
+  {
+    "file": "02-orbital/orbital-launch-animatic.mp4",
+    "duration_s": 4.2,
+    "audio": false,
+    "sha256": "a4921891b2aa839cf60a2ed9a8ea8e63cd6f524eb573da893ea9ac423c28a200"
+  },
+  {
+    "file": "03-black-signal/black-signal.mp4",
+    "duration_s": 5.8,
+    "audio": true,
+    "sha256": "cbd150010038fbfdbeb5fe854bd9bc7a8ad4d4f05b153d20f93f9c4d54653578"
+  },
+  {
+    "file": "04-carrier-lock/carrier-lock.mp4",
+    "duration_s": 7.0,
+    "audio": true,
+    "sha256": "d401c8fcc28f49c3963147b6185ace8f57000614343cc4b0c756a892c9a4393a"
+  },
+  {
+    "file": "04-carrier-lock/quantum-lock.mp4",
+    "duration_s": 11.6,
+    "audio": true,
+    "sha256": "c245b8828318048eeea98407134f74f6bba144b8d36e77896c270a745ad67c9a"
+  },
+  {
+    "file": "05-stanton-relay/fleet-A.mp4",
+    "duration_s": 8.5,
+    "audio": true,
+    "sha256": "4776073b76a734ed3f73bb9e9ec7c43716a7424b7a1b506a23982dc71cf84bfd"
+  },
+  {
+    "file": "05-stanton-relay/fleet-B.mp4",
+    "duration_s": 8.5,
+    "audio": true,
+    "sha256": "64960d738d35c751ed5541965b2dfaee65fcdce6f10b30b4ce8edb325ebff81f"
+  },
+  {
+    "file": "05-stanton-relay/fleet-C.mp4",
+    "duration_s": 8.5,
+    "audio": true,
+    "sha256": "054600cb59a8f1e74f58d7159650d337a6c6d30ac21bb3c330e0c15838b9b7e5"
+  },
+  {
+    "file": "05-stanton-relay/stanton-relay-aegis-impact-v2.mp4",
+    "duration_s": 7.233333,
+    "audio": true,
+    "sha256": "d78be154d3a84a14200eacb0a3b852fdad9c5c84f9fa49d76f80024222865a86"
+  },
+  {
+    "file": "06-fleet-dispatch/fleet-dispatch.mp4",
+    "duration_s": 7.8,
+    "audio": true,
+    "sha256": "1040944db440bb5913b868ea01b3bc257a74785c84718e5fbf34a9e175b02a1f"
+  }
+]

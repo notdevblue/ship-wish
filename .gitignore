@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+.env*
+*.log
+.DS_Store
+/archive/render/*.wav
+/archive/render/*.mp4
+/archive/render/*.jpg
+/archive/render/carrier-lock/*.wav
+!/archive/render/carrier-lock/clank1.wav
+!/archive/render/carrier-lock/lightclunk1.wav
+!/archive/render/carrier-lock/mechanical2.wav
+!/archive/render/carrier-lock/rattle1.wav
+/archive/render/carrier-lock/*.mp4
+/archive/render/carrier-lock/*.jpg

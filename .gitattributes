@@ -1,0 +1,3 @@
+# Preserve imported license and historical HTML exactly as archived.
+/assets/NotoSansKR-OFL.txt -whitespace
+/archive/01-banner/orbital-wish-original-art.html -whitespace

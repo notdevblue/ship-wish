@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parents[1]
-STUDY = HERE.parents[1] / 'studies/star-citizen'
+STUDY = HERE / 'studies/star-citizen'
 GROUND = {215,218,271,240,272,143,229,111,112,137,131,136,132,281,134,135,138,145,147}
 
 def en(row, field):

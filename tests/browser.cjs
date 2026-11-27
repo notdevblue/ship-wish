@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
   const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('ship-wish/v2',JSON.stringify({balance:120,pity:{'flight-ready':7,'in-concept':12},history:[]})));
-  await page.goto(process.argv[2]||'http://127.0.0.1:8897/ship-wish/');
+  await page.goto(process.argv[2]||'http://127.0.0.1:8897/fleet-wish.html');
   assert.match(await page.locator('.nameplate').textContent(),/Idris-P/);
   assert.equal(await page.locator('#pity').textContent(),'12');
   assert.equal(await page.locator('#pickup option').count(),6);

@@ -1,8 +1,20 @@
 # 함선 기원 — 비공식 팬 데모
 
+## 프로젝트 구성
+
+- [연출 리서치](research/GACHA-REVEAL-STUDY.md) — 5개 게임의 뽑기 컷 비교, 타임스탬프, 사운드 분석, 적용안.
+- [콘셉트 아카이브](archive/README.md) — 배너 탐색부터 Fleet Dispatch까지. 영상 시안은 데모에 적용된 버전과 별개다.
+- [초기 오프라인판](legacy/ship-wish.html)과 현재 웹 데모의 7개 원본 작업 커밋을 보존했다. 원본은 `design-rnd`의 `sites/ship-wish` (`b2209d3`)이며, 별도 저장소로 복제한 뒤 독립 실행 경로를 더했다. 기존 `/ship-wish/` 배포는 이 복제본으로 전환하지 않았다.
+
 ## 웹판 / Fleet Index
 
-`npm ci --ignore-scripts` 후 `python3 tools/build.py` → `fleet-wish.html`. 포트폴리오 퍼블리셔와 공개 주소 `/ship-wish/`는 그대로다. 빌드 산출물은 직접 수정하지 않는다.
+```sh
+npm ci --ignore-scripts
+python3 tools/build.py
+python3 -m http.server 8897 --bind 127.0.0.1
+```
+
+브라우저에서 <http://127.0.0.1:8897/fleet-wish.html>을 연다. 이미지 256장은 함께 보존한 표시본이며, 외부 요청 없이 로컬 서버에서 읽는다. 빌드 산출물은 직접 수정하지 않는다. 테스트는 `python3 tests/build.test.py`, `node --test tests/rules.cjs`, `npx playwright install chromium` 후 서버를 켠 상태에서 `node tests/browser.cjs`와 `node tests/cinema.cjs`.
 
 - `src/`: `index.html`·`styles.css`·`app.js`가 화면과 연출을 담당한다. `rules.js`가 추첨과 상태 전이를, `storage.js`가 저장과 마이그레이션을 담당한다. 화면의 두 확률표는 규칙 모듈 값을 공유한다.
 - `data/`, `assets/`: 함선 스냅샷, 픽업 ID, 커뮤니티 로고. 함선 이미지는 기존 `/studies/star-citizen/assets/display/`를 사용한다.

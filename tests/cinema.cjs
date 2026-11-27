@@ -2,7 +2,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']});
- const url=process.argv[2]||'http://127.0.0.1:8897/ship-wish/';
+ const url=process.argv[2]||'http://127.0.0.1:8897/fleet-wish.html';
  try {
   const page=await browser.newPage({viewport:{width:1100,height:690}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
