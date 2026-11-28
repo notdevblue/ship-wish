@@ -100,6 +100,45 @@ test('restoring a legacy vehicle bonus ignores its free slot and honors an expli
   assert.equal(tab(store).api.get().wallet.fourPity, 7);
 });
 
+test('unfinished old receipts retain the grades earned, and the next copy uses its new grade', () => {
+  const store = memory();
+  // The $475 Explorer was a five and the $100 Hawk was a four when this receipt was paid.
+  const drops = ['rifle', 'ship-141', ...Array(6).fill('rifle'), 'ship-150', 'rifle'];
+  const copies = [1, 1, 2, 3, 4, 5, 6, 7, 1, 8];
+  const old = { serial: 9, balance: 110, pity: 8, guaranteed: true, history: [...drops].reverse(),
+    pending: {count: 10, banner: 'ship-28', drops, copies, phase: 'opening', index: 0, ready: false} };
+  store.setItem(key, JSON.stringify(old));
+  const api = tab(store).api;
+  assert.equal(api.get().wallet.fourPity, 1);
+  assert.equal(api.skip(), true);
+  assert.equal(api.get().index, 1);
+  assert.equal(api.get().items['ship-141'].tier, 5);
+  assert.equal(api.get().items['ship-150'].tier, 4);
+  assert.deepEqual(snapshot(store).pending.tiers, [3, 5, 3, 3, 3, 3, 3, 3, 4, 3]);
+
+  const {api: restored, rolls} = tab(store);
+  assert.equal(restored.skip(), false);
+  assert.equal(restored.settle(restored.get().token), true);
+  assert.equal(restored.skip(), true);
+  assert.equal(restored.get().items['ship-141'].tier, 5);
+  assert.equal(restored.close(), true);
+  const catalog = restored.get().items;
+  assert.equal(catalog['ship-141'].tier, 4);
+  assert.equal(catalog['ship-150'].tier, 3);
+  assert.deepEqual([...restored.get().wallet.history], old.history);
+  const fours = Object.values(catalog).filter(item => item.kind === 'ship' && item.tier === 4);
+  const explorerRoll = (fours.findIndex(item => item.key === 'ship-141') + .5) / fours.length;
+  rolls([.99, .7, explorerRoll]);
+  assert.equal(restored.pull(1), true);
+  assert.equal(restored.get().current, 'ship-141');
+  assert.deepEqual(snapshot(store).pending.tiers, [4]);
+  assert.equal(tab(store).api.get().items['ship-141'].tier, 4);
+  assert.equal(restored.skip(), true);
+  assert.equal(restored.get().phase, 'result');
+  assert.equal(restored.get().wallet.guaranteed, true);
+  assert.equal(restored.get().wallet.balance, 109);
+});
+
 test('one atomic debit and eleven ordered rewards survive reload, skip and stale callbacks', () => {
   const store = memory(), first = tab(store);
   first.rolls([...Array(27).fill(.99), .99, .90, .01, 0]); // Nine ordinary ships, a pickup, bonus vehicle.

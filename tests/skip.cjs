@@ -151,7 +151,7 @@ async function run() {
       const { drops, items } = ShipDraw.get();
       return drops.flatMap((id, index) => items[id].tier === 5 ? [[index, id]] : []);
     });
-    assert.deepEqual(stops, [[2, 'ship-141'], [4, 'ship-28'], [6, 'ship-28']]);
+    assert.deepEqual(stops, [[2, 'ship-164'], [4, 'ship-28'], [6, 'ship-28']]);
     await page.locator('#skip').click();
     await assertStop(page, ...stops[0]);
     await page.reload();
@@ -160,7 +160,7 @@ async function run() {
     assert.equal(await page.locator('#skip').isDisabled(), true);
     await operateCoupler(page, 'Enter');
     await page.waitForFunction(() => ShipDraw.get().index === 2 && ShipDraw.get().ready);
-    assert.equal(await page.locator('#filmstage .item-name').textContent(), '600i Explorer');
+    assert.equal(await page.locator('#filmstage .item-name').textContent(), 'A2 Hercules');
 
     // Each reduced-motion rare still needs its own ring release, then holds for the next skip.
     await page.emulateMedia({ reducedMotion: 'reduce' });

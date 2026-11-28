@@ -679,6 +679,7 @@
     c.holdPortrait = vertical;
     c.hold = film();
     c.hold.loop = true;
+    c.hold.poster = vertical ? hero.verticalPoster : hero.poster;
     c.hold.src = vertical ? hero.holdVertical : hero.hold;
     c.hold.load();
   }
@@ -701,7 +702,18 @@
     c.holdStarted ??= performance.now();
     c.art.append(video);
     // Keep the final wide frame underneath its matching loop until the first frame is presented.
-    playOnClock(video, c.holdStarted, () => showFilm(c, video));
+    playOnClock(video, c.holdStarted, () => showFilm(c, video), () => {
+      if (c.activeFilm !== video) return;
+      const still = new Image();
+      still.alt = "";
+      still.src = video.poster;
+      // Leave the preceding frame on screen while the berth photograph decodes.
+      still.decode().then(() => {
+        if (c.activeFilm !== video || !c.art.isConnected) return;
+        for (const take of c.art.querySelectorAll("video")) take.pause();
+        c.art.replaceChildren(still);
+      }).catch(() => {});
+    });
   }
 
   function playWide(c) {

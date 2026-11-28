@@ -1,5 +1,7 @@
 # 함선 호출 연출 크레딧
 
+현재 5성 26척의 공개 시퀀스는 CIG 공식 함선 광고, 캠페인 영상, 개발 영상과 함선별 원화를 Ship Wish에서 편집했다. 아래에 이전 관측창·도크 연출의 출처도 보존했다. [함선별 공개 컷·타임코드·원본](../../research/first-flight/15-ship-commercials/trailer-sources.md)
+
 ## 함선 영상과 도판
 
 《Star Citizen》과 《Squadron 42》의 함선, 게임 미술과 원본 영상은 Cloud Imperium Games의 자료다. Ship Wish는 로컬 팬 게임을 위해 해당 장면을 짧게 편집하고 가로·세로 구도를 각각 만들었다. 포스터는 해당 기체의 공개 장면에서 뽑았다. CIG 자료의 상업적 사용은 별도 허락이 필요하다.
@@ -19,9 +21,9 @@
 
 잠금 링은 판독기의 동일 재질로 모델링해 자유 상태, 눌림, 70° 체결까지 24자세로 렌더했다. 실제 회전량에 맞는 프레임을 판독기 위에 표시한다. [잠금 링 Blender 원본](../../archive/render/receiver-coupler.blend)
 
-## 일반 5성 함선
+## 이전 버전의 공개 도판
 
-일반 5성 61척 중 이드리스-M은 위의 이드리스 시퀀스를 쓴다. 나머지 60척의 가로·세로 MP4는 해당 기체와 도색이 일치하는 원본 도판을 바탕으로 Ship Wish에서 근접 숏과 루프 전경을 제작했다. 도크 지지대는 Ship Wish에서 모델링하고 금속 재질과 조명을 렌더링했다. [60척의 원본과 카메라 설정](../../archive/render/fleet-camera-sources.json) · [검수 작업장 Blender 원본](../../archive/render/inspection-bay.blend) · [도크 지지대](docking-pier.webp)
+이전 등급 기준의 일반 5성 61척 중 이드리스-M은 위의 이드리스 시퀀스를 쓴다. 나머지 60척의 가로·세로 MP4는 해당 기체와 도색이 일치하는 원본 도판을 바탕으로 Ship Wish에서 근접 숏과 루프 전경을 제작했다. 도크 지지대는 Ship Wish에서 모델링하고 금속 재질과 조명을 렌더링했다. [60척의 원본과 카메라 설정](../../archive/render/fleet-camera-sources.json) · [검수 작업장 Blender 원본](../../archive/render/inspection-bay.blend) · [도크 지지대](docking-pier.webp)
 
 다음 여섯 도판은 Cloud Imperium Games의 해당 에디션 원화를 사용했다. 도감과 호출 결과에서도 같은 도판을 사용한다.
 

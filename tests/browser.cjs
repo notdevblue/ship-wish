@@ -162,7 +162,7 @@ async function run() {
     assert.equal(await page.locator('#pick option').count(), pickupIds.length);
     assert.deepEqual(await wallet(page), { balance: 120, pity: 12, fourPity: 0, guaranteed: false, history: ['ship-28'] });
 
-    const ordinary = fleet.rows.filter(row => row.kind === 'ship' && row.price >= 300 && !pickupIds.includes(row.id));
+    const ordinary = fleet.rows.filter(row => row.kind === 'ship' && row.price >= 600 && !pickupIds.includes(row.id));
     const unreadable = await page.evaluate(async ids => {
       const image = new Image();
       const { items } = ShipDraw.get();
@@ -200,6 +200,8 @@ async function run() {
 
     await page.locator('#rates').click();
     assert.match(await page.locator('#odds').innerText(), /85(?:\.0+)?%/);
+    assert.match(await page.locator('#price-grades').innerText(), /3★ \$120 미만 · 4★ \$120 이상 \$600 미만 · 5★ \$600 이상/);
+    assert.equal(await page.locator('#ordinary-five-list li').count(), ordinary.length);
     await page.locator('#info .topline button').click();
     await paidPull(page, 1, [.95, 0, 0], { natural: true });
     await paidPull(page, 1, [.95, .65, .235], { reload: true });

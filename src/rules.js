@@ -5,6 +5,7 @@ const WishRules = (() => {
     fourPityLimit = 10,
     historyLimit = 180;
   const baseRates = [85, 10, 5];
+  const minimumPrice = Object.freeze({ four: 120, five: 600 });
   const tiers = [3, 4, 5, 0],
     tierRates = [62, 25, 9, 4],
     pickupRate = 50;
@@ -14,7 +15,7 @@ const WishRules = (() => {
     helmet: { name: "탐사 헬멧", kind: "gear", tier: 3 },
   };
   const tierFor = (price) =>
-    price === null ? 0 : price >= 300 ? 5 : price >= 100 ? 4 : 3;
+    price == null ? 0 : price >= minimumPrice.five ? 5 : price >= minimumPrice.four ? 4 : 3;
   const isFourStarShip = (item) => item?.kind === "ship" && item.tier >= 4;
   const initial = () => ({
     balance: maxTickets,
@@ -112,6 +113,7 @@ const WishRules = (() => {
     fourPityLimit,
     isFourStarShip,
     historyLimit,
+    minimumPrice,
     baseRates,
     tiers,
     tierRates,

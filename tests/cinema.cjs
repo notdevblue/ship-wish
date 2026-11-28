@@ -282,10 +282,10 @@ async function playIdris(page, { mobile, featured }) {
   await page.waitForFunction(() => document.querySelector('#receiver').hidden && !!document.querySelector('#filmstage .premium.clear'));
   if (mobile) {
     await page.waitForFunction(id => Array.from(document.querySelectorAll('#filmstage video')).some(video =>
-      video.currentSrc.endsWith('/ship-' + id + '-wide.mp4') && video.currentTime > .5 && video.style.opacity === '1'), id);
+      video.currentSrc.endsWith('/ship-' + id + '-commercial-wide.mp4') && video.currentTime > .5 && video.style.opacity === '1'), id);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(id => Array.from(document.querySelectorAll('#filmstage video')).some(video =>
-      video.currentSrc.endsWith('/ship-' + id + '-wide-portrait.mp4') && video.style.opacity === '1' &&
+      video.currentSrc.endsWith('/ship-' + id + '-commercial-portrait.mp4') && video.style.opacity === '1' &&
       Math.abs(video.currentTime - (performance.now() - window.cinemaAudit.contact.wide) / 1000) < .4), id);
   }
   const bounds = await page.locator('#theatre').evaluate(el => {
@@ -299,7 +299,7 @@ async function playIdris(page, { mobile, featured }) {
     url: film.currentSrc,
     displayed: film.videoWidth > 0 && film.readyState >= 2 && getComputedStyle(film).opacity === '1',
   }));
-  assert.ok(wide.url.endsWith(`/assets/draw/ship-${id}-wide${mobile ? '-portrait' : ''}.mp4`), wide.url);
+  assert.ok(wide.url.endsWith(`/assets/draw/ship-${id}-commercial-${mobile ? 'portrait' : 'wide'}.mp4`), wide.url);
   assert.ok(wide.displayed);
   const actualName = 'Idris-' + (featured ? 'P' : 'M');
   assert.equal(await page.locator('#filmstage .item-name').textContent(), actualName);
@@ -318,12 +318,12 @@ async function playIdris(page, { mobile, featured }) {
     return hold?.videoWidth && !hold.paused && hold.currentTime > .12 && getComputedStyle(hold).opacity === '1';
   }, null, { timeout: 6000 });
   const holdUrl = await page.locator('#filmstage video[loop]').evaluate(video => video.currentSrc);
-  assert.ok(holdUrl.endsWith(`/assets/draw/ship-${id}-hold${mobile ? '-portrait' : ''}.mp4`), holdUrl);
+  assert.ok(holdUrl.endsWith(`/assets/draw/ship-${id}-berth-${mobile ? 'portrait' : 'wide'}.mp4`), holdUrl);
   await assertMovingView(page, 'The hero must still move after the arrival shot finishes');
 }
 
 function offBannerRoll(id) {
-  const ships = fleet.rows.filter(row => row.kind === 'ship' && row.price >= 300 && !pickups.includes(row.id));
+  const ships = fleet.rows.filter(row => row.kind === 'ship' && row.price >= 600 && !pickups.includes(row.id));
   const index = ships.findIndex(row => row.id === id);
   assert.notEqual(index, -1);
   return [.95, .9, .8, (index + .5) / ships.length];
@@ -477,11 +477,11 @@ async function playOrdinary(browser, id, { ten = false, missingProfile = false, 
   } else {
     await page.waitForFunction(key => {
       const video = document.querySelector('#filmstage .premium.clear video');
-      return video?.loop && video.currentSrc === new URL(DRAW_MEDIA.heroes[key].wide, location.href).href &&
+      return video && !video.loop && video.currentSrc === new URL(DRAW_MEDIA.heroes[key].wide, location.href).href &&
         video.videoWidth > 0 && video.currentTime > .25 && video.style.opacity === '1';
     }, key);
     assert.equal(await wide.count(), 0);
-    await card.locator('video[loop]').evaluate(video => { window.firstOrbitTake = video; });
+
   }
   await page.waitForFunction(() => ShipDraw.get().ready);
   await checkRelease(page);
@@ -501,7 +501,14 @@ async function playOrdinary(browser, id, { ten = false, missingProfile = false, 
     assert.ok(picture.width > 0);
   } else {
     const orbit = card.locator('video[loop]');
+    await card.locator('video:not([loop])').evaluate(video => { video.playbackRate = 5; });
+    await page.waitForFunction(key => {
+      const berth = document.querySelector('#filmstage video[loop]');
+      return berth?.currentSrc === new URL(DRAW_MEDIA.heroes[key].hold, location.href).href &&
+        berth.currentTime > .15 && berth.style.opacity === '1';
+    }, key);
     await orbit.evaluate(video => {
+      window.firstOrbitTake = video;
       let old = video.currentTime;
       video.addEventListener('timeupdate', () => {
         if (old > video.currentTime + .1) window.orbitWrapped = true;
@@ -627,9 +634,9 @@ async function run() {
     assert.deepEqual(await wallet(mobile), { balance: 119, pity: 0, fourPity: 0, guaranteed: true, history: ['ship-27'] });
     assert.deepEqual(mobileErrors, []);
     await mobile.close();
-    await playOrdinary(browser, 141, { ten: true });
-    await playOrdinary(browser, 141, { missingProfile: true });
-    await playOrdinary(browser, 194, { missingProfile: true, loseArt: true });
+    await playOrdinary(browser, 87, { ten: true });
+    await playOrdinary(browser, 87, { missingProfile: true });
+    await playOrdinary(browser, 195, { missingProfile: true, loseArt: true });
   } finally { await browser.close(); }
   await checkRestoredSound();
   console.log('Manual lock release with native mouse and touch, closed port, ship entry, decoder fallback, reveal timing, rotating hero and hold, drag, skip, mute and permitted reload audio passed.');

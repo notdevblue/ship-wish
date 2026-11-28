@@ -14,6 +14,12 @@ const WishStorage = (() => {
     }
   }
 
+  // Receipts saved before grades were recorded were awarded at the original MSRP thresholds.
+  function originalTier(item) {
+    if (item.kind === "gear" || item.limited || item.price == null) return item.tier;
+    return item.price >= 300 ? 5 : item.price >= 100 ? 4 : 3;
+  }
+
   function restoreReceipt(value, items, banners) {
     if (!value || ![1, 10].includes(value.count) || !banners.includes(value.banner)) return null;
     const { count, drops, copies } = value;
@@ -33,6 +39,11 @@ const WishStorage = (() => {
       count,
       drops,
       copies,
+      tiers: drops.map((id, i) => {
+        if (value.tiers === undefined) return originalTier(items[id]);
+        const saved = value.tiers?.[i];
+        return WishRules.tiers.includes(saved) ? saved : items[id].tier;
+      }),
       banner: value.banner,
       index: validProgress ? value.index : drops.length - 1,
       phase: validProgress ? value.phase : "result",
@@ -49,7 +60,8 @@ const WishStorage = (() => {
     let misses = 0;
     for (let i = 0; i < history.length && misses < WishRules.fourPityLimit - 1; i++) {
       const item = items[history[i]];
-      if (WishRules.isFourStarShip(item)) break;
+      // Missing counters predate the new grades. Keep their original reset point.
+      if (item.kind === "ship" && originalTier(item) >= 4) break;
       if (item.kind === "ground") {
         if (i === 0 && receiptSize === 11) continue;
         // Closed legacy receipts have no slot markers. A vehicle after ten ships may be a bonus.

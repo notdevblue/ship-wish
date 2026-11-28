@@ -75,7 +75,16 @@
   }
   function canSkip(p) {
     if (!p || p.phase === "result") return false;
-    return p.phase !== "reveal" || p.ready || items[p.drops[p.index]].tier !== 5;
+    return p.phase !== "reveal" || p.ready || p.tiers[p.index] !== 5;
+  }
+  function itemsForReceipt(p) {
+    if (!p || p.drops.every((id, i) => items[id].tier === p.tiers[i])) return items;
+    const shown = { ...items };
+    p.drops.forEach((id, i) => {
+      if (items[id].tier !== p.tiers[i])
+        shown[id] = Object.freeze({ ...items[id], tier: p.tiers[i] });
+    });
+    return Object.freeze(shown);
   }
   function get() {
     const p = preview || state.pending;
@@ -84,7 +93,7 @@
       banner: state.banner,
       banners,
       ordinaryFive: rules.ordinaryFive,
-      items,
+      items: itemsForReceipt(p),
       wallet: {
         balance: state.balance,
         pity: state.pity,
@@ -240,7 +249,8 @@
     }, attempt.token);
   }
   function receipt(count, drops, copies, phase) {
-    return { count, drops, copies, banner: state.banner, index: 0, phase, ready: false };
+    const tiers = drops.map((id) => items[id].tier);
+    return { count, drops, copies, tiers, banner: state.banner, index: 0, phase, ready: false };
   }
 
   sync();
@@ -311,7 +321,7 @@
       return advance((p) => {
         if (!allowedAtPress || !canSkip(p)) return;
         const first = p.phase === "opening" ? 0 : p.index + 1;
-        const index = p.drops.findIndex((id, i) => i >= first && items[id].tier === 5);
+        const index = p.tiers.indexOf(5, first);
         if (index !== -1) return { ...p, phase: "reveal", index, ready: false };
         return { ...p, phase: "result", index: p.drops.length - 1, ready: true };
       });

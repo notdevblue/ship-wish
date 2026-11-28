@@ -31,7 +31,20 @@ def build():
     # Newly catalogued hulls without a film can still use the dock and their original plate.
     orbit_ids = sorted(int(path.name.split('-')[1]) for path in
                        (ROOT / 'assets/draw').glob('ship-*-orbit-wide.mp4'))
-    assets = {'fleet': fleet, 'pickupIds': pickups, 'orbitIds': orbit_ids,
+    draw = ROOT / 'assets/draw'
+    # Some cuts finish on the existing ship-specific orbit. Others have a new matching berth.
+    commercials = {}
+    for path in sorted(draw.glob('ship-*-commercial-wide.mp4')):
+        ship = int(path.name.split('-')[1])
+        berth = 'berth' if (draw / f'ship-{ship}-berth-wide.mp4').is_file() else 'orbit'
+        for shot in ('commercial', berth):
+            for layout in ('wide', 'portrait'):
+                for extension in ('mp4', 'webp'):
+                    required = draw / f'ship-{ship}-{shot}-{layout}.{extension}'
+                    if not required.is_file():
+                        raise ValueError(f'Missing reveal asset: {required.name}')
+        commercials[ship] = berth
+    assets = {'fleet': fleet, 'pickupIds': pickups, 'orbitIds': orbit_ids, 'commercials': commercials,
               'community': embed(ROOT / 'assets/community.webp', 'image/webp')}
     css += '\n' + '\n'.join((SRC / name).read_text() for name in ('theatre.css', 'panels.css'))
     scripts = ('rules.js', 'storage.js', 'draw-media.js', 'draw-audio.js', 'draw-coupler-layout.js', 'draw-coupler.js', 'draw-gate.js',

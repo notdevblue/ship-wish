@@ -125,6 +125,9 @@ const FleetIndex = (() => {
   byId("slot-odds-detail").textContent = odds(Object.values(kind), WishRules.baseRates);
   byId("tier-odds-detail").textContent = odds(WishRules.tiers.map(grade), WishRules.tierRates);
   byId("pickup-odds").textContent = WishRules.pickupRate + "%";
+  const { four, five } = WishRules.minimumPrice;
+  byId("price-grades").textContent =
+    `3★ $${four} 미만 · 4★ $${four} 이상 $${five} 미만 · 5★ $${five} 이상.`;
   byId("ordinary-five-odds").textContent = 100 - WishRules.pickupRate + "%";
   byId("snapshot").textContent = WishAssets.fleet.date;
   document.querySelector(".banner-credit .community-logo").src = WishAssets.community;

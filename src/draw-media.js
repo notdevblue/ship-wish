@@ -38,6 +38,21 @@
       orbit: true,
     };
   }
+  for (const [ship, berth] of Object.entries(WishAssets.commercials)) {
+    const id = "ship-" + ship;
+    const path = (shot, layout, extension) => asset(id + "-" + shot + "-" + layout + "." + extension);
+    heroes[id] = {
+      entry: entry(id),
+      poster: path(berth, "wide", "webp"),
+      verticalPoster: path(berth, "portrait", "webp"),
+      wide: path("commercial", "wide", "mp4"),
+      wideFirst: path("commercial", "wide", "webp"),
+      wideVertical: path("commercial", "portrait", "mp4"),
+      wideVerticalFirst: path("commercial", "portrait", "webp"),
+      hold: path(berth, "wide", "mp4"),
+      holdVertical: path(berth, "portrait", "mp4"),
+    };
+  }
   window.DRAW_MEDIA = {
     heroes,
     gear: { helmet: asset("helmet.webp"), pistol: asset("pistol.webp"), rifle: asset("rifle.webp") },

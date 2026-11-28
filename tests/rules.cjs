@@ -9,6 +9,19 @@ const {WishRules:R,WishStorage:S} = vm.runInNewContext(read('src/rules.js') + re
 const game = R.create(JSON.parse(read('data/fleet.json')), JSON.parse(read('data/pickups.json')));
 const draw = (state,n,id,...rolls) => game.draw(state,n,id,()=>rolls.shift() ?? 0);
 
+test('MSRP floors are inclusive for ships and vehicles, with unpriced pickups still five-star', () => {
+  const prices = [null, 119.99, 120, 599.99, 600, 600.01];
+  const expected = [0, 3, 4, 4, 5, 5];
+  const rows = ['ship', 'ground'].flatMap((kind, group) =>
+    prices.map((price, i) => ({id: group * 10 + i, price, kind})));
+  rows.push({id: 20, price: null, kind: 'ship'});
+  const boundary = R.create({rows}, [20]);
+  for (const [index, row] of rows.slice(0, -1).entries())
+    assert.equal(boundary.items['ship-' + row.id].tier, expected[index % prices.length]);
+  assert.equal(boundary.items['ship-20'].tier, 5);
+  assert.deepEqual([...boundary.ordinaryFive], ['ship-4', 'ship-5']);
+});
+
 test('hard pity miss and guarantee carry across pickups without mutating the input',()=>{
   const initial={...R.initial(),pity:89};
   const miss=draw(initial,1,'ship-28',0,.8,0);

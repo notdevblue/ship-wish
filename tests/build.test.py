@@ -28,7 +28,9 @@ class BuildTest(unittest.TestCase):
             pickups = set(json.loads((ROOT / 'data/pickups.json').read_text()))
             rows = json.loads((ROOT / 'data/fleet.json').read_text())['rows']
             rare = [row['id'] for row in rows if row['id'] in pickups or
-                    (row['kind'] == 'ship' and (row['price'] or 0) >= 300)]
+                    (row['kind'] == 'ship' and (row['price'] or 0) >= 600)]
+            cuts = json.loads(re.search(r'const WishAssets = (.+);\n', html).group(1))['commercials']
+            self.assertEqual({int(ship) for ship in cuts}, set(rare))
             for layout in ('wide', 'portrait'):
                 port = f'port-closed-{layout}.webp'
                 self.assertIn(port, html)
@@ -37,6 +39,12 @@ class BuildTest(unittest.TestCase):
                     for extension in ('mp4', 'webp'):
                         name = f'{prefix}-entry-{layout}.{extension}'
                         self.assertTrue((ROOT / 'assets/draw' / name).is_file(), name)
+                for ship, hold in cuts.items():
+                    self.assertIn(hold, ('orbit', 'berth'))
+                    for shot in ('commercial', hold):
+                        for extension in ('mp4', 'webp'):
+                            path = ROOT / 'assets/draw' / f'ship-{ship}-{shot}-{layout}.{extension}'
+                            self.assertGreater(path.stat().st_size, 0)
                 for ship in set(rare) - pickups - {27}:
                     for extension in ('mp4', 'webp'):
                         name = f'ship-{ship}-orbit-{layout}.{extension}'

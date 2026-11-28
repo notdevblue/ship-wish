@@ -508,8 +508,16 @@
 #theatre:not(.readable) #cinema-next {
   visibility: hidden;
 }
-#filmstage .identified:not(.ink-set) .plate-copy {
-  animation: name-on-film 0.36s cubic-bezier(0.16, 0.68, 0.18, 1) both;
+#filmstage .identified:not(.ink-set) .item-name {
+  animation: name-on-film 0.32s cubic-bezier(0.16, 0.68, 0.18, 1) both;
+}
+#filmstage .identified:not(.ink-set) .plate-maker,
+#filmstage .identified:not(.ink-set) .card-type {
+  animation: film-credit-in 0.3s 0.18s ease-out both;
+}
+@keyframes film-credit-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes name-on-film {
   from {
