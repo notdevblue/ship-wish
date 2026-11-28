@@ -2,6 +2,8 @@
 
 현재 공개·대기 음원과 26척의 재편집 내역은 [함선별 공개 장면과 원본](../../research/first-flight/17-signature-reveals/cuts.md)에 기록했다. 공식 원본의 음악과 효과음을 편집했고, 로컬 파일과 웹에서 같은 스테레오 음원을 재생한다.
 
+가로 HD 본편과 세로 전용 재편집은 CIG 공식 원본에서 제작했다. 화물형·어설트의 적재와 전차 하차는 각 모델의 공식 원화를 분리해 움직였다. 솔스티스는 전용 도색 원본을 사용했다. [현재 검토 영상](../../research/first-flight/19-director-cuts/fleet-premieres.mp4) · [함선별 공식 원본과 편집 시점](../../research/first-flight/17-signature-reveals/cuts.md)
+
 이드리스 공동 픽업에서는 관측창 너머 소행성부터 전투기가 모함의 그림자로 들어가는 장면까지 P와 M이 같은 영상을 쓴다. P의 구름 위 선체, M의 레일건과 명중음은 CIG 개발 영상에서 가져왔다. [출시 광고](https://www.youtube.com/watch?v=X2OFObiypT4) · [Behind the Ships](https://www.youtube.com/watch?v=idFmqkJzXe8)
 
 5성 26척의 기존 공개 시퀀스는 CIG 공식 함선 광고, 캠페인 영상, 개발 영상과 함선별 원화를 Ship Wish에서 편집했다. 아래에 이전 관측창·도크 연출의 출처도 보존했다. [함선별 공개 컷·타임코드·원본](../../research/first-flight/15-ship-commercials/trailer-sources.md)

@@ -15,7 +15,7 @@
     const id = "ship-" + ship;
     const orbit = (orientation, ext) => asset(id + "-orbit-" + orientation + "." + ext);
     heroes[id] = {
-      entry: entry(id),
+
       poster: orbit("wide", "webp"),
       verticalPoster: orbit("portrait", "webp"),
       wide: orbit("wide", "mp4"),
@@ -31,7 +31,7 @@
     const id = "ship-" + ship;
     const path = (shot, layout, extension) => asset(id + "-" + shot + "-" + layout + "." + extension);
     heroes[id] = {
-      entry: entry(id),
+      entry: WishAssets.filmEntries.includes(Number(ship)) ? entry(id) : null,
       poster: path(berth, "wide", "webp"),
       titleMs: WishAssets.revealTitleMs[ship],
       trailer: WishAssets.trailerIds.includes(Number(ship)),
@@ -49,8 +49,10 @@
     heroes,
     gear: { helmet: asset("helmet.webp"), pistol: asset("pistol.webp"), rifle: asset("rifle.webp") },
     reader: { src: asset("reader.mp4"), first: asset("reader-first.webp"), durationMs: 1500 },
-    catalogueEntry: entry("catalogue"),
+
     port: {
+      shutter: asset("port-shutter-wide.webp"),
+      verticalShutter: asset("port-shutter-portrait.webp"),
       still: asset("port-closed-wide.webp"),
       verticalStill: asset("port-closed-portrait.webp"),
     },

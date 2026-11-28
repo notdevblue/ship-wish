@@ -19,7 +19,13 @@ async function instrument(page) {
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...args) {
       source = this;
+      source.auditStart = args[0] ?? this.context.currentTime;
       return start.apply(this, args);
+    };
+    const stop = AudioBufferSourceNode.prototype.stop;
+    AudioBufferSourceNode.prototype.stop = function (...args) {
+      this.auditStop = args[0] ?? this.context.currentTime;
+      return stop.apply(this, args);
     };
     addEventListener('shipdraw-sound', ({ detail }) => {
       if (!/^(trailer|berth)-ship-/.test(detail.key)) return;
@@ -195,6 +201,53 @@ async function previewCancellation(page) {
   assert.equal(await page.evaluate(() => filmAudit.sounds.length), count);
 }
 
+async function coldBerthHandoff(page) {
+  await openTestGallery(page);
+  const bytes = fs.readFileSync(path.resolve(__dirname, '../assets/draw/ship-186-berth.m4a'));
+  await page.evaluate(({ size, signature }) => {
+    const decode = AudioContext.prototype.decodeAudioData;
+    AudioContext.prototype.decodeAudioData = function (data, ...args) {
+      const encoded = new Uint8Array(data);
+      const match = encoded.length === size && signature.every((byte, i) => encoded[1024 + i] === byte);
+      const decoded = decode.call(this, data, ...args);
+      if (!match) return decoded;
+      AudioContext.prototype.decodeAudioData = decode;
+      filmAudit.berthRequested = performance.now();
+      return decoded.then(async pcm => {
+        await new Promise(resolve => setTimeout(resolve, 500));
+        return pcm;
+      });
+    };
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...args) {
+      if (!this.src.endsWith('ship-186-berth-wide.mp4')) return play.apply(this, args);
+      HTMLMediaElement.prototype.play = play;
+      return new Promise(resolve => { filmAudit.showBerth = resolve; }).then(() => play.apply(this, args));
+    };
+  }, { size: bytes.length, signature: [...bytes.subarray(1024, 1040)] });
+  await choice(page, 186).click();
+  await checkOriginal(page, 186, 'trailer');
+  await page.waitForFunction(() => filmAudit.showBerth && filmAudit.sounds.some(s => s.key === 'trailer-ship-186' && s.ended));
+  const mix = await page.evaluate(() => {
+    const trailer = filmAudit.sounds.filter(s => s.key === 'trailer-ship-186').at(-1);
+    const loops = filmAudit.sounds.filter(s => s.key === 'berth-ship-186');
+    const loop = loops[0];
+    return { loops: loops.length, stopped: trailer.source.auditStop !== undefined,
+      lead: trailer.at + (trailer.source.buffer.duration - trailer.offset) * 1000 - filmAudit.berthRequested,
+      seam: loop && loop.source.auditStart - (trailer.source.auditStart + trailer.source.buffer.duration - trailer.offset),
+      level: loop?.gain.value, pictureTime: document.querySelector('#filmstage video[loop]').currentTime };
+  });
+  assert.ok(mix.lead > 1500, 'A cold berth must decode while the main film is playing');
+  assert.deepEqual([mix.loops, mix.stopped, mix.pictureTime], [1, false, 0]);
+  assert.ok(Math.abs(mix.seam) < .008 && mix.level > .8,
+    'One audible stereo loop must follow the complete master even while its picture is stalled: ' + JSON.stringify(mix));
+  await checkOriginal(page, 186, 'berth');
+  await page.evaluate(() => filmAudit.showBerth());
+  await page.locator('#gallery-back').click();
+  await page.waitForFunction(() => filmAudit.sounds.every(s => s.ended));
+  await page.locator('#gallery form button').click();
+}
+
 async function stalledCommercial(page) {
   await openTestGallery(page);
   // Hold the decoder's first play on HTTP and on disk. A short cue keeps the
@@ -253,8 +306,9 @@ async function stalledCommercial(page) {
     await paidReveal(page);
     await perseusBreakup(page);
     await stalledCommercial(page);
+    await coldBerthHandoff(page);
     await previewCancellation(page);
     assert.deepEqual(errors, []);
-    console.log('Awarded original PCM, protected reveals, decoder stall/resume, native berth and late-gallery cancellation passed.');
+    console.log('Awarded stereo masters, full PCM-to-berth handoff, protected reveals, decoder stall/resume and gallery cancellation passed.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -79,6 +79,7 @@ async function instrument(page, { backdate, noWebGL }) {
         if (card.classList.contains('transmitting')) contact.transmit ??= scenes.identify;
         if (card.classList.contains('clear')) {
           contact.wide ??= performance.now();
+          contact.entry ??= contact.wide;
         } else {
           const item = ShipDraw.get().items[card.dataset.id];
           const hero = DRAW_MEDIA.heroes[card.dataset.id];
@@ -148,11 +149,12 @@ async function checkRelease(page) {
   assert.ok(transmit >= armed);
   assert.ok(fifth - transmit >= 365 && fifth < entry, `Fifth physical contact at ${fifth - transmit} ms`);
   assert.ok(entry - transmit >= 675 && entry - transmit < 1250, `First clue at ${entry - transmit} ms`);
-  assert.ok(wide - transmit >= 3890 && wide - transmit < 4450, `Wide at ${wide - transmit} ms`);
-  const { commercial, titleMs } = await page.evaluate(() => {
-    const media = DRAW_MEDIA, id = ShipDraw.get().current;
-    return { commercial: !!media.heroes[id], titleMs: media.heroes[id]?.titleMs ?? media.contact.nameMs - media.contact.wideMs };
+  const { commercial, titleMs, delay } = await page.evaluate(() => {
+    const media = DRAW_MEDIA, id = ShipDraw.get().current, hero = media.heroes[id];
+    return { commercial: !!hero, titleMs: hero?.titleMs ?? media.contact.nameMs - media.contact.wideMs,
+      delay: hero?.entry ? media.contact.wideMs : media.contact.entryMs };
   });
+  assert.ok(wide - transmit >= delay - 45 && wide - transmit < delay + 550, `Wide at ${wide - transmit} ms`);
   const cue = commercial ? nameFilmMs : name - wide;
   assert.ok(Math.abs(cue - titleMs) < 480, `Name at ${cue} ms of film, cue ${titleMs}`);
 }
@@ -425,17 +427,6 @@ async function playOrdinary(browser, id, { ten = false, missingProfile = false, 
           source.set.call(this, value);
         },
       });
-      const movie = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
-      window.brokenEntryMovie = URL.createObjectURL(new Blob(['bad movie'], { type: 'video/mp4' }));
-      Object.defineProperty(HTMLMediaElement.prototype, 'src', {
-        ...movie, set(value) {
-          if (value.endsWith('/catalogue-entry-portrait.mp4')) {
-            value = window.brokenEntryMovie;
-            this.addEventListener('error', () => { window.entryMovieFailed = true; }, { once: true });
-          }
-          movie.set.call(this, value);
-        },
-      });
     }, item.artUrl);
   }
   const rolls = offBannerRoll(id);
@@ -461,38 +452,13 @@ async function playOrdinary(browser, id, { ten = false, missingProfile = false, 
   assert.equal(await page.locator('#skip').isDisabled(), true);
   if (ten) await turnRing(page, { checkRejections: true });
   else await operateCoupler(page);
-  if (loseArt) {
-    await page.waitForFunction(() => {
-      const still = document.querySelector('#filmstage .card-art img');
-      const backup = document.querySelector('#filmstage canvas.blind-backup');
-      return window.entryMovieFailed && document.querySelector('#receiver').hidden &&
-        !document.querySelector('#filmstage .clear') && still?.naturalWidth > 0 &&
-        still.currentSrc.endsWith('/port-closed-portrait.webp') && backup?.width > 0 &&
-        backup.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-    }, null, { timeout: 3800 });
-    await assertMovingView(page, 'The entry filmstrip must move when the MP4 decoder fails');
-    assert.equal(await page.locator('#filmstage .clear').count(), 0);
-  } else if (missingProfile) {
-    await checkEntryMovie(page, !ten, 'catalogue');
-    const detail = page.locator('#filmstage .hull-glimpse img');
-    await detail.waitFor();
-    const crop = await detail.evaluate(img => ({
-      url: img.currentSrc, factor: img.getBoundingClientRect().width / img.parentElement.clientWidth,
-    }));
-    assert.equal(crop.url, new URL(item.artUrl, url).href);
-    assert.ok(crop.factor > 2, 'The catalogue detail must stay cropped until the hull cut');
-    assert.equal(await page.locator('#filmstage .arrival-wide').count(), 0);
-  } else await checkEntryMovie(page, !ten, key);
   const card = page.locator('#filmstage .premium.clear');
   const wide = card.locator('.arrival-wide');
+  await card.waitFor();
+  assert.equal(await page.locator('#filmstage .arrival-gantry, #filmstage .hull-glimpse, #filmstage video[src*="-entry-"]').count(), 0);
   if (missingProfile) {
     await wide.waitFor();
-    const gantry = wide.locator('.arrival-gantry.near');
-    const position = await gantry.evaluate(el => getComputedStyle(el).transform);
-    await page.waitForFunction(previous => {
-      const gantry = document.querySelector('#filmstage .arrival-wide .arrival-gantry.near');
-      return gantry && getComputedStyle(gantry).transform !== previous;
-    }, position, { timeout: 1200 });
+    assert.equal(await page.locator('#filmstage .film-shutter').count(), 1);
   } else {
     await page.waitForFunction(key => {
       const video = document.querySelector('#filmstage .premium.clear video');
@@ -623,6 +589,8 @@ async function run() {
     assert.equal(await desktop.locator('#skip').isDisabled(), true);
     await desktop.keyboard.press('Escape');
     await operateCoupler(desktop);
+    await desktop.getByRole('button', { name: '영상 스킵' }).waitFor();
+    await desktop.keyboard.press('Escape');
     await desktop.waitForFunction(() => ShipDraw.get().ready);
     await desktop.locator('#skip').click();
     await waitPhase(desktop, 'result');

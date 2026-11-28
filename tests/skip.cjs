@@ -159,8 +159,14 @@ async function run() {
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#skip').isDisabled(), true);
     await operateCoupler(page, 'Enter');
+    await page.getByRole('button', { name: '영상 스킵' }).click();
     await page.waitForFunction(() => ShipDraw.get().index === 2 && ShipDraw.get().ready);
     assert.equal(await page.locator('#filmstage .item-name').textContent(), 'A2 Hercules');
+    assert.deepEqual(await paidReceipt(page), paid);
+    await page.waitForFunction(() => {
+      const hold = document.querySelector('#filmstage video[loop]');
+      return hold?.currentTime > .1 && hold.style.opacity === '1';
+    });
 
     // Each reduced-motion rare still needs its own ring release, then holds for the next skip.
     await page.emulateMedia({ reducedMotion: 'reduce' });

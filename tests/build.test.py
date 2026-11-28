@@ -81,7 +81,7 @@ class BuildTest(unittest.TestCase):
                 port = f'port-closed-{layout}.webp'
                 self.assertIn(port, html)
                 self.assertTrue((ROOT / 'assets/draw' / port).is_file(), port)
-                for prefix in ['catalogue', *(f'ship-{ship}' for ship in rare)]:
+                for prefix in (f'ship-{ship}' for ship in assets['filmEntries']):
                     for extension in ('mp4', 'webp'):
                         name = f'{prefix}-entry-{layout}.{extension}'
                         self.assertTrue((ROOT / 'assets/draw' / name).is_file(), name)

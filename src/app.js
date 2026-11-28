@@ -481,7 +481,7 @@
         if (photo.complete) framePhoto();
         else photo.addEventListener("load", framePhoto, { once: true });
       }
-      arrival.append(image, el("i", "arrival-gantry far"), el("i", "arrival-gantry near"));
+      arrival.append(image);
       subject.append(arrival);
     } else addArt(subject || art, id, rare && portrait() ? media.heroes[id].verticalPoster : url);
     const plate = el("div", "card-sheet");
@@ -665,9 +665,9 @@
           contactState = "named";
           complete(true);
         } else {
-          c.transmitStarted = performance.now() - media.contact.wideMs;
+          c.transmitStarted = performance.now() - filmDelay(c);
           contactState = "transmit";
-          orchestra.scene("identify", c.id, media.contact.wideMs);
+          orchestra.scene("identify", c.id, filmDelay(c));
           c.root.classList.add("transmitting");
           commercial(c);
         }
@@ -758,12 +758,12 @@
     const video = c.hold;
     c.activeFilm = video;
     c.holdStarted ??= performance.now();
+    orchestra.berth(c.id, c.holdStarted);
     c.art.append(video);
     // Keep the final wide frame underneath its matching loop until the first frame is presented.
     playOnClock(video, c.holdStarted, () => {
       if (c.activeFilm !== video) return;
       showFilm(c, video);
-      orchestra.berth(c.id, c.holdStarted);
     }, () => {
       if (c.activeFilm !== video) return;
       const still = new Image();
@@ -791,7 +791,7 @@
     if (!video.loop) {
       prepareHold(c, c.widePortrait);
       playCommercial(c, video, resumeAt);
-    } else playOnClock(video, c.transmitStarted + media.contact.wideMs, () => showFilm(c, video), () => playHold(c));
+    } else playOnClock(video, c.transmitStarted + filmDelay(c), () => showFilm(c, video), () => playHold(c));
   }
 
   // The official cut owns its clock. A slow decoder must show the opening and
@@ -801,17 +801,17 @@
     const options = { signal: events.signal };
     let presented = false, lastProgress = performance.now(), lastTime = -1, timeout;
     const active = () => card === c && c.activeFilm === video && !events.signal.aborted;
-    const stop = () => {
+    const stop = (completed = false) => {
       events.abort();
       clearTimeout(timeout);
       video.pause();
-      orchestra.followTrailer(null);
+      if (!completed) orchestra.followTrailer(null);
       c.stopCommercial = null;
     };
     c.stopCommercial = stop;
     const finish = () => {
       if (!active()) return;
-      stop();
+      stop(video.ended && !video.error);
       if (!video.ended || reduced.matches) {
         c.subject = c.berthPortrait;
         revealSubject(c);
@@ -867,7 +867,9 @@
       syncSound();
     }, options);
     for (const event of ["waiting", "pause", "seeking"])
-      video.addEventListener(event, () => orchestra.followTrailer(null), options);
+      video.addEventListener(event, () => {
+        if (!video.ended) orchestra.followTrailer(null);
+      }, options);
     video.addEventListener("playing", syncSound, options);
     video.addEventListener("ratechange", syncSound, options);
     video.addEventListener("ended", finish, options);
@@ -884,15 +886,21 @@
     if (!document.hidden) play();
   }
 
+  function filmDelay(c) {
+    return media.heroes[c.id]?.entry ? media.contact.wideMs : media.contact.entryMs;
+  }
+
   function frameContact(c) {
     const vertical = portrait();
     if (c.portrait === vertical) return;
     c.portrait = vertical;
     const hero = media.heroes[c.id],
-      take = hero?.entry || media.catalogueEntry;
+      take = hero?.entry;
     const poster = c.subject.querySelector("img");
     if (hero && poster) poster.src = vertical ? hero.verticalPoster : hero.poster;
     c.cover.src = vertical ? media.port.verticalStill : media.port.still;
+    configureWide(c, vertical);
+    if (!take) return;
     c.strip = new Image();
     c.strip.src = vertical ? take.verticalFrames : take.frames;
     c.backup.hidden = true;
@@ -907,7 +915,6 @@
       previous?.remove();
       if (c.transmitStarted !== undefined) c.approach.play().catch(() => {});
     }
-    configureWide(c, vertical);
   }
 
   function playBlind(c) {
@@ -1055,24 +1062,25 @@
     say("응답 수신. 관측창 개방 중");
     // Warm the native decoder behind the closed port. Its first ship frame only joins the stage
     // as the real aperture begins to clear. The contact sheet follows the same edit on slow devices.
-    c.approach.play().catch(() => {});
-    later(media.contact.entryMs, () => {
-      c.portOpen = true;
-      playBlind(c);
-    });
-    if (c.arrival) {
-      later(media.contact.detailMs, () => {
-        const photo = c.arrival.querySelector("img");
-        if (!photo?.naturalWidth) return;
-        const glimpse = el("div", "hull-glimpse");
-        glimpse.setAttribute("aria-hidden", "true");
-        const detail = photo.cloneNode();
-        glimpse.append(detail, el("i", "arrival-gantry far"));
-        c.art.append(glimpse);
+    c.root.classList.add("transmitting");
+    if (c.approach) {
+      c.approach.play().catch(() => {});
+      later(media.contact.entryMs, () => {
+        c.portOpen = true;
+        playBlind(c);
+      });
+      later(filmDelay(c), () => commercial(c));
+    } else {
+      later(media.contact.entryMs, () => {
+        commercial(c);
+        const shutter = new Image();
+        shutter.alt = "";
+        shutter.className = "film-shutter";
+        shutter.src = portrait() ? media.port.verticalShutter : media.port.shutter;
+        c.art.append(shutter);
+        later(970, () => shutter.remove());
       });
     }
-    c.root.classList.add("transmitting");
-    later(media.contact.wideMs, () => commercial(c));
   }
   function commercial(c) {
     configureWide(c, portrait());
@@ -1088,12 +1096,37 @@
     else c.arrival.classList.add("arriving");
     c.root.classList.add("clear");
     receiver.close();
+    syncSkip();
     if (!c.wide || c.wide.loop)
-      later(Math.max(0, c.transmitStarted + media.contact.wideMs + c.titleMs - performance.now()), nameContact);
+      later(Math.max(0, c.transmitStarted + filmDelay(c) + c.titleMs - performance.now()), nameContact);
   }
   function nameContact() {
     contactState = "named";
+    syncSkip();
     complete();
+  }
+  function canCutFilm() {
+    return state.phase === "reveal" && !state.ready && state.token === token &&
+      contactState === "transmit" && card?.root.classList.contains("clear") && card.wide && !card.wide.loop;
+  }
+  function syncSkip() {
+    const film = canCutFilm();
+    const button = $("skip");
+    button.disabled = !(film || state.canSkip);
+    if (state.phase === "reveal") button.hidden = !!state.galleryId && !film;
+    $("skip-label").textContent = film ? "영상 스킵" : "스킵";
+    button.title = film ? "이 함선의 공개 영상만 넘깁니다" : "미공개 5성에서 멈춥니다 (Esc)";
+  }
+  function skipAction() {
+    if (!canCutFilm()) {
+      if (state.canSkip) api().skip();
+      return;
+    }
+    // This press identifies the current award. Advancing the receipt takes another press.
+    contactState = "named";
+    orchestra.scene("reveal");
+    complete(true);
+    syncSkip();
   }
   portraitScreen.addEventListener("change", () => {
     if (!card || state.phase !== "reveal" || (reduced.matches && state.replayOrigin !== "fleet")) return;
@@ -1231,7 +1264,7 @@
     const prev = state,
       changed = token !== s.token;
     state = s;
-    $("skip").disabled = !s.canSkip;
+    syncSkip();
     if (s.phase === "reveal") {
       $("next").disabled = !s.canSkip;
       const returnLabel = s.replayOrigin === "fleet" ? "도감으로" : "상영관으로";
@@ -1391,7 +1424,7 @@
       volumeOpener.focus({ preventScroll: true });
     } else if (!openDialog) $("volume-open").focus({ preventScroll: true });
   });
-  $("skip").onclick = () => api().skip();
+  $("skip").onclick = skipAction;
   $("close").onclick = () => api().close();
   $("next").onclick = nextAction;
   $("stage").onclick = nextAction;
@@ -1455,7 +1488,7 @@
       e.preventDefault();
       if (state.galleryId) api().closeGallery();
       else if (state.phase === "result") api().close();
-      else if (state.canSkip) api().skip();
+      else skipAction();
       return;
     }
     if (e.key === "ArrowRight" && state.phase === "reveal") {

@@ -2,6 +2,7 @@
 import argparse
 import base64
 import json
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,31 @@ def audio_banks(draw, take, write):
             target.write_text(local)
         ids.append(ship)
     return sorted(ids)
+
+
+def resource_manifest(fleet, commercials, entries, orbits, html):
+    draw = ROOT / 'assets/draw'
+    paths = {ROOT / 'studies/star-citizen' / row['art'] for row in fleet['rows'] if row['art']}
+    for path in draw.iterdir():
+        if path.name.startswith('ship-'):
+            fields = path.stem.split('-')
+            ship, kind = int(fields[1]), fields[2]
+            used = (kind == 'entry' and ship in entries or
+                    kind == 'commercial' and ship in commercials or
+                    kind == 'orbit' and ship in orbits and commercials.get(ship, 'orbit') == 'orbit' or
+                    kind == 'berth' and commercials.get(ship) == 'berth')
+            if (used and path.suffix in ('.webp', '.mp4')) or path.suffix == '.m4a':
+                paths.add(path)
+        elif (path.suffix in ('.webp', '.mp4', '.js', '.md') and
+              not path.name.startswith('catalogue-') and path.name != 'docking-pier.webp'):
+            paths.add(path)
+    records = []
+    for path in sorted(paths):
+        data = path.read_bytes()
+        records.append([path.relative_to(ROOT).as_posix(), len(data), hashlib.sha256(data).hexdigest()])
+    page = html.encode()
+    records.append(['fleet-wish.html', len(page), hashlib.sha256(page).hexdigest()])
+    return json.dumps({'files': records}, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 
 def build(write_banks=False):
@@ -68,14 +94,15 @@ def build(write_banks=False):
         isinstance(ms, (int, float)) and ms > 0 for ms in titles.values()
     ):
         raise ValueError('Each commercial needs its ship-name cue in data/reveal-title-ms.json')
-    assets = {'fleet': fleet, 'pickupIds': pickups, 'orbitIds': orbit_ids, 'commercials': commercials,
+    film_entries = [27, 28, 55, 63, 149, 170, 175, 274, 275]
+    assets = {'filmEntries': film_entries,'fleet': fleet, 'pickupIds': pickups, 'orbitIds': orbit_ids, 'commercials': commercials,
               'revealTitleMs': titles,
               'audioTrimDb': json.loads((ROOT / 'data/audio-mix.json').read_text()),
               'trailerIds': trailer_ids, 'berthAudioIds': berth_audio_ids,
               'community': embed(ROOT / 'assets/community.webp', 'image/webp')}
     css += '\n' + '\n'.join((SRC / name).read_text() for name in ('theatre.css', 'panels.css'))
     scripts = ('rules.js', 'storage.js', 'draw-media.js', 'draw-audio.js', 'draw-coupler-layout.js', 'draw-coupler.js', 'draw-gate.js',
-               'fleet-index.js', 'app.js', 'draw.js')
+               'fleet-index.js', 'app.js', 'draw.js', 'resources.js')
     runtime = 'const WishAssets = ' + literal(assets) + ';\n' + '\n'.join(
         (SRC / name).read_text() for name in scripts)
     license_text = '\n'.join(line.rstrip() for line in (FONT / 'NotoSansKR-OFL.txt').read_text().splitlines())
@@ -86,6 +113,8 @@ def build(write_banks=False):
         if html.count(marker) != 1:
             raise ValueError(f'Expected one {slot} insertion point')
         html = html.replace(marker, content, 1)
+    if write_banks:
+        (ROOT / 'ship-resources.json').write_text(resource_manifest(fleet, commercials, film_entries, orbit_ids, html))
     return html
 
 

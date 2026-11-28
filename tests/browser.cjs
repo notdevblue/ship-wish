@@ -177,8 +177,8 @@ async function run() {
       for (const id of ids) {
         const item = items[id];
         const hero = DRAW_MEDIA.heroes[id];
-        if (!hero?.entry.wide.endsWith('/' + id + '-entry-wide.mp4') ||
-            !hero.entry.portrait.endsWith('/' + id + '-entry-portrait.mp4') ||
+        if (!hero || (hero.entry && (!hero.entry.wide.endsWith('/' + id + '-entry-wide.mp4') ||
+            !hero.entry.portrait.endsWith('/' + id + '-entry-portrait.mp4'))) ||
             !hero.wide.includes('/' + id + '-') || !hero.wideVertical.includes('/' + id + '-')) {
           failures.push(item.name + ' film');
         }
@@ -193,7 +193,7 @@ async function run() {
       }
       return failures;
     }, [...ordinary]);
-    assert.deepEqual(unreadable, [], 'Every off-banner five-star has its own entry and wide films and a decodable ship image');
+    assert.deepEqual(unreadable, [], 'Every off-banner five-star has matching films and a decodable ship image');
 
     await page.locator('#fleet-open').click();
     assert.equal(await page.locator('#fleet-list li').count(), fleet.rows.length);

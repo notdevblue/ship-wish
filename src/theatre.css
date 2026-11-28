@@ -205,51 +205,11 @@
 #theatre:not(.readable) #cinema-next:focus-within {
   opacity: 1;
 }
-/* The catalogue plate and dock piers enter together on the wide cut. */
 .arrival-wide,
-.arrival-image,
-.hull-glimpse {
+.arrival-image {
   position: absolute;
   inset: 0;
   overflow: hidden;
-}
-.hull-glimpse {
-  z-index: 2;
-  pointer-events: none;
-  animation: detail-in 0.32s ease-out both;
-}
-#filmstage .hull-glimpse img {
-  transform-origin: 60% 42%;
-  animation: hull-tracking-shot 1.8s linear both;
-}
-.hull-glimpse .far {
-  animation: pier-crossing 1.8s ease-out both;
-}
-@keyframes detail-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes hull-tracking-shot {
-  from {
-    transform: scale(3.2) translate(3%, 1%);
-    filter: brightness(0.74);
-  }
-  to {
-    transform: scale(2.55) translate(-3%, 0);
-    filter: brightness(0.93);
-  }
-}
-@keyframes pier-crossing {
-  from {
-    transform: translateX(54vw) scale(1.1);
-  }
-  to {
-    transform: translateX(-60vw) scale(1.22);
-  }
 }
 .arrival-wide {
   isolation: isolate;
@@ -264,41 +224,11 @@
     var(--plate-image, none) center / cover;
   filter: blur(16px);
 }
-.arrival-gantry {
-  position: absolute;
-  top: -13%;
-  height: 126%;
-  width: clamp(125px, min(44vh, 36vw), 700px);
-  display: block;
-  pointer-events: none;
-  background: url(assets/draw/docking-pier.webp) center / 100% 100% no-repeat;
-  transform-origin: center;
-}
-.arrival-gantry.far {
-  left: 12%;
-  filter: brightness(0.67) saturate(0.73);
-}
-.arrival-gantry.near {
-  right: 8%;
-  filter: brightness(0.46) blur(1.1px);
-}
 .arrival-image {
   transform-origin: 52% 43%;
 }
-.arrival-wide .far {
-  transform: translateX(-98vw) skewX(-7deg) scale(0.93);
-}
-.arrival-wide .near {
-  transform: translateX(94vw) rotate(3deg) scale(1.42);
-}
 .arrival-wide.arriving .arrival-image {
   animation: hull-arrival 5.7s both;
-}
-.arrival-wide.arriving .far {
-  animation: release-pier-far 1.04s cubic-bezier(0.24, 0.42, 0.42, 0.99) both;
-}
-.arrival-wide.arriving .near {
-  animation: release-pier-near 0.76s cubic-bezier(0.15, 0.61, 0.41, 0.95) both;
 }
 #filmstage .arrival-wide .registry {
   background:
@@ -375,22 +305,6 @@
     filter: brightness(1);
   }
 }
-@keyframes release-pier-far {
-  from {
-    transform: translateX(5vw) skewX(-7deg) scale(0.76);
-  }
-  to {
-    transform: translateX(-98vw) skewX(-7deg) scale(0.93);
-  }
-}
-@keyframes release-pier-near {
-  from {
-    transform: translateX(-3vw) rotate(3deg) scale(1.08);
-  }
-  to {
-    transform: translateX(94vw) rotate(3deg) scale(1.42);
-  }
-}
 /* Preserve the full silhouette of the published panoramic plates on both axes. */
 #filmstage .arrival-wide.panorama .arrival-image img {
   top: 47%;
@@ -415,9 +329,6 @@
   #filmstage .generic .arrival-wide.panorama .arrival-image img {
     left: -13%;
     width: 126%;
-  }
-  .arrival-gantry {
-    width: 38vw;
   }
 }
 @media (min-aspect-ratio: 21/9) {
@@ -616,4 +527,11 @@
     transform: none;
     text-align: left;
   }
+}
+
+#filmstage .premium .card-art .film-shutter {
+  z-index: 2;
+  pointer-events: none;
+  object-fit: cover;
+  background: transparent;
 }

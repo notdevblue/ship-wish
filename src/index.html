@@ -54,6 +54,7 @@
           <button type="button" id="fleet-open">함선 도감</button>
           <button type="button" id="rates">상세 확률</button>
           <button type="button" id="history">뽑기 기록</button>
+          <button type="button" id="resource-open" aria-haspopup="dialog" aria-controls="resource-dialog">리소스 다운로드</button>
         </nav>
         <div class="banner-copy">
           <div class="banner-controls">
@@ -159,7 +160,7 @@
         </div>
       </section>
       <button id="skip" hidden type="button" title="미공개 5성에서 멈춥니다 (Esc)">
-        스킵
+        <span id="skip-label">스킵</span>
         <b aria-hidden="true">»</b>
       </button>
       <section id="theatre" aria-label="함선 신호 수신" hidden>
@@ -194,6 +195,17 @@
         <a href="assets/draw/credits.md">영상·음향 출처</a>
       </p>
     </footer>
+    <dialog id="resource-dialog" aria-labelledby="resource-title">
+      <form method="dialog" class="topline">
+        <h2 id="resource-title">리소스 다운로드</h2>
+        <button class="quiet">닫기</button>
+      </form>
+      <p>함선 이미지와 가로·세로 연출 영상, 음향을 이 기기에 저장합니다. 다운로드 후 오프라인에서도 뽑기를 플레이할 수 있습니다.</p>
+      <progress id="resource-progress" max="1" value="0" aria-label="다운로드 진행률"></progress>
+      <div id="resource-amount"></div>
+      <p id="resource-status" role="status"></p>
+      <button type="button" id="resource-action" class="button mild" disabled>다운로드</button>
+    </dialog>
     <dialog id="volume-dialog" aria-labelledby="volume-title">
       <form method="dialog" class="topline">
         <h2 id="volume-title">음량 설정</h2>

@@ -27,6 +27,7 @@
     deckStarted = 0;
   let phase = "banner",
     since = performance.now(),
+    wideAt = cue.wideMs,
     sceneToken = 0,
     syncToken = 0;
   let muted = false,
@@ -136,7 +137,9 @@
     gain.gain.value = level;
     trim.gain.value = 10 ** ((WishAssets.audioTrimDb[key] ?? 0) / 20);
     node.connect(gain).connect(trim).connect(destination);
-    const voice = { node, gain, stopped: false };
+    const startedAt = context.currentTime + delay;
+    offset = Math.max(0, Math.min(data.duration - 1 / data.sampleRate, offset));
+    const voice = { node, gain, startedAt, stopped: false };
     node.onended = () => {
       voice.stopped = true;
       actions.delete(voice);
@@ -144,7 +147,7 @@
       gain.disconnect();
       trim.disconnect();
     };
-    node.start(context.currentTime + delay, Math.min(data.duration - 0.005, Math.max(0, offset)));
+    node.start(startedAt, offset);
     window.dispatchEvent(
       new CustomEvent("shipdraw-sound", {
         detail: {
@@ -160,7 +163,8 @@
 
   function end(voice, time) {
     if (!voice || voice.stopped) return;
-    const stopAt = context.currentTime + time + 0.012;
+    const now = context.currentTime;
+    const stopAt = voice.startedAt > now ? now : now + time + 0.012;
     if (voice.stopAt <= stopAt) return;
     ramp(voice.gain.gain, 0, time);
     voice.stopAt = stopAt;
@@ -178,7 +182,10 @@
   }
 
   function prepareTrailer(id) {
-    if (context && permitted && !muted && window.DRAW_MEDIA.heroes[id]?.trailer) buffer("trailer-" + id);
+    if (!context || !permitted || muted) return;
+    const hero = window.DRAW_MEDIA.heroes[id];
+    if (hero?.trailer) buffer("trailer-" + id);
+    if (hero?.berthAudio) buffer("berth-" + id);
   }
 
   async function alignTrailer(version) {
@@ -192,10 +199,19 @@
     if (offset >= data.duration) return;
     trailerVoice = start(key, data, faders.cinematic, 0.93, offset);
     trailerVoice.offset = offset;
-    trailerVoice.startedAt = context.currentTime;
     trailerVoice.node.playbackRate.value = film.playbackRate;
+    trailerVoice.endsAt = trailerVoice.startedAt + (data.duration - offset) / film.playbackRate;
+    const id = key.slice(8);
     contactBus.gain.setTargetAtTime(0, context.currentTime, 0.055);
     ramp(room.gain, 0, 0.12);
+    if (window.DRAW_MEDIA.heroes[id]?.berthAudio) alignBerth("berth-" + id, trailerVoice);
+    else {
+      // Some cuts return to the flight deck itself. Let its room tone come
+      // under the last reverberation while the score still plays at full gain.
+      const returnAt = Math.max(context.currentTime + 0.12, trailerVoice.endsAt - 0.22);
+      room.gain.setValueAtTime(0, returnAt);
+      room.gain.linearRampToValueAtTime(0.83, returnAt + 0.32);
+    }
   }
 
   // Follow the actual commercial, including decoder stalls and a change of orientation.
@@ -207,31 +223,44 @@
       const position = trailerVoice.offset + rate * (context.currentTime - trailerVoice.startedAt);
       if (rate === film.playbackRate && Math.abs(position - film.currentTime) < 0.24) return;
     }
+    if (trailerVoice && audible()) ramp(room.gain, 0, 0.06);
     end(trailerVoice, 0.018);
     trailerVoice = null;
+    end(berthVoice, 0.018);
+    berthVoice = null;
     trailerFilm = film;
     if (film && audible()) alignTrailer(syncToken);
   }
 
-  async function alignBerth(version) {
-    const key = berthKey;
+  async function alignBerth(key, preceding = null) {
     if (!key || berthVoice) return;
     const data = await buffer(key);
-    if (!data || key !== berthKey || version !== syncToken || !audible() || berthVoice) return;
-    const offset = Math.max(0, performance.now() - berthSince) / 1000 % data.duration;
-    berthVoice = start(key, data, faders.ambience, 0, offset, data.duration);
-    ramp(berthVoice.gain.gain, 0.85, 0.65);
-    ramp(room.gain, 0.32, 0.7);
+    if (!data || !audible() || berthVoice) return;
+    let elapsed;
+    if (preceding) {
+      if (trailerVoice !== preceding) return;
+      // The PCM clock can finish a few frames either side of native video. Queue
+      // the loop on that same clock so its first sample follows the last score sample.
+      elapsed = context.currentTime - preceding.endsAt;
+    } else {
+      if (key !== berthKey) return;
+      elapsed = (performance.now() - berthSince) / 1000;
+    }
+    const offset = Math.max(0, elapsed) % data.duration;
+    const delay = Math.max(0, -elapsed);
+    berthVoice = start(key, data, faders.ambience, delay ? 0.85 : 0, offset, data.duration, delay);
+    if (!delay) ramp(berthVoice.gain.gain, 0.85, 0.025);
+    if (key === berthKey) ramp(room.gain, 0.32, 0.34);
   }
 
   function berth(id, since) {
-    followTrailer(null);
     trailerKey = null;
-    if (room && audible()) ramp(room.gain, 0.83, 0.78);
-    if (!window.DRAW_MEDIA.heroes[id]?.berthAudio) return;
+    trailerFilm = null;
     berthSince = since;
-    berthKey = "berth-" + id;
-    if (audible()) alignBerth(syncToken);
+    berthKey = window.DRAW_MEDIA.heroes[id]?.berthAudio ? "berth-" + id : null;
+    if (!audible()) return;
+    ramp(room.gain, berthVoice ? 0.32 : 0.83, 0.24);
+    alignBerth(berthKey, trailerVoice);
   }
 
   function stopActions() {
@@ -285,7 +314,7 @@
   }
 
   function roomReturnMs() {
-    return Math.max(cue.roomReturnMs, cue.wideMs + (trailerVoice?.node.buffer.duration || 0) * 1000);
+    return wideAt + Math.max(cue.roomReturnMs - cue.wideMs, (trailerVoice?.node.buffer.duration || 0) * 1000);
   }
 
   function scheduleRoomReturn() {
@@ -320,7 +349,7 @@
       token = sceneToken;
     if (!audible()) return;
     startBed();
-    if (berthKey) alignBerth(version);
+    if (berthKey) alignBerth(berthKey);
     if (!rare()) return;
     if (trailerKey) alignTrailer(version);
     if (phase === "scan") buffer("identify");
@@ -331,7 +360,7 @@
       // The receiver and door share a close perspective. Ride down the exterior and name
       // in the quiet breath before the flyby, including when resuming halfway through the film.
       const flyby = phase === "identify";
-      const changeAt = cue.wideMs / 1000 - 0.055;
+      const changeAt = wideAt / 1000 - 0.055;
       const level = flyby && t >= changeAt ? flybyLevel : receiverLevel;
       active = start(phase, one, contactBus, level, t);
       if (flyby && t < changeAt)
@@ -393,8 +422,10 @@
 
   function scene(next, ship = null, offsetMs = 0) {
     const old = phase;
+    const scored = trailerKey || trailerVoice || berthKey;
     if (
       old === "identify" &&
+      !scored &&
       elapsed() * 1000 >= cue.nameMs &&
       (next === "reveal" || next === "landing")
     ) {
@@ -407,10 +438,12 @@
     sceneToken++;
     phase = next;
     since = performance.now() - offsetMs;
-    stopContact(old === "identify" ? 0.34 : 0.07);
+    const hero = window.DRAW_MEDIA.heroes[ship];
+    wideAt = hero && !hero.entry ? cue.entryMs : cue.wideMs;
+    stopContact(old === "identify" && !scored ? 0.34 : 0.045);
     berthKey = null;
     trailerFilm = null;
-    trailerKey = next === "identify" && window.DRAW_MEDIA.heroes[ship]?.trailer ? "trailer-" + ship : null;
+    trailerKey = next === "identify" && hero?.trailer ? "trailer-" + ship : null;
     if (contactBus) {
       contactBus.gain.cancelScheduledValues(context.currentTime);
       contactBus.gain.setValueAtTime(1, context.currentTime);
