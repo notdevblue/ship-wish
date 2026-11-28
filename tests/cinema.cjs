@@ -624,7 +624,7 @@ async function run() {
     await mobile.locator('#next').tap();
     await waitPhase(mobile, 'result');
     assert.equal(await mobile.locator('#tiles .tile').getAttribute('data-id'), 'ship-27');
-    assert.deepEqual(await wallet(mobile), { balance: 119, pity: 0, guaranteed: true, history: ['ship-27'] });
+    assert.deepEqual(await wallet(mobile), { balance: 119, pity: 0, fourPity: 0, guaranteed: true, history: ['ship-27'] });
     assert.deepEqual(mobileErrors, []);
     await mobile.close();
     await playOrdinary(browser, 141, { ten: true });

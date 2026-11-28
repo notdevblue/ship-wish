@@ -45,12 +45,73 @@ test('50/50 selects only the active pickup or one of the equally sized standard 
 });
 
 test('a ten-pull that rolls only ships adds a vehicle without replacing the ships',()=>{
-  const run=game.draw(R.initial(),10,'ship-28',()=>.99);
+  const run=game.draw({...R.initial(),fourPity:9},10,'ship-28',()=>.99);
   assert.equal(run.drops.length,11);
+  assert.equal(game.items[run.drops[0]].tier,4);
+  assert.ok(run.drops.slice(0,10).every(id => game.items[id].kind === 'ship'));
   assert.equal(game.items[run.drops.at(-1)].kind,'ground');
+  assert.equal(run.state.fourPity,9);
   assert.equal(run.state.pity,10);
   assert.equal(run.state.balance,110);
   assert.equal(run.state.history[0],run.drops.at(-1));
+});
+
+test('ten gear rolls pay out a four-star ship and a vehicle within the ten paid slots', () => {
+  const state = {balance: 20, pity: 12, guaranteed: true, history: []}; // Earlier wallets have no fourPity.
+  const run = draw(state, 10, 'ship-28');
+  assert.equal(run.drops.length, 10);
+  assert.ok(run.drops.slice(0, 8).every(id => game.items[id].kind === 'gear'));
+  assert.equal(game.items[run.drops[8]].kind, 'ground');
+  assert.equal(game.items[run.drops[9]].kind, 'ship');
+  assert.equal(game.items[run.drops[9]].tier, 4);
+  assert.equal(run.state.balance, 10);
+  assert.equal(run.state.pity, 22);
+  assert.equal(run.state.fourPity, 0);
+  assert.equal(run.state.guaranteed, true);
+  assert.deepEqual([...run.state.history], [...run.drops].reverse());
+});
+
+test('four-star ground vehicles still advance the ship guarantee across singles and tens', () => {
+  let state = R.initial();
+  for (let i = 1; i < R.fourPityLimit; i++) {
+    const one = draw(state, 1, 'ship-28', .90, 0);
+    const vehicle = game.items[one.drops[0]];
+    assert.equal(vehicle.kind, 'ground');
+    assert.equal(vehicle.tier, 4);
+    assert.equal(one.state.fourPity, i);
+    state = one.state;
+  }
+  const ten = draw(state, 10, 'ship-63', ...Array.from({length: 10}, () => [.90, 0]).flat());
+  assert.equal(ten.drops.length, 10);
+  assert.ok(R.isFourStarShip(game.items[ten.drops[0]]));
+  assert.ok(ten.drops.slice(1).every(id => game.items[id].kind === 'ground'));
+  assert.equal(ten.state.fourPity, 9);
+  const next = draw(ten.state, 1, 'ship-170');
+  assert.equal(game.items[next.drops[0]].tier, 4);
+  assert.equal(next.state.fourPity, 0);
+});
+
+test('a natural four-star restarts the ten-call count at the slot where it appeared', () => {
+  const rolls = [...Array(6).fill(0), .99, .7, 0]; // Three gear drops, then a natural four-star.
+  const run = draw({...R.initial(), fourPity: 2}, 10, 'ship-28', ...rolls);
+  assert.deepEqual([...run.drops].filter(id => R.isFourStarShip(game.items[id])), [run.drops[3]]);
+  assert.equal(game.items[run.drops[3]].tier, 4);
+  assert.equal(run.state.fourPity, 6);
+  assert.equal(run.state.pity, 10);
+});
+
+test('natural and hard-pity fives take precedence when both guarantees are due', () => {
+  const natural = draw({...R.initial(), fourPity: 9}, 1, 'ship-28', .99, .90, .8, 0);
+  assert.equal(game.items[natural.drops[0]].tier, 5);
+  assert.equal(game.items[natural.drops[0]].limited, false);
+  assert.equal(natural.state.fourPity, 0);
+  assert.equal(natural.state.pity, 0);
+  assert.equal(natural.state.guaranteed, true);
+  const forced = draw({...natural.state, fourPity: 9, pity: 89}, 1, 'ship-63', 0);
+  assert.equal(forced.drops[0], 'ship-63');
+  assert.equal(forced.state.fourPity, 0);
+  assert.equal(forced.state.pity, 0);
+  assert.equal(forced.state.guaranteed, false);
 });
 
 test('storage migrates earlier counters and retains v3 guarantee; blocked storage is safe',()=>{

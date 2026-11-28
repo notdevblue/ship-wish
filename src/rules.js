@@ -2,6 +2,7 @@
 const WishRules = (() => {
   const maxTickets = 120,
     pityLimit = 90,
+    fourPityLimit = 10,
     historyLimit = 180;
   const baseRates = [85, 10, 5];
   const tiers = [3, 4, 5, 0],
@@ -14,9 +15,11 @@ const WishRules = (() => {
   };
   const tierFor = (price) =>
     price === null ? 0 : price >= 300 ? 5 : price >= 100 ? 4 : 3;
+  const isFourStarShip = (item) => item?.kind === "ship" && item.tier >= 4;
   const initial = () => ({
     balance: maxTickets,
     pity: 0,
+    fourPity: 0,
     guaranteed: false,
     history: [],
   });
@@ -53,27 +56,31 @@ const WishRules = (() => {
         !limited.has(active)
       )
         return null;
-      let { pity, guaranteed } = state;
+      let { pity, fourPity = 0, guaranteed } = state;
       const pick = (values) => values[Math.floor(random() * values.length)];
       const drops = Array.from({ length: count }, () => {
-        const r = random(),
-          forced = pity === pityLimit - 1;
-        if (!forced) pity++;
-        if (!forced && r < (baseRates[0] + baseRates[1]) / 100) {
-          return r >= baseRates[0] / 100
-            ? pick(ground)
-            : pick(Object.keys(gear));
+        const r = random();
+        let shipTier = null;
+        if (++pity === pityLimit) shipTier = 5;
+        else if (r >= (baseRates[0] + baseRates[1]) / 100) {
+          const roll = random();
+          let sum = 0;
+          shipTier = tiers[tierRates.findIndex((rate) => roll < (sum += rate) / 100)];
         }
-        const roll = forced ? 0 : random();
-        let sum = 0;
-        const tier = forced
-          ? 5
-          : tiers[tierRates.findIndex((rate) => roll < (sum += rate) / 100)];
-        if (tier !== 5) return pick(ships[tier]);
-        const five = drawFive(active, guaranteed, random);
-        guaranteed = five.guaranteed;
-        pity = 0;
-        return five.id;
+        let id;
+        if (shipTier === 5) {
+          const five = drawFive(active, guaranteed, random);
+          guaranteed = five.guaranteed;
+          pity = 0;
+          id = five.id;
+        } else {
+          // A four-star floor applies after testing for natural and forced five-star drops.
+          if (fourPity === fourPityLimit - 1) shipTier = 4;
+          if (shipTier !== null) id = pick(ships[shipTier]);
+          else id = pick(r >= baseRates[0] / 100 ? ground : Object.keys(gear));
+        }
+        fourPity = isFourStarShip(items[id]) ? 0 : fourPity + 1;
+        return id;
       });
       if (count === 10 && !drops.some((id) => items[id].kind === "ground")) {
         const slot = drops.findLastIndex((id) => items[id].kind === "gear");
@@ -85,6 +92,7 @@ const WishRules = (() => {
         state: {
           balance: state.balance - count,
           pity,
+          fourPity,
           guaranteed,
           history: [...drops.slice().reverse(), ...state.history].slice(
             0,
@@ -101,6 +109,8 @@ const WishRules = (() => {
     refill,
     maxTickets,
     pityLimit,
+    fourPityLimit,
+    isFourStarShip,
     historyLimit,
     baseRates,
     tiers,

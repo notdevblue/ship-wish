@@ -38,6 +38,7 @@ test('v2 split pity and v3 flat wallets retain balance, known copies and sound',
   const {api, rolls} = tab(store);
   assert.equal(store.getItem(key), null);
   assert.equal(api.get().wallet.pity, 24);
+  assert.equal(api.get().wallet.fourPity, 3);
   assert.equal(api.get().sound, false);
   assert.equal(api.get().owned.rifle, 2);
   rolls([.1, 0]);
@@ -51,10 +52,52 @@ test('v2 split pity and v3 flat wallets retain balance, known copies and sound',
   const loaded = tab(store).api.get();
   assert.equal(loaded.wallet.balance, 7);
   assert.equal(loaded.wallet.pity, 63);
+  assert.equal(loaded.wallet.fourPity, 2);
   assert.equal(loaded.wallet.guaranteed, true);
   assert.equal(loaded.owned.pistol, 34);
   assert.equal(loaded.owned['ship-28'], 8);
   assert.equal(loaded.sound, true);
+});
+
+test('an unclaimed pre-guarantee ten-pull keeps its paid items and grants the floor on the next purchase', () => {
+  const store = memory();
+  const drops = [...Array(9).fill('rifle'), 'ship-185']; // A four-star ground vehicle.
+  const copies = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1];
+  const pending = { count: 10, drops, copies, banner: 'ship-28', index: 0, phase: 'opening', ready: false };
+  const history = [...drops].reverse();
+  store.setItem(key, JSON.stringify({ serial: 12, balance: 110, pity: 10, history, pending }));
+  const { api, rolls } = tab(store);
+  const existing = api.get();
+  assert.equal(existing.transactionId, 12);
+  assert.deepEqual([...existing.drops], drops);
+  assert.deepEqual([...existing.copies], copies);
+  assert.deepEqual([...existing.wallet.history], history);
+  assert.equal(existing.wallet.fourPity, 9);
+  assert.equal(api.skip(), true);
+  assert.equal(api.close(), true);
+  assert.equal(snapshot(store).fourPity, 9);
+  rolls([0, 0]);
+  assert.equal(api.pull(1), true);
+  const next = api.get();
+  assert.deepEqual([next.items[next.current].kind, next.items[next.current].tier], ['ship', 4]);
+  assert.deepEqual([next.wallet.balance, next.wallet.pity, next.wallet.fourPity], [109, 11, 0]);
+});
+
+test('restoring a legacy vehicle bonus ignores its free slot and honors an explicit new counter', () => {
+  const store = memory();
+  const items = tab(store).api.get().items;
+  const low = Object.values(items).find(item => item.kind === 'ship' && item.tier === 3).key;
+  const high = Object.values(items).find(item => item.kind === 'ship' && item.tier === 4).key;
+  const drops = [...Array(7).fill(low), high, low, low, 'ship-185'];
+  const pending = { count: 10, drops, copies: [1, 2, 3, 4, 5, 6, 7, 1, 8, 9, 1],
+    banner: 'ship-28', index: 9, phase: 'reveal', ready: true };
+  const old = { balance: 110, pity: 10, history: [...drops].reverse() };
+  for (const receipt of [pending, null]) {
+    store.setItem(key, JSON.stringify({ ...old, pending: receipt }));
+    assert.equal(tab(store).api.get().wallet.fourPity, 2);
+  }
+  store.setItem(key, JSON.stringify({ ...old, fourPity: 7 }));
+  assert.equal(tab(store).api.get().wallet.fourPity, 7);
 });
 
 test('one atomic debit and eleven ordered rewards survive reload, skip and stale callbacks', () => {

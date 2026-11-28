@@ -46,6 +46,7 @@
       s.banner,
       s.balance,
       s.pity,
+      s.fourPity,
       s.guaranteed,
       s.history,
       owned,
@@ -87,6 +88,7 @@
       wallet: {
         balance: state.balance,
         pity: state.pity,
+        fourPity: state.fourPity,
         guaranteed: state.guaranteed,
         history: [...state.history],
       },

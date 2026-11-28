@@ -219,6 +219,14 @@
     $("banner-meta").textContent = FleetIndex.description(it);
     $("guarantee").textContent = s.wallet.guaranteed ? "다음 5성은 픽업 확정" : "5성 함선 확정까지";
     $("pity").textContent = WishRules.pityLimit - s.wallet.pity + "회";
+    const untilFour = Math.min(
+      WishRules.fourPityLimit - s.wallet.fourPity,
+      WishRules.pityLimit - s.wallet.pity,
+    );
+    $("four-pity").textContent =
+      untilFour === 1
+        ? "다음 호출에서 4성 이상 함선 확정"
+        : "4성 이상 함선까지 최대 " + untilFour + "회";
     $("meter").style.width = (s.wallet.pity / WishRules.pityLimit) * 100 + "%";
     $("one").disabled = s.wallet.balance < 1;
     $("ten").disabled = s.wallet.balance < 10;

@@ -40,6 +40,31 @@ const WishStorage = (() => {
     };
   }
 
+  // Older wallets list rewards newest first, including free eleventh-slot vehicles.
+  function recoverFourPity(history, pending, items) {
+    const receipt = pending?.drops;
+    const receiptSize = receipt?.every((id, i) => id === history[receipt.length - 1 - i])
+      ? receipt.length
+      : 0;
+    let misses = 0;
+    for (let i = 0; i < history.length && misses < WishRules.fourPityLimit - 1; i++) {
+      const item = items[history[i]];
+      if (WishRules.isFourStarShip(item)) break;
+      if (item.kind === "ground") {
+        if (i === 0 && receiptSize === 11) continue;
+        // Closed legacy receipts have no slot markers. A vehicle after ten ships may be a bonus.
+        if (
+          i >= receiptSize &&
+          i + 10 < history.length &&
+          history.slice(i + 1, i + 11).every((id) => items[id].kind === "ship")
+        )
+          continue;
+      }
+      misses++;
+    }
+    return misses;
+  }
+
   function read(store, items, banners = []) {
     const current = store && parse(store.getItem(key));
     const old = !current && store && parse(store.getItem(legacyKey));
@@ -66,6 +91,9 @@ const WishStorage = (() => {
     return {
       balance: integer(data.balance, 0, WishRules.maxTickets) ? data.balance : WishRules.maxTickets,
       pity: integer(pity, 0, WishRules.pityLimit - 1) ? pity : 0,
+      fourPity: integer(data.fourPity, 0, WishRules.fourPityLimit - 1)
+        ? data.fourPity
+        : recoverFourPity(history, pending, items),
       guaranteed: data.guaranteed === true,
       history,
       owned,

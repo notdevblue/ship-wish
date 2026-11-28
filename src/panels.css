@@ -319,15 +319,12 @@ dialog .quiet {
     flex-basis: 100%;
   }
   .banner-copy {
-    padding-bottom: clamp(144px, 20vh, 200px);
+    padding-bottom: clamp(165px, 20vh, 200px);
   }
 }
 @media (max-width: 650px) and (max-height: 700px) {
   .banner-copy h1 {
     font-size: clamp(42px, 12vw, 65px);
-  }
-  .banner-copy {
-    padding-bottom: 137px;
   }
 }
 @media (max-height: 570px) and (min-width: 651px) {

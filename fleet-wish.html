@@ -286,6 +286,11 @@ button:disabled {
   height: 100%;
   background: #dfb078;
 }
+.pity small {
+  grid-column: span 2;
+  font-size: 12px;
+  color: #d6c8e6;
+}
 .pulls {
   display: flex;
   gap: 10px;
@@ -2132,15 +2137,12 @@ dialog .quiet {
     flex-basis: 100%;
   }
   .banner-copy {
-    padding-bottom: clamp(144px, 20vh, 200px);
+    padding-bottom: clamp(165px, 20vh, 200px);
   }
 }
 @media (max-width: 650px) and (max-height: 700px) {
   .banner-copy h1 {
     font-size: clamp(42px, 12vw, 65px);
-  }
-  .banner-copy {
-    padding-bottom: 137px;
   }
 }
 @media (max-height: 570px) and (min-width: 651px) {
@@ -2219,6 +2221,7 @@ dialog .quiet {
             <span id="guarantee">5성 함선 확정까지</span>
             <b id="pity"></b>
             <i><em id="meter"></em></i>
+            <small id="four-pity"></small>
           </div>
           <div class="pulls">
             <button id="one" class="button mild">
@@ -2338,13 +2341,11 @@ dialog .quiet {
         <p id="current-five-odds"></p>
         <ul class="rates">
           <li>
-            기본 슬롯:
-            <span id="slot-odds-detail"></span>
+            보장 적용 전 기본 확률은 <span id="slot-odds-detail"></span>예요.
           </li>
           <li>
-            함선 등장 시:
-            <span id="tier-odds-detail"></span>
-            . 일반 풀은 컨셉과 플라이트 레디 공통.
+            기본 추첨에서 함선이 나오면 등급별 확률은 <span id="tier-odds-detail"></span>예요.
+            일반 풀은 컨셉과 플라이트 레디 공통이에요.
           </li>
           <li>
             USD MSRP 기준: 3★ $100 미만 · 4★ $100–299 · 5★ $300 이상. 가격이 없으면 미분류. 성능 등급이나
@@ -2374,6 +2375,10 @@ dialog .quiet {
             수집). 상태는 매트릭스 표기이며, 라이브 서버 실탑승 검증은 아니에요.
           </li>
         </ul>
+        <p>
+          1회와 10회 호출은 같은 횟수를 쌓아요. 4★ 이상 함선이 9번 연속 나오지 않으면 다음 호출에서
+          4★ 이상 함선 한 척을 보장해요. 4★ 또는 5★ 함선을 얻으면 횟수를 처음부터 세요.
+        </p>
         <p>
           10연에 지상차량이 없으면 장비 하나를 차량으로 교체하고, 10개가 전부 함선이면 차량을 추가
           지급해요.
@@ -2419,6 +2424,7 @@ const WishAssets = {"fleet": {"date": "2026-11-27", "source": "https://api.star-
 const WishRules = (() => {
   const maxTickets = 120,
     pityLimit = 90,
+    fourPityLimit = 10,
     historyLimit = 180;
   const baseRates = [85, 10, 5];
   const tiers = [3, 4, 5, 0],
@@ -2431,9 +2437,11 @@ const WishRules = (() => {
   };
   const tierFor = (price) =>
     price === null ? 0 : price >= 300 ? 5 : price >= 100 ? 4 : 3;
+  const isFourStarShip = (item) => item?.kind === "ship" && item.tier >= 4;
   const initial = () => ({
     balance: maxTickets,
     pity: 0,
+    fourPity: 0,
     guaranteed: false,
     history: [],
   });
@@ -2470,27 +2478,31 @@ const WishRules = (() => {
         !limited.has(active)
       )
         return null;
-      let { pity, guaranteed } = state;
+      let { pity, fourPity = 0, guaranteed } = state;
       const pick = (values) => values[Math.floor(random() * values.length)];
       const drops = Array.from({ length: count }, () => {
-        const r = random(),
-          forced = pity === pityLimit - 1;
-        if (!forced) pity++;
-        if (!forced && r < (baseRates[0] + baseRates[1]) / 100) {
-          return r >= baseRates[0] / 100
-            ? pick(ground)
-            : pick(Object.keys(gear));
+        const r = random();
+        let shipTier = null;
+        if (++pity === pityLimit) shipTier = 5;
+        else if (r >= (baseRates[0] + baseRates[1]) / 100) {
+          const roll = random();
+          let sum = 0;
+          shipTier = tiers[tierRates.findIndex((rate) => roll < (sum += rate) / 100)];
         }
-        const roll = forced ? 0 : random();
-        let sum = 0;
-        const tier = forced
-          ? 5
-          : tiers[tierRates.findIndex((rate) => roll < (sum += rate) / 100)];
-        if (tier !== 5) return pick(ships[tier]);
-        const five = drawFive(active, guaranteed, random);
-        guaranteed = five.guaranteed;
-        pity = 0;
-        return five.id;
+        let id;
+        if (shipTier === 5) {
+          const five = drawFive(active, guaranteed, random);
+          guaranteed = five.guaranteed;
+          pity = 0;
+          id = five.id;
+        } else {
+          // A four-star floor applies after testing for natural and forced five-star drops.
+          if (fourPity === fourPityLimit - 1) shipTier = 4;
+          if (shipTier !== null) id = pick(ships[shipTier]);
+          else id = pick(r >= baseRates[0] / 100 ? ground : Object.keys(gear));
+        }
+        fourPity = isFourStarShip(items[id]) ? 0 : fourPity + 1;
+        return id;
       });
       if (count === 10 && !drops.some((id) => items[id].kind === "ground")) {
         const slot = drops.findLastIndex((id) => items[id].kind === "gear");
@@ -2502,6 +2514,7 @@ const WishRules = (() => {
         state: {
           balance: state.balance - count,
           pity,
+          fourPity,
           guaranteed,
           history: [...drops.slice().reverse(), ...state.history].slice(
             0,
@@ -2518,6 +2531,8 @@ const WishRules = (() => {
     refill,
     maxTickets,
     pityLimit,
+    fourPityLimit,
+    isFourStarShip,
     historyLimit,
     baseRates,
     tiers,
@@ -2568,6 +2583,31 @@ const WishStorage = (() => {
     };
   }
 
+  // Older wallets list rewards newest first, including free eleventh-slot vehicles.
+  function recoverFourPity(history, pending, items) {
+    const receipt = pending?.drops;
+    const receiptSize = receipt?.every((id, i) => id === history[receipt.length - 1 - i])
+      ? receipt.length
+      : 0;
+    let misses = 0;
+    for (let i = 0; i < history.length && misses < WishRules.fourPityLimit - 1; i++) {
+      const item = items[history[i]];
+      if (WishRules.isFourStarShip(item)) break;
+      if (item.kind === "ground") {
+        if (i === 0 && receiptSize === 11) continue;
+        // Closed legacy receipts have no slot markers. A vehicle after ten ships may be a bonus.
+        if (
+          i >= receiptSize &&
+          i + 10 < history.length &&
+          history.slice(i + 1, i + 11).every((id) => items[id].kind === "ship")
+        )
+          continue;
+      }
+      misses++;
+    }
+    return misses;
+  }
+
   function read(store, items, banners = []) {
     const current = store && parse(store.getItem(key));
     const old = !current && store && parse(store.getItem(legacyKey));
@@ -2594,6 +2634,9 @@ const WishStorage = (() => {
     return {
       balance: integer(data.balance, 0, WishRules.maxTickets) ? data.balance : WishRules.maxTickets,
       pity: integer(pity, 0, WishRules.pityLimit - 1) ? pity : 0,
+      fourPity: integer(data.fourPity, 0, WishRules.fourPityLimit - 1)
+        ? data.fourPity
+        : recoverFourPity(history, pending, items),
       guaranteed: data.guaranteed === true,
       history,
       owned,
@@ -2694,7 +2737,7 @@ const WishStorage = (() => {
   const levels = {
     detent: 0.79,
     omen4: 0.92,
-    omen5: 1,
+    omen5: 0.67,
     accept: 1,
     slot: 0.82,
     registered: 0.92,
@@ -2702,6 +2745,8 @@ const WishStorage = (() => {
     four: 0.94,
     board: 0.96,
   };
+  const receiverLevel = 0.9,
+    flybyLevel = 0.5;
   const buffers = new Map(),
     bankRequests = new Map(),
     actions = new Set();
@@ -2899,7 +2944,16 @@ const WishStorage = (() => {
     const one = await buffer(phase);
     if (token !== sceneToken || version !== syncToken || !audible()) return;
     const t = elapsed();
-    if (one && !active && t < one.duration) active = start(phase, one, output, 1, t);
+    if (one && !active && t < one.duration) {
+      // The receiver and door share a close perspective. Ride down the exterior and name
+      // in the quiet breath before the flyby, including when resuming halfway through the film.
+      const flyby = phase === "identify";
+      const changeAt = cue.wideMs / 1000 - 0.055;
+      const level = flyby && t >= changeAt ? flybyLevel : receiverLevel;
+      active = start(phase, one, output, level, t);
+      if (flyby && t < changeAt)
+        active.gain.gain.setTargetAtTime(flybyLevel, context.currentTime + changeAt - t, 0.006);
+    }
     if (phase === "identify") {
       clearTimeout(restore);
       restore = setTimeout(
@@ -3958,6 +4012,14 @@ const FleetIndex = (() => {
     $("banner-meta").textContent = FleetIndex.description(it);
     $("guarantee").textContent = s.wallet.guaranteed ? "다음 5성은 픽업 확정" : "5성 함선 확정까지";
     $("pity").textContent = WishRules.pityLimit - s.wallet.pity + "회";
+    const untilFour = Math.min(
+      WishRules.fourPityLimit - s.wallet.fourPity,
+      WishRules.pityLimit - s.wallet.pity,
+    );
+    $("four-pity").textContent =
+      untilFour === 1
+        ? "다음 호출에서 4성 이상 함선 확정"
+        : "4성 이상 함선까지 최대 " + untilFour + "회";
     $("meter").style.width = (s.wallet.pity / WishRules.pityLimit) * 100 + "%";
     $("one").disabled = s.wallet.balance < 1;
     $("ten").disabled = s.wallet.balance < 10;
@@ -4997,6 +5059,7 @@ const FleetIndex = (() => {
       s.banner,
       s.balance,
       s.pity,
+      s.fourPity,
       s.guaranteed,
       s.history,
       owned,
@@ -5038,6 +5101,7 @@ const FleetIndex = (() => {
       wallet: {
         balance: state.balance,
         pity: state.pity,
+        fourPity: state.fourPity,
         guaranteed: state.guaranteed,
         history: [...state.history],
       },

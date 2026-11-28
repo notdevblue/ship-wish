@@ -5,7 +5,7 @@
   const levels = {
     detent: 0.79,
     omen4: 0.92,
-    omen5: 1,
+    omen5: 0.67,
     accept: 1,
     slot: 0.82,
     registered: 0.92,
@@ -13,6 +13,8 @@
     four: 0.94,
     board: 0.96,
   };
+  const receiverLevel = 0.9,
+    flybyLevel = 0.5;
   const buffers = new Map(),
     bankRequests = new Map(),
     actions = new Set();
@@ -210,7 +212,16 @@
     const one = await buffer(phase);
     if (token !== sceneToken || version !== syncToken || !audible()) return;
     const t = elapsed();
-    if (one && !active && t < one.duration) active = start(phase, one, output, 1, t);
+    if (one && !active && t < one.duration) {
+      // The receiver and door share a close perspective. Ride down the exterior and name
+      // in the quiet breath before the flyby, including when resuming halfway through the film.
+      const flyby = phase === "identify";
+      const changeAt = cue.wideMs / 1000 - 0.055;
+      const level = flyby && t >= changeAt ? flybyLevel : receiverLevel;
+      active = start(phase, one, output, level, t);
+      if (flyby && t < changeAt)
+        active.gain.gain.setTargetAtTime(flybyLevel, context.currentTime + changeAt - t, 0.006);
+    }
     if (phase === "identify") {
       clearTimeout(restore);
       restore = setTimeout(

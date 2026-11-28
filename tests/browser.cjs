@@ -144,7 +144,7 @@ async function paidPull(page, count, sequence, { fallback = 0, natural = false, 
     if (item.limited) assert.equal(await tile.getAttribute('data-limited'), 'true');
   }
   const stored = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), saveKey);
-  for (const key of ['balance', 'pity', 'guaranteed', 'history']) assert.deepEqual(stored[key], plain(expected.state[key]));
+  for (const key of ['balance', 'pity', 'fourPity', 'guaranteed', 'history']) assert.deepEqual(stored[key], plain(expected.state[key]));
   await page.locator('#close').click();
   await waitPhase(page, 'banner');
   return plain(expected.drops);
@@ -160,7 +160,7 @@ async function run() {
     await waitPhase(page, 'banner');
     assert.equal(await page.locator('#banner-name').textContent(), 'Idris-P');
     assert.equal(await page.locator('#pick option').count(), pickupIds.length);
-    assert.deepEqual(await wallet(page), { balance: 120, pity: 12, guaranteed: false, history: ['ship-28'] });
+    assert.deepEqual(await wallet(page), { balance: 120, pity: 12, fourPity: 0, guaranteed: false, history: ['ship-28'] });
 
     const ordinary = fleet.rows.filter(row => row.kind === 'ship' && row.price >= 300 && !pickupIds.includes(row.id));
     const unreadable = await page.evaluate(async ids => {
@@ -206,6 +206,7 @@ async function run() {
     const ten = await paidPull(page, 10, [], { natural: true });
     assert.equal(ten.length, 10);
     assert.equal(ten.filter(id => game.items[id].kind === 'ground').length, 1);
+    assert.ok(ten.slice(0, 10).some(id => game.items[id].kind === 'ship' && game.items[id].tier >= 4));
     const bonus = await paidPull(page, 10, [], { fallback: .99 });
     assert.equal(bonus.length, 11);
     assert.equal(game.items[bonus.at(-1)].kind, 'ground');
@@ -240,6 +241,21 @@ async function run() {
     await page.locator('#banner-image').evaluate(img => img.decode());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
     await screenshot(page, 'ship-wish-mobile.png');
+
+    // A four-star ground vehicle still counts as a paid miss for the ship guarantee.
+    for (let miss = 1; miss <= 9; miss++) {
+      const drops = await paidPull(page, 1, miss === 5 ? [.9, 0] : [0, 0]);
+      const item = game.items[drops[0]];
+      if (miss === 5) assert.deepEqual([item.kind, item.tier], ['ground', 4]);
+      else assert.equal(item.kind, 'gear');
+      assert.equal((await wallet(page)).fourPity, miss);
+    }
+    await page.reload();
+    await waitPhase(page, 'banner');
+    await page.locator('#pick').selectOption('ship-55');
+    await page.waitForFunction(() => ShipDraw.get().banner === 'ship-55');
+    assert.equal((await wallet(page)).fourPity, 9);
+    assert.match(await page.locator('#four-pity').innerText(), /다음 호출.*4성 이상 함선 확정/);
     const saved = await page.evaluate(key => localStorage.getItem(key), saveKey);
     const banner = await page.locator('#pick').inputValue();
     for (const hit of [false, true]) {
@@ -260,6 +276,11 @@ async function run() {
       await waitPhase(page, 'banner');
       assert.equal(await page.evaluate(key => localStorage.getItem(key), saveKey), saved);
     }
+    const [tenth] = await paidPull(page, 1, [0, 0], { reload: true });
+    assert.deepEqual([game.items[tenth].kind, game.items[tenth].tier], ['ship', 4]);
+    assert.equal((await wallet(page)).fourPity, 0);
+    assert.equal((await wallet(page)).pity, 10);
+    assert.match(await page.locator('#four-pity').innerText(), /최대 10회/);
     assert.deepEqual(errors, []);
     console.log('Production mobile catalog, public save migration, banner pools, 10+1, resume, history and refill passed.');
   } finally { await browser.close(); }

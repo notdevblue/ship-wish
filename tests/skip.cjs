@@ -118,10 +118,26 @@ async function run() {
     assert.equal(await page.locator('#tiles .tile').getAttribute('data-id'), 'rifle');
     await page.locator('#close').click();
 
-    const four = await pullAndInspect(page, 10, [0, 0, .95, .65, 0, .9, 0], 4);
+    // The natural rolls are one 3-star vehicle and nine rifles. The four-star floor supplies
+    // the ship whose violet signal appears as soon as the player starts winding.
+    const four = await pullAndInspect(page, 10, [.9, .08], 4);
+    const fourReceipt = await paidReceipt(page);
+    assert.equal(fourReceipt.drops.length, 10);
+    assert.equal(fourReceipt.wallet.balance, 109, 'One single and one ten-pull have been paid');
+    const guaranteedShips = await page.evaluate(() => {
+      const { drops, items } = ShipDraw.get();
+      return drops.filter(id => items[id].kind === 'ship' && items[id].tier >= 4);
+    });
+    assert.equal(guaranteedShips.length, 1);
+    await page.reload();
+    await waitPhase(page, 'opening');
+    assert.deepEqual(await paidReceipt(page), fourReceipt);
+    assert.equal(await page.locator('#opening').getAttribute('data-signal-tier'), '4');
     await page.keyboard.press('Escape');
     await waitPhase(page, 'result');
-    assert.equal(await page.locator('#tiles .tile').count(), 10);
+    assert.deepEqual(await page.locator('#tiles .tile').evaluateAll(nodes => nodes.map(node => node.dataset.id)), fourReceipt.drops);
+    assert.deepEqual(await paidReceipt(page), fourReceipt);
+    assert.equal(await page.evaluate(() => window.rollCalls), 0, 'Resuming and skipping never reroll the guarantee');
     await page.locator('#close').click();
 
     // The ordinary five-star is followed by a guaranteed banner hit, then the same banner hit again.
