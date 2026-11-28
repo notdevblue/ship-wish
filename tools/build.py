@@ -17,7 +17,24 @@ def literal(value):
     return json.dumps(value, ensure_ascii=False).replace('<', '\\u003c')
 
 
-def build():
+def audio_banks(draw, take, write):
+    ids = []
+    for path in draw.glob(f'ship-*-{take}.m4a'):
+        ship = int(path.name.split('-')[1])
+        suffix = 'trailer' if take == 'trailer' else 'berth-audio'
+        target = draw / f'ship-{ship}-{suffix}.js'
+        key = f'{take}-ship-{ship}'
+        encoded = base64.b64encode(path.read_bytes()).decode('ascii')
+        local = f'(window.SHIP_TRAILER_BANK ||= {{}})["{key}"] = "{encoded}";\n'
+        if not target.is_file() or target.read_text() != local:
+            if not write:
+                raise ValueError(f'Stale local audio bank: {target.name}. Run tools/build.py.')
+            target.write_text(local)
+        ids.append(ship)
+    return sorted(ids)
+
+
+def build(write_banks=False):
     fleet = json.loads((ROOT / 'data/fleet.json').read_text())
     pickups = json.loads((ROOT / 'data/pickups.json').read_text())
     by_id = {row['id']: row for row in fleet['rows']}
@@ -44,7 +61,10 @@ def build():
                     if not required.is_file():
                         raise ValueError(f'Missing reveal asset: {required.name}')
         commercials[ship] = berth
+    trailer_ids = audio_banks(draw, 'trailer', write_banks)
+    berth_audio_ids = audio_banks(draw, 'berth', write_banks)
     assets = {'fleet': fleet, 'pickupIds': pickups, 'orbitIds': orbit_ids, 'commercials': commercials,
+              'trailerIds': trailer_ids, 'berthAudioIds': berth_audio_ids,
               'community': embed(ROOT / 'assets/community.webp', 'image/webp')}
     css += '\n' + '\n'.join((SRC / name).read_text() for name in ('theatre.css', 'panels.css'))
     scripts = ('rules.js', 'storage.js', 'draw-media.js', 'draw-audio.js', 'draw-coupler-layout.js', 'draw-coupler.js', 'draw-gate.js',
@@ -65,4 +85,5 @@ def build():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'fleet-wish.html')
-    parser.parse_args().output.write_text(build())
+    output = parser.parse_args().output
+    output.write_text(build(write_banks=output.resolve() == (ROOT / 'fleet-wish.html').resolve()))

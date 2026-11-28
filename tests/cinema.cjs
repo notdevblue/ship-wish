@@ -66,9 +66,9 @@ async function instrument(page, { backdate, noWebGL }) {
       // that start the score and schedule the film, including while sound is muted.
       const scenes = {};
       const scene = window.FlightAudio.scene;
-      window.FlightAudio.scene = function (name) {
+      window.FlightAudio.scene = function (name, ...args) {
         scenes[name] = performance.now();
-        return scene.call(this, name);
+        return scene.call(this, name, ...args);
       };
       new MutationObserver(() => {
         const card = stage.querySelector('.premium');

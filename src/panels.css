@@ -338,3 +338,101 @@ dialog .quiet {
     margin: 0;
   }
 }
+
+.banner-controls,
+.banner-switch {
+  display: inline-flex;
+  align-items: stretch;
+  width: fit-content;
+  pointer-events: auto;
+}
+.banner-controls {
+  gap: 7px;
+}
+.banner-switch {
+  border: 1px solid #81918a;
+  background: #17262ceF;
+}
+.banner-switch button {
+  padding: 0 13px;
+  min-height: 40px;
+  color: #c4d0ca;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+}
+.banner-switch button[aria-pressed="true"] {
+  color: #152026;
+  background: #e7cfaa;
+}
+.banner-controls .field {
+  position: static;
+  padding: 0;
+}
+.banner-controls .field select {
+  border: 0;
+  max-width: min(36vw, 190px);
+}
+#gallery {
+  width: min(920px, 94vw);
+  max-height: 84dvh;
+  overscroll-behavior: contain;
+}
+.gallery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 8px;
+}
+.gallery-controls select,
+.gallery-controls label {
+  min-height: 40px;
+  font: inherit;
+  font-size: 13px;
+}
+.gallery-controls select {
+  padding: 4px 12px;
+  color: #e4e8de;
+  background: #223038;
+  border: 1px solid #63756e;
+}
+.gallery-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gallery-controls input { accent-color: #e5c18e; }
+.gallery-note { color: #b5c1b9; font-size: 12px; margin: 0 0 16px; }
+#gallery-ships {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 43%), 1fr));
+}
+.gallery-ship {
+  display: grid;
+  align-content: start;
+  text-align: left;
+  padding: 0 0 12px;
+  border: 1px solid #53635f;
+  background: #17262b;
+  color: #eeeee3;
+}
+.gallery-ship:hover, .gallery-ship:focus-visible { border-color: #edc792; }
+.gallery-ship img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.gallery-ship strong, .gallery-ship small { margin-inline: 10px; }
+.gallery-ship small { margin-block: 8px 3px; color: #dabc95; font-size: 11px; }
+.gallery-ship strong { font-size: 15px; line-height: 1.2; }
+@media (max-width: 650px) {
+  .banner-controls { position: absolute; top: 18px; left: 0; }
+  .banner-switch button { padding-inline: 9px; }
+  .banner-nav button { padding-inline: 9px; }
+  #gallery { padding-inline: 14px; }
+}
+@media (min-width: 651px) and (max-width: 760px) {
+  .banner-nav button, .banner-switch button { padding-inline: 8px; }
+  .banner-controls .field select { max-width: 146px; }
+}

@@ -19,6 +19,7 @@
     bankRequests = new Map(),
     actions = new Set();
   let context, output, room, bed, active, cadence, restore, winding;
+  let contactBus, trailerKey, trailerVoice, berthKey, berthVoice, berthSince;
   const deckLoop = 31.648354;
   let deckPosition = 0,
     deckStarted = 0;
@@ -36,45 +37,66 @@
 
   // A classic script also works from a file:// document, where fetch of a sibling file is blocked.
   function bank(key) {
+    const trailer = key.startsWith("trailer-ship-") || key.startsWith("berth-ship-");
     const music = key === "flight-deck";
-    const name = music ? "SHIP_MUSIC_BANK" : "SHIP_AUDIO_BANK";
-    if (window[name]) return Promise.resolve(window[name]);
-    if (!bankRequests.has(name)) {
+    const name = trailer ? "SHIP_TRAILER_BANK" : music ? "SHIP_MUSIC_BANK" : "SHIP_AUDIO_BANK";
+    const request = trailer ? key : name;
+    if (window[name]?.[key]) return Promise.resolve(window[name]);
+    if (!bankRequests.has(request)) {
       bankRequests.set(
-        name,
+        request,
         new Promise((resolve) => {
           const script = document.createElement("script");
-          script.src = music ? "assets/draw/flight-deck.js" : "assets/draw/sound-bank.js";
+          script.src = trailer ? "assets/draw/" + (key.startsWith("berth-")
+            ? key.slice(6) + "-berth-audio.js" : key.slice(8) + "-trailer.js") :
+            music ? "assets/draw/flight-deck.js" : "assets/draw/sound-bank.js";
           script.fetchPriority = music ? "low" : "high";
           script.onload = () => resolve(window[name]);
           script.onerror = () => {
             script.remove();
-            bankRequests.delete(name);
+            bankRequests.delete(request);
             resolve(null);
           };
           document.head.append(script);
         }),
       );
     }
-    return bankRequests.get(name);
+    return bankRequests.get(request);
   }
 
+  async function decode(key) {
+    const trailer = key.startsWith("trailer-ship-"), berth = key.startsWith("berth-ship-");
+    if ((trailer || berth) && /^https?:$/.test(location.protocol)) {
+      const ship = key.slice(trailer ? 8 : 6);
+      const response = await fetch("assets/draw/" + ship + (trailer ? "-trailer.m4a" : "-berth.m4a"));
+      if (!response.ok) throw new Error("Unavailable soundtrack: " + key);
+      return context.decodeAudioData(await response.arrayBuffer());
+    }
+    const data = await bank(key);
+    if (!data?.[key]) throw new Error("Unavailable draw sound: " + key);
+    if (Uint8Array.fromBase64)
+      return context.decodeAudioData(Uint8Array.fromBase64(data[key]).buffer);
+    const bytes = Uint8Array.from(atob(data[key]), (char) => char.charCodeAt(0));
+    return context.decodeAudioData(bytes.buffer);
+  }
+  const shipTrack = (name) => /^(trailer|berth)-ship-/.test(name);
   function buffer(key) {
+    // A gallery visit may play every ship. Retain only recent decoded stereo cuts.
+    if (shipTrack(key)) {
+      if (buffers.has(key)) {
+        const recent = buffers.get(key);
+        buffers.delete(key);
+        buffers.set(key, recent);
+      } else {
+        const recent = [...buffers.keys()].filter(shipTrack);
+        if (recent.length >= 6) buffers.delete(recent[0]);
+      }
+    }
     if (!buffers.has(key)) {
-      const decoded = bank(key)
-        .then((data) => {
-          if (!data?.[key]) throw new Error("Unavailable draw sound: " + key);
-          if (Uint8Array.fromBase64)
-            return context.decodeAudioData(Uint8Array.fromBase64(data[key]).buffer);
-          const raw = atob(data[key]);
-          const bytes = new Uint8Array(raw.length);
-          for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
-          return context.decodeAudioData(bytes.buffer);
-        })
-        .catch(() => {
-          buffers.delete(key);
-          return null;
-        });
+      const decoded = decode(key).catch(() => {
+        if (buffers.get(key) === decoded) buffers.delete(key);
+        return null;
+      });
       buffers.set(key, decoded);
     }
     return buffers.get(key);
@@ -91,7 +113,7 @@
     param.linearRampToValueAtTime(value, now + Math.max(0.006, time));
   }
 
-  function start(key, data, destination, level, offset = 0, loop = 0) {
+  function start(key, data, destination, level, offset = 0, loop = 0, delay = 0) {
     const node = context.createBufferSource(),
       gain = context.createGain();
     node.buffer = data;
@@ -106,12 +128,12 @@
       node.disconnect();
       gain.disconnect();
     };
-    node.start(context.currentTime, Math.min(data.duration - 0.005, Math.max(0, offset)));
+    node.start(context.currentTime + delay, Math.min(data.duration - 0.005, Math.max(0, offset)));
     window.dispatchEvent(
       new CustomEvent("shipdraw-sound", {
         detail: {
           key,
-          at: performance.now(),
+          at: performance.now() + 1000 * delay,
           offset,
           volume: level,
         },
@@ -133,6 +155,45 @@
     clearTimeout(restore);
     end(active, time);
     active = null;
+    end(trailerVoice, time);
+    trailerVoice = null;
+    end(berthVoice, time);
+    berthVoice = null;
+  }
+
+  function prepareTrailer(id) {
+    if (context && permitted && !muted && window.DRAW_MEDIA.heroes[id]?.trailer) buffer("trailer-" + id);
+  }
+
+  async function alignTrailer(version) {
+    const key = trailerKey;
+    if (!key || trailerVoice) return;
+    const data = await buffer(key);
+    if (!data || key !== trailerKey || version !== syncToken || !audible() || trailerVoice) return;
+    const offset = elapsed() - cue.wideMs / 1000;
+    if (offset >= data.duration) return;
+    const delay = Math.max(0, -offset);
+    trailerVoice = start(key, data, output, 0.93, Math.max(0, offset), 0, delay);
+    // The original engine and score take over as the port opens. Keep the mechanism in the foreground until then.
+    contactBus.gain.setTargetAtTime(0.17, context.currentTime + Math.max(0, delay - 0.055), 0.055);
+  }
+
+  async function alignBerth(version) {
+    const key = berthKey;
+    if (!key || berthVoice) return;
+    const data = await buffer(key);
+    if (!data || key !== berthKey || version !== syncToken || !audible() || berthVoice) return;
+    const offset = Math.max(0, performance.now() - berthSince) / 1000 % data.duration;
+    berthVoice = start(key, data, output, 0, offset, data.duration);
+    ramp(berthVoice.gain.gain, 0.85, 0.65);
+    ramp(room.gain, 0.32, 0.7);
+  }
+
+  function berth(id, since) {
+    if (!window.DRAW_MEDIA.heroes[id]?.berthAudio) return;
+    berthSince = since;
+    berthKey = "berth-" + id;
+    if (audible()) alignBerth(syncToken);
   }
 
   function stopActions() {
@@ -186,6 +247,7 @@
   }
 
   function roomLevel() {
+    if (berthKey) return 0.32;
     if (phase === "scan") return 0.023;
     if (phase === "armed") return 0.46;
     if (phase === "identify" && elapsed() < cue.roomReturnMs / 1000) return 0;
@@ -207,7 +269,9 @@
       token = sceneToken;
     if (!audible()) return;
     startBed();
+    if (berthKey) alignBerth(version);
     if (!rare()) return;
+    if (trailerKey) alignTrailer(version);
     if (phase === "scan") buffer("identify");
     const one = await buffer(phase);
     if (token !== sceneToken || version !== syncToken || !audible()) return;
@@ -218,7 +282,7 @@
       const flyby = phase === "identify";
       const changeAt = cue.wideMs / 1000 - 0.055;
       const level = flyby && t >= changeAt ? flybyLevel : receiverLevel;
-      active = start(phase, one, output, level, t);
+      active = start(phase, one, contactBus, level, t);
       if (flyby && t < changeAt)
         active.gain.gain.setTargetAtTime(flybyLevel, context.currentTime + changeAt - t, 0.006);
     }
@@ -226,7 +290,7 @@
       clearTimeout(restore);
       restore = setTimeout(
         () => {
-          if (phase === "identify" && token === sceneToken && audible()) ramp(room.gain, 0.83, 0.78);
+          if (phase === "identify" && token === sceneToken && audible()) ramp(room.gain, berthKey ? 0.32 : 0.83, 0.78);
         },
         Math.max(0, cue.roomReturnMs - t * 1000),
       );
@@ -251,6 +315,8 @@
       output.connect(limiter).connect(context.destination);
       room = context.createGain();
       room.connect(output);
+      contactBus = context.createGain();
+      contactBus.connect(output);
     }
     if (!permitted) ramp(output.gain, 0.93, 0.045);
     permitted = true;
@@ -275,7 +341,7 @@
     }
   }
 
-  function scene(next) {
+  function scene(next, ship = null, offsetMs = 0) {
     const old = phase;
     if (
       old === "identify" &&
@@ -290,8 +356,14 @@
     if (old === "opening" || old === "armed") releaseWheel();
     sceneToken++;
     phase = next;
-    since = performance.now();
+    since = performance.now() - offsetMs;
     stopContact(old === "identify" ? 0.34 : 0.07);
+    berthKey = null;
+    trailerKey = next === "identify" && window.DRAW_MEDIA.heroes[ship]?.trailer ? "trailer-" + ship : null;
+    if (contactBus) {
+      contactBus.gain.cancelScheduledValues(context.currentTime);
+      contactBus.gain.setValueAtTime(1, context.currentTime);
+    }
     if (next === "banner") {
       stopActions();
       if (bed) deckPosition = (deckPosition + context.currentTime - deckStarted) % deckLoop;
@@ -312,6 +384,7 @@
   function finishIdentify() {
     if (phase !== "identify") return;
     stopContact(0.045);
+    trailerKey = null;
     since = performance.now() - cue.nameMs;
     align();
   }
@@ -396,5 +469,7 @@
     wind,
     releaseWheel,
     prepareSignal,
+    prepareTrailer,
+    berth,
   };
 })();

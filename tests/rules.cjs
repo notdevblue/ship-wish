@@ -69,6 +69,27 @@ test('a ten-pull that rolls only ships adds a vehicle without replacing the ship
   assert.equal(run.state.history[0],run.drops.at(-1));
 });
 
+test('standard five-star rolls cover the ordinary fleet in equal intervals, on natural and 90th-slot draws', () => {
+  const banner = R.standardBanner;
+  assert.equal(game.ordinaryFive.length, 20);
+  for (const [index, id] of game.ordinaryFive.entries()) {
+    const choice = (index + .5) / game.ordinaryFive.length;
+    const natural = draw(R.initial(), 1, banner, .99, .90, choice);
+    const hard = draw({ ...R.initial(), pity: 89, fourPity: 9 }, 1, banner, 0, choice);
+    for (const outcome of [natural, hard]) {
+      assert.deepEqual([...outcome.drops], [id]);
+      assert.equal(outcome.state.guaranteed, false);
+      assert.equal(outcome.state.fourPity, 0);
+      assert.equal(outcome.state.pity, 0);
+      assert.equal(game.limited.has(id), false);
+    }
+  }
+  const ten = draw(R.initial(), 10, banner);
+  assert.equal(game.items[ten.drops[9]].tier, 4);
+  assert.equal(ten.state.fourPity, 0);
+  assert.equal(ten.state.pity, 10);
+});
+
 test('ten gear rolls pay out a four-star ship and a vehicle within the ten paid slots', () => {
   const state = {balance: 20, pity: 12, guaranteed: true, history: []}; // Earlier wallets have no fourPity.
   const run = draw(state, 10, 'ship-28');

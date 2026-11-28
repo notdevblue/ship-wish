@@ -29,7 +29,10 @@ class BuildTest(unittest.TestCase):
             rows = json.loads((ROOT / 'data/fleet.json').read_text())['rows']
             rare = [row['id'] for row in rows if row['id'] in pickups or
                     (row['kind'] == 'ship' and (row['price'] or 0) >= 600)]
-            cuts = json.loads(re.search(r'const WishAssets = (.+);\n', html).group(1))['commercials']
+            assets = json.loads(re.search(r'const WishAssets = (.+);\n', html).group(1))
+            cuts = assets['commercials']
+            self.assertEqual(set(assets['trailerIds']), set(rare))
+            self.assertTrue(set(assets['berthAudioIds']).issubset(rare))
             self.assertEqual({int(ship) for ship in cuts}, set(rare))
             for layout in ('wide', 'portrait'):
                 port = f'port-closed-{layout}.webp'

@@ -44,10 +44,13 @@
     return JSON.stringify([
       s.serial,
       s.banner,
+      s.pickupBanner,
       s.balance,
       s.pity,
       s.fourPity,
       s.guaranteed,
+      s.standardPity,
+      s.standardFourPity,
       s.history,
       owned,
       s.pending,
@@ -86,21 +89,27 @@
     });
     return Object.freeze(shown);
   }
+  function activeWallet() {
+    const standard = state.banner === WishRules.standardBanner;
+    return {
+      balance: state.balance,
+      pity: standard ? state.standardPity : state.pity,
+      fourPity: standard ? state.standardFourPity : state.fourPity,
+      guaranteed: !standard && state.guaranteed,
+      history: [...state.history],
+    };
+  }
   function get() {
     const p = preview || state.pending;
     return {
       phase: p?.phase || "banner",
       banner: state.banner,
+      standard: state.banner === WishRules.standardBanner,
+      pickupBanner: state.pickupBanner,
       banners,
       ordinaryFive: rules.ordinaryFive,
       items: itemsForReceipt(p),
-      wallet: {
-        balance: state.balance,
-        pity: state.pity,
-        fourPity: state.fourPity,
-        guaranteed: state.guaranteed,
-        history: [...state.history],
-      },
+      wallet: activeWallet(),
       owned: { ...state.owned },
       serial: state.serial,
       transactionId: p ? transactionId() : null,
@@ -116,7 +125,8 @@
       persistent: !!store,
       error: failed ? "save" : null,
       preview: !!preview,
-      previewGuaranteed,
+      previewGuaranteed: state.banner !== WishRules.standardBanner && previewGuaranteed,
+      galleryId: preview?.galleryId || null,
     };
   }
   function paint() {
@@ -252,6 +262,12 @@
     const tiers = drops.map((id) => items[id].tier);
     return { count, drops, copies, tiers, banner: state.banner, index: 0, phase, ready: false };
   }
+  function beginPreview(id, galleryId = null) {
+    previewNumber++;
+    preview = { ...receipt(1, [id], [(state.owned[id] || 0) + 1], "reveal"), galleryId };
+    paint();
+    return true;
+  }
 
   sync();
   window.ShipDraw = Object.freeze({
@@ -263,9 +279,9 @@
         () =>
           !preview &&
           !state.pending &&
-          rules.limited.has(banner) &&
+          (banner === WishRules.standardBanner || rules.limited.has(banner)) &&
           banner !== state.banner &&
-          commit({ ...state, banner }),
+          commit({ ...state, banner, pickupBanner: rules.limited.has(banner) ? banner : state.pickupBanner }),
       );
     },
     pull(count) {
@@ -274,13 +290,19 @@
         if (preview || state.pending) return false;
         // A rapid second click may already be waiting for the first click's lock.
         if (count && failed?.purchaseCount === count) return failed.action();
-        const result = rules.draw(state, count, state.banner, options.random || Math.random);
+        const result = rules.draw(activeWallet(), count, state.banner, options.random || Math.random);
         if (!result) return false;
+        const { balance, history, pity, fourPity, guaranteed } = result.state;
+        const progress = state.banner === WishRules.standardBanner
+          ? { standardPity: pity, standardFourPity: fourPity }
+          : { pity, fourPity, guaranteed };
         const owned = { ...state.owned };
         const copies = result.drops.map((id) => (owned[id] = (owned[id] || 0) + 1));
         return commit({
           ...state,
-          ...result.state,
+          ...progress,
+          balance,
+          history,
           owned,
           serial: state.serial + 1,
           pending: receipt(count, result.drops, copies, "opening"),
@@ -289,15 +311,22 @@
     },
     preview() {
       return edit(() => {
-        if (state.pending || preview) return false;
+        if (state.pending || preview || failed) return false;
         const five = rules.drawFive(state.banner, previewGuaranteed, options.random || Math.random);
-        previewNumber++;
-        previewGuaranteed = five.guaranteed;
-        failed = null;
-        preview = receipt(1, [five.id], [(state.owned[five.id] || 0) + 1], "reveal");
-        paint();
-        return true;
+        if (state.banner !== WishRules.standardBanner) previewGuaranteed = five.guaranteed;
+        return beginPreview(five.id);
       });
+    },
+    previewShip(id) {
+      const ship = typeof id === "number" ? "ship-" + id : id;
+      return edit(() => {
+        if (state.pending || preview || failed || typeof ship !== "string" ||
+            items[ship]?.kind !== "ship" || items[ship].tier !== 5) return false;
+        return beginPreview(ship, ship);
+      });
+    },
+    closeGallery() {
+      return advance((p) => p.galleryId ? null : undefined);
     },
     settle(expected) {
       if (typeof expected !== "string") return false;

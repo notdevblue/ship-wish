@@ -21,7 +21,8 @@ const WishStorage = (() => {
   }
 
   function restoreReceipt(value, items, banners) {
-    if (!value || ![1, 10].includes(value.count) || !banners.includes(value.banner)) return null;
+    if (!value || ![1, 10].includes(value.count) ||
+        (value.banner !== WishRules.standardBanner && !banners.includes(value.banner))) return null;
     const { count, drops, copies } = value;
     if (
       !Array.isArray(drops) ||
@@ -99,6 +100,9 @@ const WishStorage = (() => {
       if (Object.hasOwn(items, id) && integer(count, 1)) owned[id] = Math.max(owned[id] || 0, count);
     }
     const pending = restoreReceipt(data.pending, items, banners);
+    const selected = pending?.banner || data.banner;
+    const pickupBanner = banners.includes(selected) ? selected :
+      banners.includes(data.pickupBanner) ? data.pickupBanner : banners[0];
     const sound = typeof data.sound === "boolean" ? data.sound : store?.getItem(soundKey) !== "off";
     return {
       balance: integer(data.balance, 0, WishRules.maxTickets) ? data.balance : WishRules.maxTickets,
@@ -107,11 +111,15 @@ const WishStorage = (() => {
         ? data.fourPity
         : recoverFourPity(history, pending, items),
       guaranteed: data.guaranteed === true,
+      standardPity: integer(data.standardPity, 0, WishRules.pityLimit - 1) ? data.standardPity : 0,
+      standardFourPity: integer(data.standardFourPity, 0, WishRules.fourPityLimit - 1)
+        ? data.standardFourPity : 0,
       history,
       owned,
       pending,
       sound,
-      banner: pending?.banner || (banners.includes(data.banner) ? data.banner : banners[0]),
+      banner: selected === WishRules.standardBanner ? selected : pickupBanner,
+      pickupBanner,
       serial: integer(data.serial, 0) ? data.serial : 0,
     };
   }

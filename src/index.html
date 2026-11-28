@@ -38,7 +38,7 @@
           </button>
         </div>
       </header>
-      <section id="banner" class="screen" aria-label="한정 함선 호출">
+      <section id="banner" class="screen" aria-label="함선 호출">
         <div class="banner-art">
           <img id="banner-image" alt="" />
           <div class="b-shade"></div>
@@ -51,12 +51,19 @@
           <button type="button" id="fleet-open">함선 도감</button>
           <button type="button" id="rates">상세 확률</button>
           <button type="button" id="history">뽑기 기록</button>
+          <button type="button" id="gallery-open">5성 상영관</button>
         </nav>
         <div class="banner-copy">
-          <label class="field" for="pick">
-            한정 픽업
-            <select id="pick"></select>
-          </label>
+          <div class="banner-controls">
+            <div class="banner-switch" role="group" aria-label="호출 종류">
+              <button type="button" id="limited-tab" aria-pressed="true">한정 픽업</button>
+              <button type="button" id="standard-tab" aria-pressed="false">상시 호출</button>
+            </div>
+            <label class="field" id="pickup-field" for="pick">
+              <span class="sr">한정 픽업 함선 선택</span>
+              <select id="pick"></select>
+            </label>
+          </div>
           <div class="maker" id="banner-maker"></div>
           <h1 id="banner-name"></h1>
           <div class="banner-type">
@@ -165,7 +172,7 @@
             <span class="sr" id="coupler-keys">키보드는 방향키로 회전하고 Enter로 체결합니다.</span>
           </div>
         </section>
-        <div id="cinema-tools"></div>
+        <div id="cinema-tools"><button type="button" id="gallery-back" hidden>상영관으로</button></div>
         <div id="cinema-next"></div>
       </section>
       <div id="save-notice" role="alert" hidden>
@@ -204,7 +211,7 @@
             일반 등급은 USD MSRP를 기준으로 정해요. <span id="price-grades"></span>
             가격 미확인은 미분류이며, 한정 픽업 함선은 모두 5★예요. 등급은 함선 성능을 나타내지 않아요.
           </li>
-          <li>
+          <li id="five-pool-rules">
             픽업 확정이 없을 때 5★가 나오면
             <span id="pickup-odds"></span>
             는 선택한 한정 함선, 나머지
@@ -236,12 +243,12 @@
           10연에 지상차량이 없으면 장비 하나를 차량으로 교체하고, 10개가 전부 함선이면 차량을 추가
           지급해요.
         </p>
-        <p>
+        <p id="pity-odds-rules">
           5★ 없이 89회가 지나면 90회째에 5★ 함선이 나와요. 일반 5★를 얻으면 다음 5★는 그때
           선택한 픽업으로 확정돼요. 픽업을 얻으면 다시 50/50이에요. 픽업을 바꾸거나 새로고침해도
           호출 횟수와 픽업 확정은 이어져요.
         </p>
-        <p>
+        <p id="preview-odds-rules">
           무료 체험도 50/50으로 시작해요. 일반 5★가 나오면 다음 체험은 픽업 확정이에요.
           체험 확정은 이 페이지에서만 이어지고, 호출권을 쓰는 뽑기와 별도로 계산해요.
         </p>
@@ -254,6 +261,22 @@
         <p id="empty">아직 뽑기 기록이 없어요.</p>
         <ol id="records" reversed></ol>
       </section>
+    </dialog>
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <form method="dialog" class="topline">
+        <h2 id="gallery-title">5성 상영관</h2>
+        <button class="quiet">닫기</button>
+      </form>
+      <div class="gallery-controls">
+        <select id="gallery-pool" aria-label="상영할 함선 종류">
+          <option value="all">전체 함선</option>
+          <option value="standard">일반 5성</option>
+          <option value="limited">한정 5성</option>
+        </select>
+        <label><input type="checkbox" id="gallery-cut" checked /> 공개 장면부터 재생</label>
+      </div>
+      <p class="gallery-note">함선을 선택하면 재생합니다. 호출권과 뽑기 기록은 그대로입니다.</p>
+      <div id="gallery-ships"></div>
     </dialog>
     <dialog id="fleet-dialog" aria-labelledby="fleet-title">
       <div class="topline">

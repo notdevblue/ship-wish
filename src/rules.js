@@ -5,6 +5,7 @@ const WishRules = (() => {
     fourPityLimit = 10,
     historyLimit = 180;
   const baseRates = [85, 10, 5];
+  const standardBanner = "standard";
   const minimumPrice = Object.freeze({ four: 120, five: 600 });
   const tiers = [3, 4, 5, 0],
     tierRates = [62, 25, 9, 4],
@@ -44,20 +45,22 @@ const WishRules = (() => {
     const ordinaryFive = Object.freeze(ships[5]);
 
     function drawFive(active, guaranteed, random) {
-      if (guaranteed || random() < pickupRate / 100)
+      const featured = active !== standardBanner;
+      if (featured && (guaranteed || random() < pickupRate / 100))
         return { id: active, guaranteed: false };
       const id = ordinaryFive[Math.floor(random() * ordinaryFive.length)];
-      return { id, guaranteed: true };
+      return { id, guaranteed: featured };
     }
 
     function draw(state, count, active, random = Math.random) {
       if (
         ![1, 10].includes(count) ||
         count > state.balance ||
-        !limited.has(active)
+        (active !== standardBanner && !limited.has(active))
       )
         return null;
-      let { pity, fourPity = 0, guaranteed } = state;
+      let { pity, fourPity = 0 } = state;
+      let guaranteed = active !== standardBanner && state.guaranteed;
       const pick = (values) => values[Math.floor(random() * values.length)];
       const drops = Array.from({ length: count }, () => {
         const r = random();
@@ -118,5 +121,6 @@ const WishRules = (() => {
     tiers,
     tierRates,
     pickupRate,
+    standardBanner,
   };
 })();

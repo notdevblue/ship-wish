@@ -9,20 +9,9 @@
     verticalFrames: asset(id + "-entry-portrait.webp"),
   });
   const heroes = {};
-  for (const id of ["ship-28", "ship-55", "ship-170", "ship-175", "ship-149", "ship-63", "ship-27"]) {
-    heroes[id] = {
-      entry: entry(id),
-      poster: asset(id + "-poster.webp"),
-      verticalPoster: asset(id + "-vertical-poster.webp"),
-      wide: asset(id + "-wide.mp4"),
-      wideFirst: asset(id + "-wide.webp"),
-      wideVertical: asset(id + "-wide-portrait.mp4"),
-      wideVerticalFirst: asset(id + "-wide-portrait.webp"),
-      hold: asset(id + "-hold.mp4"),
-      holdVertical: asset(id + "-hold-portrait.mp4"),
-    };
-  }
+  // Previous receipts can still reveal ships regraded below five stars.
   for (const ship of WishAssets.orbitIds) {
+    if (Object.hasOwn(WishAssets.commercials, ship)) continue;
     const id = "ship-" + ship;
     const orbit = (orientation, ext) => asset(id + "-orbit-" + orientation + "." + ext);
     heroes[id] = {
@@ -44,6 +33,8 @@
     heroes[id] = {
       entry: entry(id),
       poster: path(berth, "wide", "webp"),
+      trailer: WishAssets.trailerIds.includes(Number(ship)),
+      berthAudio: WishAssets.berthAudioIds.includes(Number(ship)),
       verticalPoster: path(berth, "portrait", "webp"),
       wide: path("commercial", "wide", "mp4"),
       wideFirst: path("commercial", "wide", "webp"),

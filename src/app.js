@@ -191,13 +191,22 @@
     parent.append(im);
   }
   const status = (s, id) =>
-    id === s.banner
+    (s.galleryId ? s.items[id].limited : id === s.banner)
       ? "한정 픽업 함선"
       : s.items[id].tier === 5
         ? "일반 5성 함선"
         : kind[s.items[id].kind];
   const grade = (n) => (n ? n + "성" : "미분류");
   function banner(s) {
+    if (card) {
+      for (const take of new Set([card.approach, card.wide, card.hold, card.activeFilm])) {
+        if (!take) continue;
+        take.pause();
+        take.remove();
+        take.removeAttribute("src");
+        take.load();
+      }
+    }
     leaveTheatre();
     visible("banner");
     $("skip").hidden = true;
@@ -210,13 +219,16 @@
         $("pick").add(o);
       }
     }
-    $("pick").value = s.banner;
-    const it = s.items[s.banner];
-    $("banner-image").src = it.artUrl || media.heroes[s.banner].poster;
-    $("banner-name").textContent = it.name;
-    $("banner-maker").textContent = it.maker;
-    $("banner-type").textContent = roles[s.banner];
-    $("banner-meta").textContent = FleetIndex.description(it);
+    $("pick").value = s.pickupBanner;
+    $("pickup-field").hidden = s.standard;
+    $("standard-tab").setAttribute("aria-pressed", String(s.standard));
+    $("limited-tab").setAttribute("aria-pressed", String(!s.standard));
+    const it = s.items[s.standard ? "ship-62" : s.banner];
+    $("banner-image").src = it.artUrl;
+    $("banner-name").textContent = s.standard ? "상시 함선 호출" : it.name;
+    $("banner-maker").textContent = s.standard ? "PERMANENT FLEET" : it.maker;
+    $("banner-type").textContent = s.standard ? "일반 5성 함선 " + s.ordinaryFive.length + "척" : roles[s.banner];
+    $("banner-meta").textContent = s.standard ? "5성은 일반 함선 중 균등 추첨 · 상시 전용 천장" : FleetIndex.description(it);
     $("guarantee").textContent = s.wallet.guaranteed ? "다음 5성은 픽업 확정" : "5성 함선 확정까지";
     $("pity").textContent = WishRules.pityLimit - s.wallet.pity + "회";
     const untilFour = Math.min(
@@ -469,7 +481,7 @@
             : "보유 " + s.copies[s.index] + "개",
       ),
     );
-    if (rare && id !== s.banner) {
+    if (rare && !s.standard && !s.galleryId && id !== s.banner) {
       detail.append(
         el("span", "pickup-outcome", s.preview ? "다음 체험은 픽업 확정" : "다음 5성 픽업 확정"),
       );
@@ -559,7 +571,8 @@
   }
   function read(s, previous) {
     visible("reveal");
-    $("skip").hidden = false;
+    $("skip").hidden = Boolean(s.galleryId);
+    $("gallery-back").hidden = !s.galleryId;
     const it = s.items[s.current],
       rare = it.tier === 5,
       dup = s.copies[s.index] > 1;
@@ -613,7 +626,20 @@
         complete(true);
         return;
       }
-      listenForContact(c);
+      if (s.galleryId && $("gallery-cut").checked) {
+        if (reduced.matches) {
+          orchestra.scene("reveal");
+          contactState = "named";
+          complete(true);
+        } else {
+          c.transmitStarted = performance.now() - media.contact.wideMs;
+          contactState = "transmit";
+          orchestra.scene("identify", c.id, media.contact.wideMs);
+          c.root.classList.add("transmitting");
+          commercial(c);
+          later(media.contact.nameMs - media.contact.wideMs, nameContact);
+        }
+      } else listenForContact(c);
       return;
     }
     orchestra.scene("reveal");
@@ -702,7 +728,11 @@
     c.holdStarted ??= performance.now();
     c.art.append(video);
     // Keep the final wide frame underneath its matching loop until the first frame is presented.
-    playOnClock(video, c.holdStarted, () => showFilm(c, video), () => {
+    playOnClock(video, c.holdStarted, () => {
+      if (c.activeFilm !== video) return;
+      showFilm(c, video);
+      orchestra.berth(c.id, c.holdStarted);
+    }, () => {
       if (c.activeFilm !== video) return;
       const still = new Image();
       still.alt = "";
@@ -863,6 +893,7 @@
   }
 
   function listenForContact(c) {
+    orchestra.prepareTrailer(c.id);
     contactState = "scan";
     c.root.setAttribute("aria-hidden", "true");
     c.cover = new Image();
@@ -890,7 +921,7 @@
     frameContact(c);
     c.transmitStarted = performance.now();
     contactState = "transmit";
-    orchestra.scene("identify");
+    orchestra.scene("identify", reduced.matches ? null : c.id);
     const shorten = reduced.matches;
     receiver.transmit(shorten);
     if (shorten) {
@@ -919,18 +950,20 @@
       });
     }
     c.root.classList.add("transmitting");
-    later(media.contact.wideMs, () => {
-      configureWide(c, portrait());
-      revealSubject(c);
-      if (c.wide) playWide(c);
-      else c.arrival.classList.add("arriving");
-      c.root.classList.add("clear");
-      receiver.close();
-    });
-    later(media.contact.nameMs, () => {
-      contactState = "named";
-      complete();
-    });
+    later(media.contact.wideMs, () => commercial(c));
+    later(media.contact.nameMs, nameContact);
+  }
+  function commercial(c) {
+    configureWide(c, portrait());
+    revealSubject(c);
+    if (c.wide) playWide(c);
+    else c.arrival.classList.add("arriving");
+    c.root.classList.add("clear");
+    receiver.close();
+  }
+  function nameContact() {
+    contactState = "named";
+    complete();
   }
   portraitScreen.addEventListener("change", () => {
     if (!card || state.phase !== "reveal" || reduced.matches) return;
@@ -944,7 +977,8 @@
   function nextAction() {
     if (state.phase !== "reveal" || !state.canSkip) return;
     if (state.ready) {
-      api().next();
+      if (state.galleryId) api().closeGallery();
+      else api().next();
       return;
     }
     if (queued === token) return;
@@ -1014,7 +1048,7 @@
       if (it.limited) tile.dataset.limited = "true";
       const art = el("div", "tile-pic");
       art.style.setProperty("--tier", tierColor[it.tier]);
-      addArt(art, id);
+      addArt(art, id, it.artUrl || picture(id));
       art.append(el("span", "tileno", padded(j + 1)));
       const label = el("div");
       label.append(
@@ -1070,7 +1104,7 @@
     $("skip").disabled = !s.canSkip;
     if (s.phase === "reveal") {
       $("next").disabled = !s.canSkip;
-      $("next-label").textContent = s.ready
+      $("next-label").textContent = s.galleryId && s.ready ? "상영관으로" : s.ready
         ? s.index === s.drops.length - 1
           ? "결과 등록"
           : "다음 보상"
@@ -1103,7 +1137,9 @@
     if (s.phase === "banner") {
       if (prev) hush();
       banner(s);
-      if (prev?.phase === "result")
+      if (prev?.galleryId) openGallery(prev.galleryId);
+      else if (!prev && location.hash === "#gallery") openGallery();
+      else if (prev?.phase === "result")
         $(
           prev.preview
             ? "preview"
@@ -1137,6 +1173,39 @@
     }
   };
   $("pick").onchange = (e) => api().select(e.target.value);
+  $("limited-tab").onclick = () => api().select(state.pickupBanner);
+  $("standard-tab").onclick = () => api().select(WishRules.standardBanner);
+  function renderGallery() {
+    const filter = $("gallery-pool").value;
+    const ships = [...state.ordinaryFive, ...state.banners]
+      .filter((id) => filter === "all" || (filter === "limited") === state.items[id].limited)
+      .sort((a, b) => state.items[a].name.localeCompare(state.items[b].name, "en"));
+    $("gallery-ships").replaceChildren(...ships.map((id) => {
+      const it = state.items[id], button = el("button", "gallery-ship");
+      button.type = "button";
+      button.dataset.ship = id;
+      const img = new Image();
+      img.alt = "";
+      img.loading = "lazy";
+      img.src = it.artUrl || media.heroes[id].poster;
+      button.append(img, el("small", "", it.limited ? "한정 5성" : "일반 5성"), el("strong", "", it.name));
+      button.onclick = () => {
+        orchestra.activate();
+        orchestra.prepareTrailer(id);
+        api().previewShip(id);
+      };
+      return button;
+    }));
+  }
+  function openGallery(previous) {
+    const dialog = $("gallery");
+    if (!$("gallery-ships").childElementCount) renderGallery();
+    if (!dialog.open) dialog.showModal();
+    if (previous) dialog.querySelector('[data-ship="' + previous + '"]')?.focus({preventScroll:true});
+  }
+  $("gallery-pool").onchange = renderGallery;
+  $("gallery-open").onclick = () => openGallery();
+  $("gallery-back").onclick = () => api().closeGallery();
   function begin(count) {
     orchestra.activate();
     return count ? api().pull(count) : api().preview();
@@ -1209,7 +1278,8 @@
       return;
     if (e.key === "Escape" && state.phase !== "banner") {
       e.preventDefault();
-      if (state.phase === "result") api().close();
+      if (state.galleryId) api().closeGallery();
+      else if (state.phase === "result") api().close();
       else if (state.canSkip) api().skip();
       return;
     }

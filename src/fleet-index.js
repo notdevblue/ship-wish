@@ -91,7 +91,7 @@ const FleetIndex = (() => {
     byId("info-title").textContent = history ? "뽑기 기록" : "상세 확률";
     byId("log").hidden = !history;
     byId("odds").hidden = history;
-    const { wallet, items, banner, ordinaryFive } = ShipDraw.get();
+    const { wallet, items, banner, standard, ordinaryFive } = ShipDraw.get();
     if (history) {
       byId("records").start = wallet.history.length;
       byId("empty").hidden = wallet.history.length > 0;
@@ -103,10 +103,20 @@ const FleetIndex = (() => {
         }),
       );
     } else {
-      const pickup = items[banner].name;
-      byId("current-five-odds").textContent = wallet.guaranteed
-        ? `다음 5★는 ${pickup} 확정이에요.`
-        : `다음 5★는 ${pickup} ${WishRules.pickupRate}%, 일반 5★ ${100 - WishRules.pickupRate}%예요.`;
+      for (const id of ["five-pool-rules", "pity-odds-rules", "preview-odds-rules"])
+        byId(id).hidden = standard;
+      if (standard) {
+        const share = (100 / ordinaryFive.length).toLocaleString("ko-KR", { maximumFractionDigits: 3 });
+        byId("current-five-odds").textContent =
+          `상시 호출에서 5★가 나오면 일반 함선 ${ordinaryFive.length}척 중 한 척을 균등 추첨해요(각 ${share}%). ` +
+          `상시 호출 ${WishRules.pityLimit}회 안에 5★가 보장돼요. 상시의 4★·5★ 보장 횟수는 한정과 별도로 쌓여요. ` +
+          "무료 체험에서도 같은 일반 5★ 풀을 사용해요.";
+      } else {
+        const pickup = items[banner].name;
+        byId("current-five-odds").textContent = wallet.guaranteed
+          ? `다음 5★는 ${pickup} 확정이에요.`
+          : `다음 5★는 ${pickup} ${WishRules.pickupRate}%, 일반 5★ ${100 - WishRules.pickupRate}%예요.`;
+      }
       const list = byId("ordinary-five-list");
       if (!list.childElementCount) {
         byId("ordinary-five-summary").textContent = `일반 5★ 함선 ${ordinaryFive.length}척 보기`;

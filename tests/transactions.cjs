@@ -339,6 +339,100 @@ test('a remote paid receipt supersedes free preview without advancing or overwri
   assert.equal(a.api.get().owned.rifle, 1);
 });
 
+test('paid standard draws persist their own guarantees and resume alongside the existing limited wallet', () => {
+  const store = memory();
+  store.setItem(key, JSON.stringify({ balance: 60, banner: 'ship-170', pity: 89,
+    fourPity: 9, guaranteed: true, owned: { rifle: 8 }, history: [] }));
+  const { api, rolls } = tab(store);
+  assert.equal(api.select('standard'), true);
+  assert.equal(api.get().standard, true);
+  assert.equal(api.get().pickupBanner, 'ship-170');
+  assert.deepEqual([api.get().wallet.pity, api.get().wallet.fourPity, api.get().wallet.guaranteed], [0, 0, false]);
+  rolls([]);
+  assert.equal(api.pull(10), true);
+  assert.equal(api.get().items[api.get().drops[9]].tier, 4);
+  const resumed = tab(store).api;
+  assert.equal(resumed.get().phase, 'opening');
+  assert.equal(resumed.get().standard, true);
+  assert.deepEqual([...resumed.get().drops], [...api.get().drops]);
+  assert.equal(resumed.select('ship-170'), false);
+  assert.equal(resumed.skip(), true);
+  assert.equal(resumed.close(), true);
+  assert.deepEqual([resumed.get().wallet.balance, resumed.get().wallet.pity, resumed.get().wallet.fourPity], [50, 10, 0]);
+  assert.equal(resumed.select(resumed.get().pickupBanner), true);
+  assert.deepEqual([resumed.get().wallet.pity, resumed.get().wallet.fourPity, resumed.get().wallet.guaranteed], [89, 9, true]);
+  assert.equal(resumed.pull(1), true);
+  assert.equal(resumed.get().current, 'ship-170');
+  assert.equal(resumed.skip(), true);
+  assert.equal(resumed.settle(resumed.get().token), true);
+  assert.equal(resumed.skip(), true);
+  assert.equal(resumed.close(), true);
+  assert.equal(resumed.select('standard'), true);
+  assert.deepEqual([resumed.get().wallet.pity, resumed.get().wallet.fourPity, resumed.get().wallet.guaranteed], [10, 0, false]);
+  const balance = resumed.get().wallet.balance;
+  const nearPity = { ...snapshot(store), standardPity: 89, standardFourPity: 9 };
+  store.setItem(key, JSON.stringify(nearPity));
+  const lastPull = tab(store);
+  lastPull.rolls([0, .999999]);
+  lastPull.api.pull(1);
+  const won = lastPull.api.get();
+  assert.equal(won.current, won.ordinaryFive.at(-1));
+  assert.deepEqual([won.wallet.balance, won.wallet.pity, won.wallet.fourPity, won.wallet.guaranteed], [balance - 1, 0, 0, false]);
+  assert.deepEqual([...won.wallet.history.slice(0, 2)], [won.current, 'ship-170']);
+  assert.equal(won.owned[won.current], 1);
+});
+
+test('each gallery ship is exact, freely replayable and independent of both paid and preview guarantees', () => {
+  const store = memory();
+  store.setItem(key, JSON.stringify({ balance: 7, pity: 88, fourPity: 9, guaranteed: true }));
+  const {api, rolls} = tab(store);
+  rolls([.99, 0]);
+  assert.equal(api.preview(), true);
+  assert.equal(api.get().previewGuaranteed, true);
+  assert.equal(api.closeGallery(), false);
+  assert.equal(api.settle(api.get().token), true);
+  assert.equal(api.skip(), true);
+  assert.equal(api.close(), true);
+  const saved = store.getItem(key);
+  assert.equal(api.previewShip('rifle'), false);
+  assert.equal(api.previewShip('ship-141'), false);
+  assert.equal(api.previewShip('standard'), false);
+  for (const id of [...api.get().banners, ...api.get().ordinaryFive]) {
+    assert.equal(api.previewShip(id), true);
+    const state = api.get();
+    assert.equal(state.phase, 'reveal');
+    assert.equal(state.current, id);
+    assert.equal(state.galleryId, id);
+    assert.equal(state.previewGuaranteed, true);
+    assert.equal(api.pull(1), false);
+    assert.equal(api.closeGallery(), true);
+    assert.equal(api.settle(state.token), false);
+    assert.equal(api.get().galleryId, null);
+  }
+  assert.equal(store.getItem(key), saved);
+  assert.equal(api.select('standard'), true);
+  rolls([.999999]);
+  assert.equal(api.preview(), true);
+  assert.equal(api.get().current, api.get().ordinaryFive.at(-1));
+  assert.equal(api.get().previewGuaranteed, false);
+  assert.equal(api.settle(api.get().token), true);
+  assert.equal(api.skip(), true);
+  assert.equal(api.close(), true);
+  const standard = store.getItem(key);
+  assert.equal(api.previewShip(28), true);
+  assert.equal(api.get().standard, true);
+  assert.equal(api.get().galleryId, 'ship-28');
+  assert.equal(api.settle(api.get().token), true);
+  assert.equal(api.next(), true);
+  assert.equal(api.settle(api.get().token), true);
+  assert.equal(api.close(), true);
+  assert.equal(store.getItem(key), standard);
+  assert.equal(api.select('ship-63'), true);
+  assert.equal(api.get().previewGuaranteed, true);
+  assert.equal(api.preview(), true);
+  assert.equal(api.get().current, 'ship-63');
+});
+
 test('queued tabs serialize the same banner input and reject stale paid/preview callbacks', async () => {
   let tail = Promise.resolve();
   const locks = {request(name, action) {
