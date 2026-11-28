@@ -196,7 +196,7 @@ dialog .quiet {
   flex-wrap: wrap;
   padding: 16px 0;
 }
-.fleet-controls input,
+.fleet-controls input[type="search"],
 .fleet-controls select {
   min-width: 0;
   padding: 9px 10px;
@@ -207,8 +207,21 @@ dialog .quiet {
   border: 1px solid #64756f;
   background: #101c22;
 }
-.fleet-controls input {
-  flex: 1;
+.fleet-controls input[type="search"] {
+  flex: 1 1 160px;
+}
+.fleet-owned {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding-inline: 3px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fleet-owned input {
+  accent-color: #e5c18e;
+  margin: 0;
 }
 #fleet-count {
   font: 12px var(--mono);
@@ -242,6 +255,34 @@ dialog .quiet {
   color: #dbc19e;
   font-size: 12px;
   font-weight: 500;
+}
+.fleet-replay {
+  grid-column: 3;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  margin-top: 5px;
+  padding-inline: 11px;
+  color: #f4d3a6;
+  background: #2c302c;
+  border: 1px solid #927c60;
+  font-size: 12px;
+  font-weight: 650;
+}
+.fleet-replay::before {
+  content: "";
+  border-block: 4px solid transparent;
+  border-left: 6px solid currentColor;
+}
+.fleet-replay:hover {
+  background: #454137;
+}
+#fleet-empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
 }
 .fleet-photo {
   aspect-ratio: 16/9;
@@ -311,12 +352,18 @@ dialog .quiet {
     grid-row: span 2;
     align-self: center;
   }
-  #fleet-list strong {
+  #fleet-list strong,
+  .fleet-replay {
     grid-column: 2;
+  }
+  #fleet-list strong {
     font-size: 11px;
   }
-  #fleet-count {
+  .fleet-controls input[type="search"] {
     flex-basis: 100%;
+  }
+  #fleet-count {
+    margin-left: auto;
   }
   .banner-copy {
     padding-bottom: clamp(165px, 20vh, 200px);

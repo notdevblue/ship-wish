@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { launch, url, saveKey, trackErrors, installFixture, setRolls, waitPhase, operateCoupler } = require('./browser.cjs');
+const { launch, url, saveKey, trackErrors, installFixture, setRolls, waitPhase, openTestGallery, operateCoupler } = require('./browser.cjs');
 
 const choice = (page, id) => page.locator(`#gallery [data-ship="ship-${id}"]`);
 const gallery = page => page.locator('#gallery[open]');
@@ -108,7 +108,7 @@ async function paidReveal(page) {
 }
 
 async function perseusBreakup(page) {
-  await page.locator('#gallery-open').click();
+  await openTestGallery(page);
   await choice(page, 217).click();
   const trailer = await checkOriginal(page, 217, 'trailer');
   const duration = 415 / 30, titleAt = 310 / 30;
@@ -145,11 +145,12 @@ async function perseusBreakup(page) {
   await page.locator('#next').click();
   await gallery(page).waitFor();
   await page.locator('#gallery form button').click();
+  await page.waitForURL(url);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 }
 
 async function previewCancellation(page) {
-  await page.locator('#gallery-open').click();
+  await openTestGallery(page);
   // Hold the native decoder's completion for just the Polaris master, on either disk or HTTP.
   const bytes = fs.readFileSync(path.resolve(__dirname, '../assets/draw/ship-116-trailer.m4a'));
   await page.evaluate(({ length, fingerprint }) => {
@@ -183,9 +184,10 @@ async function previewCancellation(page) {
   await page.waitForFunction(() => filmAudit.sounds.every(s => s.ended));
 
   await page.locator('#gallery form button').click();
+  await page.waitForURL(url);
   await page.locator('#sound').click();
   await page.waitForFunction(() => !ShipDraw.get().sound);
-  await page.locator('#gallery-open').click();
+  await openTestGallery(page);
   const count = await page.evaluate(() => filmAudit.sounds.length);
   await choice(page, 195).click();
   await page.locator('#filmstage .identified').waitFor();

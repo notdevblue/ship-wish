@@ -126,7 +126,8 @@
       error: failed ? "save" : null,
       preview: !!preview,
       previewGuaranteed: state.banner !== WishRules.standardBanner && previewGuaranteed,
-      galleryId: preview?.galleryId || null,
+      galleryId: preview?.replayOrigin ? preview.drops[0] : null,
+      replayOrigin: preview?.replayOrigin || null,
     };
   }
   function paint() {
@@ -262,11 +263,23 @@
     const tiers = drops.map((id) => items[id].tier);
     return { count, drops, copies, tiers, banner: state.banner, index: 0, phase, ready: false };
   }
-  function beginPreview(id, galleryId = null) {
+  function beginPreview(id, replayOrigin = null) {
+    const owned = state.owned[id] || 0;
+    const copies = replayOrigin === "fleet" ? owned : owned + 1;
     previewNumber++;
-    preview = { ...receipt(1, [id], [(state.owned[id] || 0) + 1], "reveal"), galleryId };
+    preview = { ...receipt(1, [id], [copies], "reveal"), replayOrigin };
     paint();
     return true;
+  }
+
+  function replayShip(id, origin) {
+    const ship = typeof id === "number" ? "ship-" + id : id;
+    return edit(() => {
+      if (state.pending || preview || failed || typeof ship !== "string" ||
+          items[ship]?.kind !== "ship" || items[ship].tier !== 5) return false;
+      if (origin === "fleet" && !state.owned[ship]) return false;
+      return beginPreview(ship, origin);
+    });
   }
 
   sync();
@@ -318,15 +331,13 @@
       });
     },
     previewShip(id) {
-      const ship = typeof id === "number" ? "ship-" + id : id;
-      return edit(() => {
-        if (state.pending || preview || failed || typeof ship !== "string" ||
-            items[ship]?.kind !== "ship" || items[ship].tier !== 5) return false;
-        return beginPreview(ship, ship);
-      });
+      return replayShip(id, "gallery");
+    },
+    playOwned(id) {
+      return replayShip(id, "fleet");
     },
     closeGallery() {
-      return advance((p) => p.galleryId ? null : undefined);
+      return advance((p) => p.replayOrigin ? null : undefined);
     },
     settle(expected) {
       if (typeof expected !== "string") return false;

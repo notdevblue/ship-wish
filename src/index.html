@@ -51,7 +51,6 @@
           <button type="button" id="fleet-open">함선 도감</button>
           <button type="button" id="rates">상세 확률</button>
           <button type="button" id="history">뽑기 기록</button>
-          <button type="button" id="gallery-open">5성 상영관</button>
         </nav>
         <div class="banner-copy">
           <div class="banner-controls">
@@ -285,13 +284,22 @@
       </div>
       <div class="fleet-controls">
         <input id="fleet-filter" type="search" placeholder="이름·제조사 검색" aria-label="함선 검색" />
+        <select id="fleet-tier" aria-label="성급">
+          <option value="">모든 성급</option>
+          <option value="5">5성</option>
+          <option value="4">4성</option>
+          <option value="3">3성</option>
+          <option value="0">미분류</option>
+        </select>
         <select id="fleet-status" aria-label="개발 상태">
           <option value="">모든 상태</option>
           <option value="flight-ready">플라이트 레디</option>
           <option value="in-concept">컨셉</option>
         </select>
+        <label class="fleet-owned"><input id="fleet-owned" type="checkbox" /> 보유만</label>
         <span id="fleet-count" aria-live="polite"></span>
       </div>
+      <p id="fleet-empty" hidden>조건에 맞는 항목이 없습니다.</p>
       <ul id="fleet-list"></ul>
     </dialog>
     <!-- RUNTIME -->

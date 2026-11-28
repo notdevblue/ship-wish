@@ -389,6 +389,7 @@ test('each gallery ship is exact, freely replayable and independent of both paid
   rolls([.99, 0]);
   assert.equal(api.preview(), true);
   assert.equal(api.get().previewGuaranteed, true);
+  assert.equal(api.get().replayOrigin, null);
   assert.equal(api.closeGallery(), false);
   assert.equal(api.settle(api.get().token), true);
   assert.equal(api.skip(), true);
@@ -403,11 +404,13 @@ test('each gallery ship is exact, freely replayable and independent of both paid
     assert.equal(state.phase, 'reveal');
     assert.equal(state.current, id);
     assert.equal(state.galleryId, id);
+    assert.equal(state.replayOrigin, 'gallery');
     assert.equal(state.previewGuaranteed, true);
     assert.equal(api.pull(1), false);
     assert.equal(api.closeGallery(), true);
     assert.equal(api.settle(state.token), false);
     assert.equal(api.get().galleryId, null);
+    assert.equal(api.get().replayOrigin, null);
   }
   assert.equal(store.getItem(key), saved);
   assert.equal(api.select('standard'), true);
@@ -431,6 +434,37 @@ test('each gallery ship is exact, freely replayable and independent of both paid
   assert.equal(api.get().previewGuaranteed, true);
   assert.equal(api.preview(), true);
   assert.equal(api.get().current, 'ship-63');
+});
+
+test('fleet replays use earned five-star copies from saved ownership or legacy history', () => {
+  const store = memory();
+  const saved = JSON.stringify({ serial: 7, balance: 19, pity: 65, guaranteed: true, standardPity: 38,
+    history: ['ship-28'], owned: { 'ship-217': 3, 'ship-141': 1, rifle: 1 } });
+  store.setItem(key, saved);
+  const { api, rolls } = tab(store);
+  for (const id of ['ship-27', 'ship-141', 'rifle', 'missing', null])
+    assert.equal(api.playOwned(id), false);
+  for (const [input, id, copies] of [[217, 'ship-217', 3], ['ship-28', 'ship-28', 1]]) {
+    assert.equal(api.playOwned(input), true);
+    const replay = api.get();
+    assert.equal(replay.replayOrigin, 'fleet');
+    assert.equal(replay.galleryId, replay.current);
+    assert.equal(replay.current, id);
+    assert.deepEqual([...replay.copies], [copies]);
+    assert.equal(api.pull(1), false);
+    assert.equal(api.previewShip(27), false);
+    assert.equal(api.playOwned(217), false);
+    assert.equal(api.skip(), false);
+    assert.equal(api.settle(replay.token), true);
+    assert.equal(api.closeGallery(), true);
+    assert.equal(api.get().replayOrigin, null);
+    assert.equal(store.getItem(key), saved);
+  }
+  rolls([]);
+  assert.equal(api.pull(1), true);
+  const paid = store.getItem(key);
+  assert.equal(api.playOwned(217), false);
+  assert.equal(store.getItem(key), paid);
 });
 
 test('queued tabs serialize the same banner input and reject stale paid/preview callbacks', async () => {

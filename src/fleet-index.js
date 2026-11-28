@@ -4,6 +4,7 @@ const FleetIndex = (() => {
   const kind = { gear: "FPS 장비", ground: "지상차량", ship: "함선" };
   const stages = { "flight-ready": "플라이트 레디", "in-concept": "컨셉" };
   const catalogRows = new Map();
+  let replayScrollTop = 0;
   const photos = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
@@ -45,47 +46,87 @@ const FleetIndex = (() => {
     }
     return frame;
   }
+  function catalogRow(item, id, owned) {
+    let li = catalogRows.get(id);
+    if (!li) {
+      li = document.createElement("li");
+      li.dataset.status = item.status;
+      const body = document.createElement("div");
+      const name = document.createElement("a");
+      if (/^[a-z0-9-]+$/.test(item.slug)) {
+        name.href = "https://api.star-citizen.wiki/api/shipmatrix/vehicles/" + item.slug;
+        name.target = "_blank";
+        name.rel = "noopener noreferrer";
+      }
+      name.textContent = item.name;
+      const detail = document.createElement("small");
+      detail.textContent = [
+        item.maker,
+        item.role,
+        item.limited && "한정 픽업 전용",
+        item.kind === "equipment" && "추첨 제외",
+      ].filter(Boolean).join(" · ");
+      const meta = document.createElement("strong");
+      meta.textContent = grade(item.tier) + " · " + description(item);
+      body.append(name, detail);
+      li.append(thumbnail(item), body, meta);
+      catalogRows.set(id, li);
+    }
+    if (item.tier === 5 && item.kind === "ship") {
+      const replay = li.querySelector("button");
+      if (owned && !replay) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fleet-replay";
+        button.dataset.replayShip = id;
+        button.textContent = "연출 다시보기";
+        button.setAttribute("aria-label", item.name + " 연출 다시보기");
+        button.onclick = () => {
+          replayScrollTop = byId("fleet-dialog").scrollTop;
+        };
+        li.append(button);
+      } else if (!owned) replay?.remove();
+    }
+    return li;
+  }
   function list() {
-    const { items } = ShipDraw.get();
+    const { items, owned } = ShipDraw.get();
+    const container = byId("fleet-list");
+    const focused = document.activeElement;
+    const focusedRow = focused?.closest("#fleet-list li");
     const status = byId("fleet-status").value;
+    const tier = byId("fleet-tier").value;
+    const onlyOwned = byId("fleet-owned").checked;
     const query = byId("fleet-filter").value.trim().toLowerCase();
-    const rows = WishAssets.fleet.rows.filter(
-      (row) =>
-        (!status || row.status === status) &&
-        [row.name, row.maker, row.role].join(" ").toLowerCase().includes(query),
-    );
+    const rows = [];
+    for (const row of WishAssets.fleet.rows) {
+      const id = "ship-" + row.id;
+      const item = items[id];
+      if (
+        (status && item.status !== status) ||
+        (tier && String(item.tier) !== tier) ||
+        (onlyOwned && !owned[id]) ||
+        (query && ![item.name, item.maker, item.role].join(" ").toLowerCase().includes(query))
+      ) continue;
+      rows.push(catalogRow(item, id, owned[id]));
+    }
     byId("fleet-count").textContent = rows.length + " / " + WishAssets.fleet.rows.length;
-    byId("fleet-list").replaceChildren(
-      ...rows.map((row) => {
-        if (catalogRows.has(row.id)) return catalogRows.get(row.id);
-        const item = items["ship-" + row.id];
-        const li = document.createElement("li");
-        li.dataset.status = item.status;
-        const body = document.createElement("div");
-        const name = document.createElement("a");
-        if (/^[a-z0-9-]+$/.test(row.slug)) {
-          name.href = "https://api.star-citizen.wiki/api/shipmatrix/vehicles/" + row.slug;
-          name.target = "_blank";
-          name.rel = "noopener noreferrer";
-        }
-        name.textContent = row.name;
-        const detail = document.createElement("small");
-        detail.textContent = [
-          row.maker,
-          row.role,
-          item.limited && "한정 픽업 전용",
-          row.kind === "equipment" && "추첨 제외",
-        ]
-          .filter(Boolean)
-          .join(" · ");
-        const meta = document.createElement("strong");
-        meta.textContent = grade(item.tier) + " · " + description(item);
-        body.append(name, detail);
-        li.append(thumbnail(item), body, meta);
-        catalogRows.set(row.id, li);
-        return li;
-      }),
-    );
+    byId("fleet-empty").hidden = rows.length !== 0;
+    if (rows.length !== container.children.length || rows.some((row, i) => container.children[i] !== row))
+      container.replaceChildren(...rows);
+    if (focusedRow && document.activeElement !== focused) {
+      const fallback = focusedRow.isConnected ? focusedRow.querySelector("a") : byId("fleet-owned");
+      (focused.isConnected ? focused : fallback).focus({ preventScroll: true });
+    }
+  }
+  function open(previousShipId) {
+    const dialog = byId("fleet-dialog");
+    list();
+    if (!dialog.open) dialog.showModal();
+    if (previousShipId) {
+      dialog.scrollTop = replayScrollTop;
+      catalogRows.get(previousShipId)?.querySelector("button")?.focus({ preventScroll: true });
+    }
   }
   function info(history) {
     byId("info-title").textContent = history ? "뽑기 기록" : "상세 확률";
@@ -141,14 +182,13 @@ const FleetIndex = (() => {
   byId("ordinary-five-odds").textContent = 100 - WishRules.pickupRate + "%";
   byId("snapshot").textContent = WishAssets.fleet.date;
   document.querySelector(".banner-credit .community-logo").src = WishAssets.community;
-  byId("fleet-open").onclick = () => {
-    list();
-    byId("fleet-dialog").showModal();
-  };
+  byId("fleet-open").onclick = () => open();
   byId("fleet-filter").oninput = list;
   byId("fleet-status").onchange = list;
+  byId("fleet-tier").onchange = list;
+  byId("fleet-owned").onchange = list;
   byId("fleet-close").onclick = () => byId("fleet-dialog").close();
   byId("rates").onclick = () => info(false);
   byId("history").onclick = () => info(true);
-  return { kind, description };
+  return { kind, description, list, open };
 })();

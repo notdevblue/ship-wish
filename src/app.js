@@ -243,6 +243,7 @@
     $("one").disabled = s.wallet.balance < 1;
     $("ten").disabled = s.wallet.balance < 10;
     $("refill").disabled = s.wallet.balance >= WishRules.maxTickets;
+    if ($("fleet-dialog").open) FleetIndex.list();
   }
   function drawSealFrame(seconds) {
     sealTime = seconds;
@@ -475,11 +476,13 @@
       el(
         "span",
         "ownership",
-        s.preview
-          ? "연출 체험"
-          : s.copies[s.index] === 1
-            ? "신규 획득"
-            : "보유 " + s.copies[s.index] + "개",
+        s.replayOrigin === "fleet"
+          ? "보유 " + s.copies[s.index] + "척"
+          : s.preview
+            ? "연출 체험"
+            : s.copies[s.index] === 1
+              ? "신규 획득"
+              : "보유 " + s.copies[s.index] + "개",
       ),
     );
     if (rare && !s.standard && !s.galleryId && id !== s.banner) {
@@ -627,8 +630,9 @@
         complete(true);
         return;
       }
-      if (s.galleryId && $("gallery-cut").checked) {
-        if (reduced.matches) {
+      if (s.replayOrigin === "fleet" || (s.replayOrigin === "gallery" && $("gallery-cut").checked)) {
+        // A fleet replay is an explicit request to play this film, even with reduced UI motion.
+        if (reduced.matches && s.replayOrigin !== "fleet") {
           orchestra.scene("reveal");
           contactState = "named";
           complete(true);
@@ -967,7 +971,7 @@
     complete();
   }
   portraitScreen.addEventListener("change", () => {
-    if (!card || state.phase !== "reveal" || reduced.matches) return;
+    if (!card || state.phase !== "reveal" || (reduced.matches && state.replayOrigin !== "fleet")) return;
     if (card.subject) frameContact(card);
     else if (card.holdStarted !== undefined) playHold(card);
     else if (card.wide && card.widePortrait !== portrait()) {
@@ -1105,7 +1109,9 @@
     $("skip").disabled = !s.canSkip;
     if (s.phase === "reveal") {
       $("next").disabled = !s.canSkip;
-      $("next-label").textContent = s.galleryId && s.ready ? "상영관으로" : s.ready
+      const returnLabel = s.replayOrigin === "fleet" ? "도감으로" : "상영관으로";
+      $("gallery-back").textContent = returnLabel;
+      $("next-label").textContent = s.galleryId && s.ready ? returnLabel : s.ready
         ? s.index === s.drops.length - 1
           ? "결과 등록"
           : "다음 보상"
@@ -1138,8 +1144,8 @@
     if (s.phase === "banner") {
       if (prev) hush();
       banner(s);
-      if (prev?.galleryId) openGallery(prev.galleryId);
-      else if (!prev && location.hash === "#gallery") openGallery();
+      if (location.hash === "#gallery") syncGalleryRoute(prev?.galleryId);
+      else if (prev?.replayOrigin === "fleet") FleetIndex.open(prev.galleryId);
       else if (prev?.phase === "result")
         $(
           prev.preview
@@ -1176,6 +1182,11 @@
   $("pick").onchange = (e) => api().select(e.target.value);
   $("limited-tab").onclick = () => api().select(state.pickupBanner);
   $("standard-tab").onclick = () => api().select(WishRules.standardBanner);
+  function replayShip(id, play) {
+    orchestra.activate();
+    orchestra.prepareTrailer(id);
+    return play(id);
+  }
   function renderGallery() {
     const filter = $("gallery-pool").value;
     const ships = [...state.ordinaryFive, ...state.banners]
@@ -1190,23 +1201,41 @@
       img.loading = "lazy";
       img.src = it.artUrl || media.heroes[id].poster;
       button.append(img, el("small", "", it.limited ? "한정 5성" : "일반 5성"), el("strong", "", it.name));
-      button.onclick = () => {
-        orchestra.activate();
-        orchestra.prepareTrailer(id);
-        api().previewShip(id);
-      };
+      button.onclick = () => replayShip(id, api().previewShip);
       return button;
     }));
   }
-  function openGallery(previous) {
+  function syncGalleryRoute(previous) {
     const dialog = $("gallery");
+    if (location.hash !== "#gallery") {
+      if (dialog.open) dialog.close();
+      if (state?.replayOrigin === "gallery") api().closeGallery();
+      return;
+    }
+    if (state?.phase !== "banner") return;
+    for (const other of document.querySelectorAll("dialog[open]")) {
+      if (other !== dialog) other.close();
+    }
     if (!$("gallery-ships").childElementCount) renderGallery();
     if (!dialog.open) dialog.showModal();
     if (previous) dialog.querySelector('[data-ship="' + previous + '"]')?.focus({preventScroll:true});
   }
+  window.addEventListener("hashchange", () => syncGalleryRoute());
+  function dismissGallery(event) {
+    event.preventDefault();
+    const url = new URL(location.href);
+    url.hash = "";
+    history.replaceState(history.state, "", url);
+    $("gallery").close();
+  }
+  $("gallery").querySelector("form").addEventListener("submit", dismissGallery);
+  $("gallery").addEventListener("cancel", dismissGallery);
   $("gallery-pool").onchange = renderGallery;
-  $("gallery-open").onclick = () => openGallery();
   $("gallery-back").onclick = () => api().closeGallery();
+  $("fleet-list").onclick = (event) => {
+    const button = event.target.closest("button[data-replay-ship]");
+    if (button) replayShip(button.dataset.replayShip, api().playOwned);
+  };
   function begin(count) {
     orchestra.activate();
     return count ? api().pull(count) : api().preview();

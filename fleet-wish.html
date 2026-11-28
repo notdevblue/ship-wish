@@ -2026,7 +2026,7 @@ dialog .quiet {
   flex-wrap: wrap;
   padding: 16px 0;
 }
-.fleet-controls input,
+.fleet-controls input[type="search"],
 .fleet-controls select {
   min-width: 0;
   padding: 9px 10px;
@@ -2037,8 +2037,21 @@ dialog .quiet {
   border: 1px solid #64756f;
   background: #101c22;
 }
-.fleet-controls input {
-  flex: 1;
+.fleet-controls input[type="search"] {
+  flex: 1 1 160px;
+}
+.fleet-owned {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding-inline: 3px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fleet-owned input {
+  accent-color: #e5c18e;
+  margin: 0;
 }
 #fleet-count {
   font: 12px var(--mono);
@@ -2072,6 +2085,34 @@ dialog .quiet {
   color: #dbc19e;
   font-size: 12px;
   font-weight: 500;
+}
+.fleet-replay {
+  grid-column: 3;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  margin-top: 5px;
+  padding-inline: 11px;
+  color: #f4d3a6;
+  background: #2c302c;
+  border: 1px solid #927c60;
+  font-size: 12px;
+  font-weight: 650;
+}
+.fleet-replay::before {
+  content: "";
+  border-block: 4px solid transparent;
+  border-left: 6px solid currentColor;
+}
+.fleet-replay:hover {
+  background: #454137;
+}
+#fleet-empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
 }
 .fleet-photo {
   aspect-ratio: 16/9;
@@ -2141,12 +2182,18 @@ dialog .quiet {
     grid-row: span 2;
     align-self: center;
   }
-  #fleet-list strong {
+  #fleet-list strong,
+  .fleet-replay {
     grid-column: 2;
+  }
+  #fleet-list strong {
     font-size: 11px;
   }
-  #fleet-count {
+  .fleet-controls input[type="search"] {
     flex-basis: 100%;
+  }
+  #fleet-count {
+    margin-left: auto;
   }
   .banner-copy {
     padding-bottom: clamp(165px, 20vh, 200px);
@@ -2308,7 +2355,6 @@ dialog .quiet {
           <button type="button" id="fleet-open">함선 도감</button>
           <button type="button" id="rates">상세 확률</button>
           <button type="button" id="history">뽑기 기록</button>
-          <button type="button" id="gallery-open">5성 상영관</button>
         </nav>
         <div class="banner-copy">
           <div class="banner-controls">
@@ -2542,13 +2588,22 @@ dialog .quiet {
       </div>
       <div class="fleet-controls">
         <input id="fleet-filter" type="search" placeholder="이름·제조사 검색" aria-label="함선 검색" />
+        <select id="fleet-tier" aria-label="성급">
+          <option value="">모든 성급</option>
+          <option value="5">5성</option>
+          <option value="4">4성</option>
+          <option value="3">3성</option>
+          <option value="0">미분류</option>
+        </select>
         <select id="fleet-status" aria-label="개발 상태">
           <option value="">모든 상태</option>
           <option value="flight-ready">플라이트 레디</option>
           <option value="in-concept">컨셉</option>
         </select>
+        <label class="fleet-owned"><input id="fleet-owned" type="checkbox" /> 보유만</label>
         <span id="fleet-count" aria-live="polite"></span>
       </div>
+      <p id="fleet-empty" hidden>조건에 맞는 항목이 없습니다.</p>
       <ul id="fleet-list"></ul>
     </dialog>
     <script>
@@ -3904,6 +3959,7 @@ const FleetIndex = (() => {
   const kind = { gear: "FPS 장비", ground: "지상차량", ship: "함선" };
   const stages = { "flight-ready": "플라이트 레디", "in-concept": "컨셉" };
   const catalogRows = new Map();
+  let replayScrollTop = 0;
   const photos = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
@@ -3945,47 +4001,87 @@ const FleetIndex = (() => {
     }
     return frame;
   }
+  function catalogRow(item, id, owned) {
+    let li = catalogRows.get(id);
+    if (!li) {
+      li = document.createElement("li");
+      li.dataset.status = item.status;
+      const body = document.createElement("div");
+      const name = document.createElement("a");
+      if (/^[a-z0-9-]+$/.test(item.slug)) {
+        name.href = "https://api.star-citizen.wiki/api/shipmatrix/vehicles/" + item.slug;
+        name.target = "_blank";
+        name.rel = "noopener noreferrer";
+      }
+      name.textContent = item.name;
+      const detail = document.createElement("small");
+      detail.textContent = [
+        item.maker,
+        item.role,
+        item.limited && "한정 픽업 전용",
+        item.kind === "equipment" && "추첨 제외",
+      ].filter(Boolean).join(" · ");
+      const meta = document.createElement("strong");
+      meta.textContent = grade(item.tier) + " · " + description(item);
+      body.append(name, detail);
+      li.append(thumbnail(item), body, meta);
+      catalogRows.set(id, li);
+    }
+    if (item.tier === 5 && item.kind === "ship") {
+      const replay = li.querySelector("button");
+      if (owned && !replay) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fleet-replay";
+        button.dataset.replayShip = id;
+        button.textContent = "연출 다시보기";
+        button.setAttribute("aria-label", item.name + " 연출 다시보기");
+        button.onclick = () => {
+          replayScrollTop = byId("fleet-dialog").scrollTop;
+        };
+        li.append(button);
+      } else if (!owned) replay?.remove();
+    }
+    return li;
+  }
   function list() {
-    const { items } = ShipDraw.get();
+    const { items, owned } = ShipDraw.get();
+    const container = byId("fleet-list");
+    const focused = document.activeElement;
+    const focusedRow = focused?.closest("#fleet-list li");
     const status = byId("fleet-status").value;
+    const tier = byId("fleet-tier").value;
+    const onlyOwned = byId("fleet-owned").checked;
     const query = byId("fleet-filter").value.trim().toLowerCase();
-    const rows = WishAssets.fleet.rows.filter(
-      (row) =>
-        (!status || row.status === status) &&
-        [row.name, row.maker, row.role].join(" ").toLowerCase().includes(query),
-    );
+    const rows = [];
+    for (const row of WishAssets.fleet.rows) {
+      const id = "ship-" + row.id;
+      const item = items[id];
+      if (
+        (status && item.status !== status) ||
+        (tier && String(item.tier) !== tier) ||
+        (onlyOwned && !owned[id]) ||
+        (query && ![item.name, item.maker, item.role].join(" ").toLowerCase().includes(query))
+      ) continue;
+      rows.push(catalogRow(item, id, owned[id]));
+    }
     byId("fleet-count").textContent = rows.length + " / " + WishAssets.fleet.rows.length;
-    byId("fleet-list").replaceChildren(
-      ...rows.map((row) => {
-        if (catalogRows.has(row.id)) return catalogRows.get(row.id);
-        const item = items["ship-" + row.id];
-        const li = document.createElement("li");
-        li.dataset.status = item.status;
-        const body = document.createElement("div");
-        const name = document.createElement("a");
-        if (/^[a-z0-9-]+$/.test(row.slug)) {
-          name.href = "https://api.star-citizen.wiki/api/shipmatrix/vehicles/" + row.slug;
-          name.target = "_blank";
-          name.rel = "noopener noreferrer";
-        }
-        name.textContent = row.name;
-        const detail = document.createElement("small");
-        detail.textContent = [
-          row.maker,
-          row.role,
-          item.limited && "한정 픽업 전용",
-          row.kind === "equipment" && "추첨 제외",
-        ]
-          .filter(Boolean)
-          .join(" · ");
-        const meta = document.createElement("strong");
-        meta.textContent = grade(item.tier) + " · " + description(item);
-        body.append(name, detail);
-        li.append(thumbnail(item), body, meta);
-        catalogRows.set(row.id, li);
-        return li;
-      }),
-    );
+    byId("fleet-empty").hidden = rows.length !== 0;
+    if (rows.length !== container.children.length || rows.some((row, i) => container.children[i] !== row))
+      container.replaceChildren(...rows);
+    if (focusedRow && document.activeElement !== focused) {
+      const fallback = focusedRow.isConnected ? focusedRow.querySelector("a") : byId("fleet-owned");
+      (focused.isConnected ? focused : fallback).focus({ preventScroll: true });
+    }
+  }
+  function open(previousShipId) {
+    const dialog = byId("fleet-dialog");
+    list();
+    if (!dialog.open) dialog.showModal();
+    if (previousShipId) {
+      dialog.scrollTop = replayScrollTop;
+      catalogRows.get(previousShipId)?.querySelector("button")?.focus({ preventScroll: true });
+    }
   }
   function info(history) {
     byId("info-title").textContent = history ? "뽑기 기록" : "상세 확률";
@@ -4041,16 +4137,15 @@ const FleetIndex = (() => {
   byId("ordinary-five-odds").textContent = 100 - WishRules.pickupRate + "%";
   byId("snapshot").textContent = WishAssets.fleet.date;
   document.querySelector(".banner-credit .community-logo").src = WishAssets.community;
-  byId("fleet-open").onclick = () => {
-    list();
-    byId("fleet-dialog").showModal();
-  };
+  byId("fleet-open").onclick = () => open();
   byId("fleet-filter").oninput = list;
   byId("fleet-status").onchange = list;
+  byId("fleet-tier").onchange = list;
+  byId("fleet-owned").onchange = list;
   byId("fleet-close").onclick = () => byId("fleet-dialog").close();
   byId("rates").onclick = () => info(false);
   byId("history").onclick = () => info(true);
-  return { kind, description };
+  return { kind, description, list, open };
 })();
 
 (() => {
@@ -4298,6 +4393,7 @@ const FleetIndex = (() => {
     $("one").disabled = s.wallet.balance < 1;
     $("ten").disabled = s.wallet.balance < 10;
     $("refill").disabled = s.wallet.balance >= WishRules.maxTickets;
+    if ($("fleet-dialog").open) FleetIndex.list();
   }
   function drawSealFrame(seconds) {
     sealTime = seconds;
@@ -4530,11 +4626,13 @@ const FleetIndex = (() => {
       el(
         "span",
         "ownership",
-        s.preview
-          ? "연출 체험"
-          : s.copies[s.index] === 1
-            ? "신규 획득"
-            : "보유 " + s.copies[s.index] + "개",
+        s.replayOrigin === "fleet"
+          ? "보유 " + s.copies[s.index] + "척"
+          : s.preview
+            ? "연출 체험"
+            : s.copies[s.index] === 1
+              ? "신규 획득"
+              : "보유 " + s.copies[s.index] + "개",
       ),
     );
     if (rare && !s.standard && !s.galleryId && id !== s.banner) {
@@ -4682,8 +4780,9 @@ const FleetIndex = (() => {
         complete(true);
         return;
       }
-      if (s.galleryId && $("gallery-cut").checked) {
-        if (reduced.matches) {
+      if (s.replayOrigin === "fleet" || (s.replayOrigin === "gallery" && $("gallery-cut").checked)) {
+        // A fleet replay is an explicit request to play this film, even with reduced UI motion.
+        if (reduced.matches && s.replayOrigin !== "fleet") {
           orchestra.scene("reveal");
           contactState = "named";
           complete(true);
@@ -5022,7 +5121,7 @@ const FleetIndex = (() => {
     complete();
   }
   portraitScreen.addEventListener("change", () => {
-    if (!card || state.phase !== "reveal" || reduced.matches) return;
+    if (!card || state.phase !== "reveal" || (reduced.matches && state.replayOrigin !== "fleet")) return;
     if (card.subject) frameContact(card);
     else if (card.holdStarted !== undefined) playHold(card);
     else if (card.wide && card.widePortrait !== portrait()) {
@@ -5160,7 +5259,9 @@ const FleetIndex = (() => {
     $("skip").disabled = !s.canSkip;
     if (s.phase === "reveal") {
       $("next").disabled = !s.canSkip;
-      $("next-label").textContent = s.galleryId && s.ready ? "상영관으로" : s.ready
+      const returnLabel = s.replayOrigin === "fleet" ? "도감으로" : "상영관으로";
+      $("gallery-back").textContent = returnLabel;
+      $("next-label").textContent = s.galleryId && s.ready ? returnLabel : s.ready
         ? s.index === s.drops.length - 1
           ? "결과 등록"
           : "다음 보상"
@@ -5193,8 +5294,8 @@ const FleetIndex = (() => {
     if (s.phase === "banner") {
       if (prev) hush();
       banner(s);
-      if (prev?.galleryId) openGallery(prev.galleryId);
-      else if (!prev && location.hash === "#gallery") openGallery();
+      if (location.hash === "#gallery") syncGalleryRoute(prev?.galleryId);
+      else if (prev?.replayOrigin === "fleet") FleetIndex.open(prev.galleryId);
       else if (prev?.phase === "result")
         $(
           prev.preview
@@ -5231,6 +5332,11 @@ const FleetIndex = (() => {
   $("pick").onchange = (e) => api().select(e.target.value);
   $("limited-tab").onclick = () => api().select(state.pickupBanner);
   $("standard-tab").onclick = () => api().select(WishRules.standardBanner);
+  function replayShip(id, play) {
+    orchestra.activate();
+    orchestra.prepareTrailer(id);
+    return play(id);
+  }
   function renderGallery() {
     const filter = $("gallery-pool").value;
     const ships = [...state.ordinaryFive, ...state.banners]
@@ -5245,23 +5351,41 @@ const FleetIndex = (() => {
       img.loading = "lazy";
       img.src = it.artUrl || media.heroes[id].poster;
       button.append(img, el("small", "", it.limited ? "한정 5성" : "일반 5성"), el("strong", "", it.name));
-      button.onclick = () => {
-        orchestra.activate();
-        orchestra.prepareTrailer(id);
-        api().previewShip(id);
-      };
+      button.onclick = () => replayShip(id, api().previewShip);
       return button;
     }));
   }
-  function openGallery(previous) {
+  function syncGalleryRoute(previous) {
     const dialog = $("gallery");
+    if (location.hash !== "#gallery") {
+      if (dialog.open) dialog.close();
+      if (state?.replayOrigin === "gallery") api().closeGallery();
+      return;
+    }
+    if (state?.phase !== "banner") return;
+    for (const other of document.querySelectorAll("dialog[open]")) {
+      if (other !== dialog) other.close();
+    }
     if (!$("gallery-ships").childElementCount) renderGallery();
     if (!dialog.open) dialog.showModal();
     if (previous) dialog.querySelector('[data-ship="' + previous + '"]')?.focus({preventScroll:true});
   }
+  window.addEventListener("hashchange", () => syncGalleryRoute());
+  function dismissGallery(event) {
+    event.preventDefault();
+    const url = new URL(location.href);
+    url.hash = "";
+    history.replaceState(history.state, "", url);
+    $("gallery").close();
+  }
+  $("gallery").querySelector("form").addEventListener("submit", dismissGallery);
+  $("gallery").addEventListener("cancel", dismissGallery);
   $("gallery-pool").onchange = renderGallery;
-  $("gallery-open").onclick = () => openGallery();
   $("gallery-back").onclick = () => api().closeGallery();
+  $("fleet-list").onclick = (event) => {
+    const button = event.target.closest("button[data-replay-ship]");
+    if (button) replayShip(button.dataset.replayShip, api().playOwned);
+  };
   function begin(count) {
     orchestra.activate();
     return count ? api().pull(count) : api().preview();
@@ -5484,7 +5608,8 @@ const FleetIndex = (() => {
       error: failed ? "save" : null,
       preview: !!preview,
       previewGuaranteed: state.banner !== WishRules.standardBanner && previewGuaranteed,
-      galleryId: preview?.galleryId || null,
+      galleryId: preview?.replayOrigin ? preview.drops[0] : null,
+      replayOrigin: preview?.replayOrigin || null,
     };
   }
   function paint() {
@@ -5620,11 +5745,23 @@ const FleetIndex = (() => {
     const tiers = drops.map((id) => items[id].tier);
     return { count, drops, copies, tiers, banner: state.banner, index: 0, phase, ready: false };
   }
-  function beginPreview(id, galleryId = null) {
+  function beginPreview(id, replayOrigin = null) {
+    const owned = state.owned[id] || 0;
+    const copies = replayOrigin === "fleet" ? owned : owned + 1;
     previewNumber++;
-    preview = { ...receipt(1, [id], [(state.owned[id] || 0) + 1], "reveal"), galleryId };
+    preview = { ...receipt(1, [id], [copies], "reveal"), replayOrigin };
     paint();
     return true;
+  }
+
+  function replayShip(id, origin) {
+    const ship = typeof id === "number" ? "ship-" + id : id;
+    return edit(() => {
+      if (state.pending || preview || failed || typeof ship !== "string" ||
+          items[ship]?.kind !== "ship" || items[ship].tier !== 5) return false;
+      if (origin === "fleet" && !state.owned[ship]) return false;
+      return beginPreview(ship, origin);
+    });
   }
 
   sync();
@@ -5676,15 +5813,13 @@ const FleetIndex = (() => {
       });
     },
     previewShip(id) {
-      const ship = typeof id === "number" ? "ship-" + id : id;
-      return edit(() => {
-        if (state.pending || preview || failed || typeof ship !== "string" ||
-            items[ship]?.kind !== "ship" || items[ship].tier !== 5) return false;
-        return beginPreview(ship, ship);
-      });
+      return replayShip(id, "gallery");
+    },
+    playOwned(id) {
+      return replayShip(id, "fleet");
     },
     closeGallery() {
-      return advance((p) => p.galleryId ? null : undefined);
+      return advance((p) => p.replayOrigin ? null : undefined);
     },
     settle(expected) {
       if (typeof expected !== "string") return false;

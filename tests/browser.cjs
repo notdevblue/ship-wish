@@ -55,6 +55,11 @@ function waitPhase(page, phase) {
   return page.waitForFunction(expected => window.ShipDraw?.get().phase === expected, phase);
 }
 
+async function openTestGallery(page) {
+  await page.goto(new URL('#gallery', url).href);
+  await page.locator('#gallery[open]').waitFor();
+}
+
 function wallet(page) {
   return page.evaluate(() => window.ShipDraw.get().wallet);
 }
@@ -196,6 +201,7 @@ async function run() {
     await page.locator('#fleet-filter').fill('Idris-P');
     assert.equal(await page.locator('#fleet-list li').count(), 1);
     assert.match(await page.locator('#fleet-list').innerText(), /1,900/);
+    assert.equal(await page.getByRole('button', { name: 'Idris-P 연출 다시보기' }).isVisible(), true);
     await page.locator('#fleet-close').click();
 
     await page.locator('#rates').click();
@@ -288,6 +294,6 @@ async function run() {
   } finally { await browser.close(); }
 }
 
-module.exports = { launch, url, saveKey, trackErrors, installFixture, waitPhase, wallet, screenshot, setRolls,
+module.exports = { launch, url, saveKey, trackErrors, installFixture, waitPhase, openTestGallery, wallet, screenshot, setRolls,
   waitForCoupler, operateCoupler };
 if (require.main === module) run().catch(error => { console.error(error); process.exitCode = 1; });
