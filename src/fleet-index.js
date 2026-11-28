@@ -24,7 +24,7 @@ const FleetIndex = (() => {
     maximumFractionDigits: 2,
   });
   function description(item) {
-    const price = item.price == null ? "가격 미확인" : dollars.format(item.price) + " MSRP";
+    const price = item.price == null ? "가격 미확인" : "기록 MSRP " + dollars.format(item.price);
     return [stages[item.status], price].filter(Boolean).join(" · ");
   }
   function thumbnail(item) {
@@ -132,7 +132,7 @@ const FleetIndex = (() => {
     byId("info-title").textContent = history ? "뽑기 기록" : "상세 확률";
     byId("log").hidden = !history;
     byId("odds").hidden = history;
-    const { wallet, items, banner, standard, ordinaryFive } = ShipDraw.get();
+    const { wallet, items, banner, pickupPools, standard, ordinaryFive } = ShipDraw.get();
     if (history) {
       byId("records").start = wallet.history.length;
       byId("empty").hidden = wallet.history.length > 0;
@@ -153,10 +153,13 @@ const FleetIndex = (() => {
           `상시 호출 ${WishRules.pityLimit}회 안에 5★가 보장돼요. 상시의 4★·5★ 보장 횟수는 한정과 별도로 쌓여요. ` +
           "무료 체험에서도 같은 일반 5★ 풀을 사용해요.";
       } else {
-        const pickup = items[banner].name;
-        byId("current-five-odds").textContent = wallet.guaranteed
-          ? `다음 5★는 ${pickup} 확정이에요.`
-          : `다음 5★는 ${pickup} ${WishRules.pickupRate}%, 일반 5★ ${100 - WishRules.pickupRate}%예요.`;
+        const pool = pickupPools[banner];
+        const featured = wallet.guaranteed ? 100 : WishRules.pickupRate;
+        const outcomes = pool.map(({ id, weight }) => items[id].name + " " + weight * featured / 100 + "%");
+        if (!wallet.guaranteed) outcomes.push("일반 5★ " + (100 - featured) + "%");
+        byId("current-five-odds").textContent = wallet.guaranteed && pool.length === 1
+          ? `다음 5★는 ${items[banner].name} 확정이에요.`
+          : `다음 5★는 ${outcomes.join(", ")}예요.`;
       }
       const list = byId("ordinary-five-list");
       if (!list.childElementCount) {

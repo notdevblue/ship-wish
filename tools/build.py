@@ -70,6 +70,7 @@ def build(write_banks=False):
         raise ValueError('Each commercial needs its ship-name cue in data/reveal-title-ms.json')
     assets = {'fleet': fleet, 'pickupIds': pickups, 'orbitIds': orbit_ids, 'commercials': commercials,
               'revealTitleMs': titles,
+              'audioTrimDb': json.loads((ROOT / 'data/audio-mix.json').read_text()),
               'trailerIds': trailer_ids, 'berthAudioIds': berth_audio_ids,
               'community': embed(ROOT / 'assets/community.webp', 'image/webp')}
     css += '\n' + '\n'.join((SRC / name).read_text() for name in ('theatre.css', 'panels.css'))

@@ -43,7 +43,7 @@
     contactState = "";
     receiver.close();
   }
-  const tools = ["sound", "skip", "next"].map((id) => {
+  const tools = ["sound-controls", "skip", "next"].map((id) => {
     const node = $(id),
       anchor = document.createComment(id + " home");
     node.before(anchor);
@@ -56,6 +56,25 @@
     return n;
   };
   const api = () => window.ShipDraw;
+  const volumeDialog = $("volume-dialog");
+  const volumeSliders = Object.keys(WishStorage.defaultVolumes).map((channel) => {
+    const input = $("volume-" + channel);
+    const output = volumeDialog.querySelector('output[for="' + input.id + '"]');
+    input.oninput = () => api().setVolume(channel, input.valueAsNumber);
+    return { channel, input, output };
+  });
+  function syncVolumes(volumes) {
+    orchestra.setVolumes(volumes);
+    for (const { channel, input, output } of volumeSliders) {
+      const value = volumes[channel];
+      const percent = value + "%";
+      if (input.valueAsNumber !== value) input.valueAsNumber = value;
+      if (input.getAttribute("aria-valuetext") !== percent) {
+        input.setAttribute("aria-valuetext", percent);
+        output.value = percent;
+      }
+    }
+  }
   const padded = (n) => String(n).padStart(2, "0");
   function sound(key) {
     if (state?.sound) orchestra.effect(key);
@@ -139,6 +158,7 @@
   function clean() {
     timers.forEach(clearTimeout);
     timers = [];
+    card?.stopCommercial?.();
     clearContact();
     motion.forEach((a) => a.cancel());
     motion = [];
@@ -191,7 +211,7 @@
     parent.append(im);
   }
   const status = (s, id) =>
-    (s.galleryId ? s.items[id].limited : id === s.banner)
+    (s.galleryId ? s.items[id].limited : s.pickupIds.includes(id))
       ? "한정 픽업 함선"
       : s.items[id].tier === 5
         ? "일반 5성 함선"
@@ -215,7 +235,8 @@
     $("stage").replaceChildren();
     if (!$("pick").options.length) {
       for (const id of s.banners) {
-        const o = new Option(s.items[id].name, id);
+        const name = s.pickupPools[id].map((entry) => s.items[entry.id].name).join(" / ");
+        const o = new Option(name, id);
         $("pick").add(o);
       }
     }
@@ -224,11 +245,16 @@
     $("standard-tab").setAttribute("aria-pressed", String(s.standard));
     $("limited-tab").setAttribute("aria-pressed", String(!s.standard));
     const it = s.items[s.standard ? "ship-62" : s.banner];
+    const pool = s.pickupPools[s.banner];
+    const paired = pool.length > 1;
     $("banner-image").src = it.artUrl;
-    $("banner-name").textContent = s.standard ? "상시 함선 호출" : it.name;
+    $("banner-name").textContent = s.standard ? "상시 함선 호출" : paired ? "Idris-P / M" : it.name;
     $("banner-maker").textContent = s.standard ? "PERMANENT FLEET" : it.maker;
-    $("banner-type").textContent = s.standard ? "일반 5성 함선 " + s.ordinaryFive.length + "척" : roles[s.banner];
-    $("banner-meta").textContent = s.standard ? "5성은 일반 함선 중 균등 추첨 · 상시 전용 천장" : FleetIndex.description(it);
+    $("banner-type").textContent = s.standard ? "일반 5성 함선 " + s.ordinaryFive.length + "척"
+      : paired ? "평화유지형 P · 군용 레일건형 M" : roles[s.banner];
+    $("banner-meta").textContent = s.standard ? "5성은 일반 함선 중 균등 추첨 · 상시 전용 천장"
+      : paired ? "픽업 적중 시 " + pool.map(({ id, weight }) => s.items[id].name + " " + weight + "%").join(" · ")
+      : FleetIndex.description(it);
     $("guarantee").textContent = s.wallet.guaranteed ? "다음 5성은 픽업 확정" : "5성 함선 확정까지";
     $("pity").textContent = WishRules.pityLimit - s.wallet.pity + "회";
     const untilFour = Math.min(
@@ -485,7 +511,7 @@
               : "보유 " + s.copies[s.index] + "개",
       ),
     );
-    if (rare && !s.standard && !s.galleryId && id !== s.banner) {
+    if (rare && !s.standard && !s.galleryId && !s.pickupIds.includes(id)) {
       detail.append(
         el("span", "pickup-outcome", s.preview ? "다음 체험은 픽업 확정" : "다음 5성 픽업 확정"),
       );
@@ -531,6 +557,8 @@
     }
     if (immediate || state.ready || reduced.matches) c.root.classList.add("ink-set");
     if (immediate) {
+      c.stopCommercial?.();
+      c.subject ??= c.berthPortrait;
       revealSubject(c);
       c.root.getAnimations({ subtree: true }).forEach((a) => {
         try {
@@ -716,7 +744,7 @@
 
   function showFilm(c, video) {
     if (c.activeFilm !== video) return;
-    for (const other of c.art.querySelectorAll("video, .wide-entry")) {
+    for (const other of c.art.querySelectorAll("video, .wide-entry, .blind-cover, .blind-backup")) {
       if (other === video) continue;
       if (other.tagName === "VIDEO") other.pause();
       other.remove();
@@ -752,18 +780,108 @@
 
   function playWide(c) {
     const video = c.wide;
-    if (!video.loop) prepareHold(c, c.widePortrait);
+    const resumeAt = Math.max(c.activeFilm?.currentTime || 0, c.commercialTime || 0);
+    c.stopCommercial?.();
     if (!c.activeFilm) {
       c.entrance.className = "wide-entry";
       c.art.append(c.entrance);
     }
     c.activeFilm = video;
     c.art.append(video);
-    const continueShot = () => {
-      if (c.activeFilm === video) playHold(c);
+    if (!video.loop) {
+      prepareHold(c, c.widePortrait);
+      playCommercial(c, video, resumeAt);
+    } else playOnClock(video, c.transmitStarted + media.contact.wideMs, () => showFilm(c, video), () => playHold(c));
+  }
+
+  // The official cut owns its clock. A slow decoder must show the opening and
+  // signature shot before the title, even when the prelude finished long ago.
+  function playCommercial(c, video, resumeAt) {
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    let presented = false, lastProgress = performance.now(), lastTime = -1, timeout;
+    const active = () => card === c && c.activeFilm === video && !events.signal.aborted;
+    const stop = () => {
+      events.abort();
+      clearTimeout(timeout);
+      video.pause();
+      orchestra.followTrailer(null);
+      c.stopCommercial = null;
     };
-    if (!video.loop) video.addEventListener("ended", continueShot, { once: true });
-    playOnClock(video, c.transmitStarted + media.contact.wideMs, () => showFilm(c, video), continueShot);
+    c.stopCommercial = stop;
+    const finish = () => {
+      if (!active()) return;
+      stop();
+      if (!video.ended || reduced.matches) {
+        c.subject = c.berthPortrait;
+        revealSubject(c);
+      }
+      playHold(c);
+      if (contactState === "transmit") nameContact();
+    };
+    // A stream that never decodes still leaves the player a usable award.
+    function checkStall() {
+      const remaining = 12000 - (performance.now() - lastProgress);
+      if (!document.hidden && remaining <= 0) finish();
+      else timeout = setTimeout(checkStall, document.hidden ? 12000 : Math.max(100, remaining));
+    }
+    timeout = setTimeout(checkStall, 12000);
+    const syncSound = () => {
+      if (presented && !video.paused && !video.seeking && video.readyState >= 3)
+        orchestra.followTrailer(video);
+    };
+    function showFrame(time) {
+      if (!active() || video.seeking) return;
+      if (time + 0.1 < resumeAt) {
+        // Some file servers expose no seek range. Catch up behind the previous frame.
+        if (video.seekable.length && resumeAt <= video.seekable.end(video.seekable.length - 1))
+          video.currentTime = resumeAt;
+        else video.playbackRate = 3;
+        return;
+      }
+      if (!presented) {
+        presented = true;
+        video.playbackRate = 1;
+        video.style.opacity = "1";
+        showFilm(c, video);
+        syncSound();
+      }
+      c.commercialTime = time;
+      if (contactState === "transmit" && time * 1000 >= c.titleMs) nameContact();
+    }
+    // Use presented timestamps for the title. Older engines expose native timeupdate.
+    if (video.requestVideoFrameCallback) {
+      const frame = (_now, metadata) => {
+        if (!active()) return;
+        showFrame(metadata.mediaTime);
+        if (contactState === "transmit" || !presented) video.requestVideoFrameCallback(frame);
+      };
+      video.requestVideoFrameCallback(frame);
+    }
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime !== lastTime) {
+        lastTime = video.currentTime;
+        lastProgress = performance.now();
+      }
+      if (!video.requestVideoFrameCallback) showFrame(video.currentTime);
+      syncSound();
+    }, options);
+    for (const event of ["waiting", "pause", "seeking"])
+      video.addEventListener(event, () => orchestra.followTrailer(null), options);
+    video.addEventListener("playing", syncSound, options);
+    video.addEventListener("ratechange", syncSound, options);
+    video.addEventListener("ended", finish, options);
+    video.addEventListener("error", finish, options);
+    const play = () => {
+      lastProgress = performance.now();
+      if (video.error) finish();
+      else video.play().catch(() => { if (!document.hidden) finish(); });
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) video.pause();
+      else play();
+    }, options);
+    if (!document.hidden) play();
   }
 
   function frameContact(c) {
@@ -796,7 +914,7 @@
     const take = c.approach;
     c.art.append(take);
     playOnClock(take, c.transmitStarted, () => {
-      if (take !== c.approach) return;
+      if (take !== c.approach || !c.subject) return;
       for (const previous of c.art.querySelectorAll("video")) {
         if (previous === take) continue;
         previous.pause();
@@ -958,13 +1076,20 @@
   }
   function commercial(c) {
     configureWide(c, portrait());
-    revealSubject(c);
+    if (c.wide && !c.wide.loop) {
+      // The subject contains the berth portrait. Leave the approach frame underneath
+      // the opening still until its commercial has delivered a real frame.
+      c.approach?.pause();
+      c.berthPortrait = c.subject;
+      c.subject = null;
+    } else revealSubject(c);
+    c.titleMs = media.heroes[c.id]?.titleMs ?? media.contact.nameMs - media.contact.wideMs;
     if (c.wide) playWide(c);
     else c.arrival.classList.add("arriving");
     c.root.classList.add("clear");
     receiver.close();
-    const titleMs = media.heroes[c.id]?.titleMs ?? media.contact.nameMs - media.contact.wideMs;
-    later(Math.max(0, c.transmitStarted + media.contact.wideMs + titleMs - performance.now()), nameContact);
+    if (!c.wide || c.wide.loop)
+      later(Math.max(0, c.transmitStarted + media.contact.wideMs + c.titleMs - performance.now()), nameContact);
   }
   function nameContact() {
     contactState = "named";
@@ -1122,6 +1247,8 @@
     $("balance").textContent = s.wallet.balance;
     $("sound").textContent = s.sound ? "음향 켬" : "음향 끔";
     $("sound").setAttribute("aria-pressed", s.sound);
+    $("volume-mute").checked = !s.sound;
+    syncVolumes(s.volumes);
     orchestra.mute(!s.sound);
     if (!prev && s.sound && s.phase === "reveal") orchestra.activate();
     $("save-notice").hidden = !s.error;
@@ -1139,7 +1266,9 @@
     clean();
     token = s.token;
     if (s.phase !== "banner")
-      for (const dialog of document.querySelectorAll("dialog[open]")) dialog.close();
+      for (const dialog of document.querySelectorAll("dialog[open]")) {
+        if (dialog !== volumeDialog) dialog.close();
+      }
     if (s.phase !== "reveal") orchestra.scene(s.phase);
     if (s.phase === "banner") {
       if (prev) hush();
@@ -1189,7 +1318,7 @@
   }
   function renderGallery() {
     const filter = $("gallery-pool").value;
-    const ships = [...state.ordinaryFive, ...state.banners]
+    const ships = [...state.ordinaryFive, ...state.limitedShips]
       .filter((id) => filter === "all" || (filter === "limited") === state.items[id].limited)
       .sort((a, b) => state.items[a].name.localeCompare(state.items[b].name, "en"));
     $("gallery-ships").replaceChildren(...ships.map((id) => {
@@ -1212,7 +1341,7 @@
       if (state?.replayOrigin === "gallery") api().closeGallery();
       return;
     }
-    if (state?.phase !== "banner") return;
+    if (state?.phase !== "banner" || volumeDialog.open) return;
     for (const other of document.querySelectorAll("dialog[open]")) {
       if (other !== dialog) other.close();
     }
@@ -1246,6 +1375,22 @@
   $("refill").onclick = () => api().refill();
   $("save-retry").onclick = () => api().retry();
   $("sound").onclick = () => api().sound();
+  let volumeOpener;
+  function openVolumes(event) {
+    volumeOpener = event.currentTarget;
+    volumeDialog.showModal();
+  }
+  $("volume-open").onclick = openVolumes;
+  $("gallery-volume-open").onclick = openVolumes;
+  $("volume-reset").onclick = () => api().resetVolumes();
+  $("volume-mute").onchange = (event) => api().sound(!event.target.checked);
+  volumeDialog.addEventListener("close", () => {
+    if (state.phase === "banner" && location.hash === "#gallery") syncGalleryRoute();
+    const openDialog = document.querySelector("dialog[open]");
+    if (volumeOpener?.getClientRects().length && (!openDialog || openDialog.contains(volumeOpener))) {
+      volumeOpener.focus({ preventScroll: true });
+    } else if (!openDialog) $("volume-open").focus({ preventScroll: true });
+  });
   $("skip").onclick = () => api().skip();
   $("close").onclick = () => api().close();
   $("next").onclick = nextAction;

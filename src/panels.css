@@ -161,6 +161,103 @@ dialog h2 {
 dialog .quiet {
   border: 1px solid #657570;
 }
+#sound-controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.toolset #volume-open {
+  position: relative;
+  padding-inline-start: 12px;
+}
+.toolset #volume-open::before {
+  position: absolute;
+  content: "";
+  inset: 33% auto 33% 0;
+  width: 1px;
+  background: #58635f;
+}
+#cinema-tools #volume-open {
+  border-inline-start: 0;
+}
+#volume-dialog {
+  width: min(410px, calc(100% - 24px));
+  padding-inline: clamp(18px, 5vw, 28px);
+}
+.volume-row {
+  padding-block: 14px;
+  border-bottom: 1px solid #36484b;
+}
+.volume-master {
+  padding-top: 19px;
+  border-color: #5a605a;
+}
+.volume-label,
+.volume-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.volume-label label {
+  font-weight: 700;
+}
+.volume-label output {
+  color: #f0c796;
+  font: 600 14px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.volume-row input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 1px 0 0;
+  accent-color: #e8b57c;
+  cursor: pointer;
+}
+.volume-row small {
+  color: #b5c4bf;
+  font-size: 12px;
+}
+.volume-actions {
+  padding-top: 14px;
+}
+.volume-actions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.volume-actions input {
+  margin: 0;
+  accent-color: #e8b57c;
+}
+#volume-dialog input:focus-visible {
+  outline: 2px solid #ffcb81;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  #volume-open span {
+    display: none;
+  }
+  .toolset #sound,
+  .toolset #volume-open {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .top { padding-inline: 10px; gap: 3px; }
+  .top .toolset, .top .ticket { gap: 4px; }
+  .top .brand { gap: 6px; font-size: 14px; }
+  .top .brand, .top .ticket { white-space: nowrap; }
+}
+@media (max-width: 340px) {
+  .top .ticket i { display: none; }
+}
 #odds,
 #log {
   font-size: 14px;
@@ -476,6 +573,7 @@ dialog .quiet {
 @media (max-width: 650px) {
   .banner-controls { position: absolute; top: 18px; left: 0; }
   .banner-switch button { padding-inline: 9px; }
+  .banner-controls .field select { max-width: min(190px, calc(100vw - 182px)); }
   .banner-nav button { padding-inline: 9px; }
   #gallery { padding-inline: 14px; }
 }

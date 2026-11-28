@@ -163,21 +163,23 @@ async function run() {
     await installFixture(page, { 'ship-wish/v2': { balance: 120, pity: { 'flight-ready': 7, 'in-concept': 12 }, history: ['ship-28', 'removed-id'] } });
     await page.goto(url);
     await waitPhase(page, 'banner');
-    assert.equal(await page.locator('#banner-name').textContent(), 'Idris-P');
+    assert.equal(await page.locator('#banner-name').textContent(), 'Idris-P / M');
+    assert.equal(await page.locator('#pick option:checked').textContent(), 'Idris-P / Idris-M');
+    assert.match(await page.locator('#banner-meta').innerText(), /Idris-P 80%.*Idris-M 20%/);
     assert.equal(await page.locator('#pick option').count(), pickupIds.length);
     assert.deepEqual(await wallet(page), { balance: 120, pity: 12, fourPity: 0, guaranteed: false, history: ['ship-28'] });
 
-    const ordinary = fleet.rows.filter(row => row.kind === 'ship' && row.price >= 600 && !pickupIds.includes(row.id));
+    const ordinary = game.ordinaryFive;
     const unreadable = await page.evaluate(async ids => {
       const image = new Image();
       const { items } = ShipDraw.get();
       const failures = [];
       for (const id of ids) {
-        const item = items['ship-' + id];
-        const hero = DRAW_MEDIA.heroes['ship-' + id];
-        if (!hero?.entry.wide.endsWith('/ship-' + id + '-entry-wide.mp4') ||
-            !hero.entry.portrait.endsWith('/ship-' + id + '-entry-portrait.mp4') ||
-            !hero.wide.includes('/ship-' + id + '-') || !hero.wideVertical.includes('/ship-' + id + '-')) {
+        const item = items[id];
+        const hero = DRAW_MEDIA.heroes[id];
+        if (!hero?.entry.wide.endsWith('/' + id + '-entry-wide.mp4') ||
+            !hero.entry.portrait.endsWith('/' + id + '-entry-portrait.mp4') ||
+            !hero.wide.includes('/' + id + '-') || !hero.wideVertical.includes('/' + id + '-')) {
           failures.push(item.name + ' film');
         }
         if (item.artUrl) {
@@ -190,7 +192,7 @@ async function run() {
         failures.push(item.name);
       }
       return failures;
-    }, ordinary.map(row => row.id));
+    }, [...ordinary]);
     assert.deepEqual(unreadable, [], 'Every off-banner five-star has its own entry and wide films and a decodable ship image');
 
     await page.locator('#fleet-open').click();
@@ -208,6 +210,8 @@ async function run() {
     assert.match(await page.locator('#odds').innerText(), /85(?:\.0+)?%/);
     assert.match(await page.locator('#price-grades').innerText(), /3★ \$120 미만 · 4★ \$120 이상 \$600 미만 · 5★ \$600 이상/);
     assert.equal(await page.locator('#ordinary-five-list li').count(), ordinary.length);
+    assert.doesNotMatch(await page.locator('#ordinary-five-list').textContent(), /Idris/);
+    assert.match(await page.locator('#current-five-odds').innerText(), /Idris-P 40%.*Idris-M 10%.*일반 5★ 50%/);
     await page.locator('#info .topline button').click();
     await paidPull(page, 1, [.95, 0, 0], { natural: true });
     await paidPull(page, 1, [.95, .65, .235], { reload: true });
@@ -226,6 +230,13 @@ async function run() {
     const miss = await paidPull(page, 1, [.95, .9, .6, .1]);
     assert.equal(game.items[miss[0]].limited, false);
     assert.equal((await wallet(page)).guaranteed, true);
+    await page.locator('#pick').selectOption('ship-28');
+    await page.waitForFunction(() => ShipDraw.get().banner === 'ship-28');
+    await page.locator('#rates').click();
+    const guarantee = await page.locator('#current-five-odds').innerText();
+    assert.match(guarantee, /Idris-P 80%.*Idris-M 20%/);
+    assert.doesNotMatch(guarantee, /일반 5★/);
+    await page.locator('#info .topline button').click();
     await page.evaluate(key => {
       const stored = JSON.parse(localStorage.getItem(key));
       localStorage.setItem(key, JSON.stringify({ ...stored, pity: 89 }));
@@ -294,6 +305,6 @@ async function run() {
   } finally { await browser.close(); }
 }
 
-module.exports = { launch, url, saveKey, trackErrors, installFixture, waitPhase, openTestGallery, wallet, screenshot, setRolls,
+module.exports = { launch, url, saveKey, game, trackErrors, installFixture, waitPhase, openTestGallery, wallet, screenshot, setRolls,
   waitForCoupler, operateCoupler };
 if (require.main === module) run().catch(error => { console.error(error); process.exitCode = 1; });

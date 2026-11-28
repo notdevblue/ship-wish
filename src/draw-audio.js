@@ -19,7 +19,9 @@
     bankRequests = new Map(),
     actions = new Set();
   let context, output, room, bed, active, cadence, restore, winding;
-  let contactBus, trailerKey, trailerVoice, berthKey, berthVoice, berthSince;
+  let contactBus, trailerKey, trailerFilm, trailerVoice, berthKey, berthVoice, berthSince;
+  const volumes = { ...WishStorage.defaultVolumes };
+  const faders = {};
   const deckLoop = 31.648354;
   let deckPosition = 0,
     deckStarted = 0;
@@ -113,20 +115,34 @@
     param.linearRampToValueAtTime(value, now + Math.max(0.006, time));
   }
 
+  const faderGain = (percent) => (percent / 100) ** 2;
+
+  function setVolumes(next) {
+    for (const channel of Object.keys(volumes)) {
+      const value = next[channel];
+      if (!Number.isFinite(value) || value < 0 || value > 100 || value === volumes[channel]) continue;
+      volumes[channel] = value;
+      if (faders[channel]) ramp(faders[channel].gain, faderGain(value), 0.035);
+    }
+  }
+
   function start(key, data, destination, level, offset = 0, loop = 0, delay = 0) {
     const node = context.createBufferSource(),
-      gain = context.createGain();
+      gain = context.createGain(),
+      trim = context.createGain();
     node.buffer = data;
     node.loop = Boolean(loop);
     if (loop) node.loopEnd = Math.min(loop, data.duration);
     gain.gain.value = level;
-    node.connect(gain).connect(destination);
+    trim.gain.value = 10 ** ((WishAssets.audioTrimDb[key] ?? 0) / 20);
+    node.connect(gain).connect(trim).connect(destination);
     const voice = { node, gain, stopped: false };
     node.onended = () => {
       voice.stopped = true;
       actions.delete(voice);
       node.disconnect();
       gain.disconnect();
+      trim.disconnect();
     };
     node.start(context.currentTime + delay, Math.min(data.duration - 0.005, Math.max(0, offset)));
     window.dispatchEvent(
@@ -167,17 +183,34 @@
 
   async function alignTrailer(version) {
     const key = trailerKey;
-    if (!key || trailerVoice) return;
+    const film = trailerFilm;
+    if (!key || !film || trailerVoice) return;
     const data = await buffer(key);
-    if (!data || key !== trailerKey || version !== syncToken || !audible() || trailerVoice) return;
-    const offset = elapsed() - cue.wideMs / 1000;
+    if (!data || film !== trailerFilm || film.paused || film.seeking || key !== trailerKey ||
+      version !== syncToken || !audible() || trailerVoice) return;
+    const offset = film.currentTime;
     if (offset >= data.duration) return;
-    const delay = Math.max(0, -offset);
-    trailerVoice = start(key, data, output, 0.93, Math.max(0, offset), 0, delay);
-    // The original engine and score take over as the port opens. Keep the mechanism in the foreground until then.
-    contactBus.gain.setTargetAtTime(0, context.currentTime + Math.max(0, delay - 0.055), 0.055);
+    trailerVoice = start(key, data, faders.cinematic, 0.93, offset);
+    trailerVoice.offset = offset;
+    trailerVoice.startedAt = context.currentTime;
+    trailerVoice.node.playbackRate.value = film.playbackRate;
+    contactBus.gain.setTargetAtTime(0, context.currentTime, 0.055);
     ramp(room.gain, 0, 0.12);
-    scheduleRoomReturn();
+  }
+
+  // Follow the actual commercial, including decoder stalls and a change of orientation.
+  // User faders never recreate the source. A native seek or buffer interruption can.
+  function followTrailer(film) {
+    if (!trailerKey) return;
+    if (trailerVoice && film && film === trailerFilm) {
+      const rate = trailerVoice.node.playbackRate.value;
+      const position = trailerVoice.offset + rate * (context.currentTime - trailerVoice.startedAt);
+      if (rate === film.playbackRate && Math.abs(position - film.currentTime) < 0.24) return;
+    }
+    end(trailerVoice, 0.018);
+    trailerVoice = null;
+    trailerFilm = film;
+    if (film && audible()) alignTrailer(syncToken);
   }
 
   async function alignBerth(version) {
@@ -186,12 +219,15 @@
     const data = await buffer(key);
     if (!data || key !== berthKey || version !== syncToken || !audible() || berthVoice) return;
     const offset = Math.max(0, performance.now() - berthSince) / 1000 % data.duration;
-    berthVoice = start(key, data, output, 0, offset, data.duration);
+    berthVoice = start(key, data, faders.ambience, 0, offset, data.duration);
     ramp(berthVoice.gain.gain, 0.85, 0.65);
     ramp(room.gain, 0.32, 0.7);
   }
 
   function berth(id, since) {
+    followTrailer(null);
+    trailerKey = null;
+    if (room && audible()) ramp(room.gain, 0.83, 0.78);
     if (!window.DRAW_MEDIA.heroes[id]?.berthAudio) return;
     berthSince = since;
     berthKey = "berth-" + id;
@@ -242,7 +278,7 @@
       buffer("spool").then((data) => {
         wheel.loading = false;
         if (!data || winding !== wheel || !audible() || performance.now() - wheel.time > 120) return;
-        wheel.voice = start("spool", data, output, 0, 0, data.duration);
+        wheel.voice = start("spool", data, faders.effects, 0, 0, data.duration);
         driveWheel(wheel);
       });
     }
@@ -256,7 +292,8 @@
     clearTimeout(restore);
     const token = sceneToken;
     restore = setTimeout(() => {
-      if (phase === "identify" && token === sceneToken && audible()) ramp(room.gain, berthKey ? 0.32 : 0.83, 0.78);
+      if (phase === "identify" && token === sceneToken && audible() && !trailerVoice)
+        ramp(room.gain, berthKey ? 0.32 : 0.83, 0.78);
     }, Math.max(0, roomReturnMs() - elapsed() * 1000));
   }
 
@@ -318,11 +355,18 @@
       limiter.ratio.value = 4;
       limiter.attack.value = 0.003;
       limiter.release.value = 0.13;
-      output.connect(limiter).connect(context.destination);
+      for (const [channel, value] of Object.entries(volumes)) {
+        const fader = context.createGain();
+        fader.gain.value = faderGain(value);
+        faders[channel] = fader;
+        if (channel !== "master") fader.connect(output);
+      }
+      // Scene fades and the limiter keep their own levels as the listener moves a fader.
+      output.connect(limiter).connect(faders.master).connect(context.destination);
       room = context.createGain();
-      room.connect(output);
+      room.connect(faders.ambience);
       contactBus = context.createGain();
-      contactBus.connect(output);
+      contactBus.connect(faders.effects);
     }
     if (!permitted) ramp(output.gain, 0.93, 0.045);
     permitted = true;
@@ -365,6 +409,7 @@
     since = performance.now() - offsetMs;
     stopContact(old === "identify" ? 0.34 : 0.07);
     berthKey = null;
+    trailerFilm = null;
     trailerKey = next === "identify" && window.DRAW_MEDIA.heroes[ship]?.trailer ? "trailer-" + ship : null;
     if (contactBus) {
       contactBus.gain.cancelScheduledValues(context.currentTime);
@@ -390,6 +435,7 @@
   function finishIdentify() {
     if (phase !== "identify") return;
     stopContact(0.045);
+    trailerFilm = null;
     trailerKey = null;
     since = performance.now() - cue.nameMs;
     align();
@@ -400,7 +446,7 @@
     const stamp = sceneToken;
     const data = await buffer(key);
     if (!data || stamp !== sceneToken || !audible()) return;
-    actions.add(start(key, data, output, levels[key] * (phase === "armed" ? 0.44 : 1)));
+    actions.add(start(key, data, faders.effects, levels[key] * (phase === "armed" ? 0.44 : 1)));
     // Only the gate, four-contact release and arrivals tray displace the cabin ambience.
     if (!rare() && (key === "four" || key === "accept" || key === "board")) {
       clearTimeout(restore);
@@ -471,11 +517,13 @@
     scene,
     finishIdentify,
     mute,
+    setVolumes,
     hush,
     wind,
     releaseWheel,
     prepareSignal,
     prepareTrailer,
+    followTrailer,
     berth,
   };
 })();

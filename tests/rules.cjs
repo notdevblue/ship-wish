@@ -35,14 +35,14 @@ test('hard pity miss and guarantee carry across pickups without mutating the inp
   assert.equal(win.state.pity,0);
 });
 
-test('50/50 selects only the active pickup or one of the equally sized standard five-star intervals', () => {
+test('each banner draws only from its own pickups and equal standard five-star intervals', () => {
   const expected = Object.keys(game.items).filter(id => {
     const item = game.items[id];
     return item.kind === 'ship' && item.tier === 5 && !game.limited.has(id);
   });
   assert.deepEqual([...game.ordinaryFive], expected);
   assert.ok(expected.length > 0);
-  for (const banner of game.limited) {
+  for (const banner of game.banners) {
     const justUnderHalf = draw(R.initial(), 1, banner, .99, .90, .5 - Number.EPSILON);
     assert.equal(justUnderHalf.drops[0], banner);
     for (const [index, id] of expected.entries()) {
@@ -51,10 +51,44 @@ test('50/50 selects only the active pickup or one of the equally sized standard 
       assert.equal(miss.drops[0], id);
       assert.equal(miss.state.guaranteed, true);
     }
-    const win = game.drawFive(banner, true, () => assert.fail('A guaranteed five must not reroll'));
-    assert.equal(win.id, banner);
-    assert.equal(win.guaranteed, false);
+    if (game.pickupPools[banner].length === 1) {
+      const win = game.drawFive(banner, true, () => assert.fail('A single guaranteed pickup must not reroll'));
+      assert.equal(win.id, banner);
+      assert.equal(win.guaranteed, false);
+    }
   }
+});
+
+test('Idris shares the 50/50 with 80:20 P/M weights on both natural and guaranteed pickups', () => {
+  const P = 'ship-28', M = 'ship-27';
+  assert.deepEqual(JSON.parse(JSON.stringify(game.pickupPools[P])), [{id: P, weight: 80}, {id: M, weight: 20}]);
+  assert.ok(!game.banners.includes(M));
+  assert.equal(draw(R.initial(), 1, M), null);
+  for (const id of [P, M]) {
+    assert.equal(game.items[id].tier, 5);
+    assert.equal(game.items[id].limited, true);
+    assert.equal(game.ordinaryFive.includes(id), false);
+  }
+  assert.deepEqual([...game.pickupPools.standard], []);
+  for (const banner of game.banners.filter(id => id !== P))
+    assert.deepEqual(JSON.parse(JSON.stringify(game.pickupPools[banner])), [{id: banner, weight: 100}]);
+
+  let p = 0, m = 0, misses = 0;
+  for (const bucket of [.5 - Number.EPSILON, .5]) {
+    for (let index = 0; index < 100; index++) {
+      const roll = index / 100;
+      const natural = draw(R.initial(), 1, P, .99, .90, bucket, roll);
+      const id = natural.drops[0];
+      if (id === P) p++;
+      else if (id === M) m++;
+      else misses++;
+      assert.equal(natural.state.guaranteed, bucket >= .5);
+      const forced = draw({...R.initial(), pity: 89, guaranteed: true}, 1, P, 0, roll);
+      assert.equal(forced.drops[0], roll < .8 ? P : M);
+      assert.equal(forced.state.guaranteed, false);
+    }
+  }
+  assert.deepEqual([p, m, misses], [80, 20, 100]);
 });
 
 test('a ten-pull that rolls only ships adds a vehicle without replacing the ships',()=>{
@@ -71,7 +105,7 @@ test('a ten-pull that rolls only ships adds a vehicle without replacing the ship
 
 test('standard five-star rolls cover the ordinary fleet in equal intervals, on natural and 90th-slot draws', () => {
   const banner = R.standardBanner;
-  assert.equal(game.ordinaryFive.length, 20);
+  assert.equal(game.ordinaryFive.length, 19);
   for (const [index, id] of game.ordinaryFive.entries()) {
     const choice = (index + .5) / game.ordinaryFive.length;
     const natural = draw(R.initial(), 1, banner, .99, .90, choice);

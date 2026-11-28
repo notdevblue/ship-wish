@@ -27,7 +27,10 @@
         </div>
         <span class="service">도킹 관제 · 비공식 팬 데모</span>
         <div class="toolset">
-          <button type="button" id="sound" aria-pressed="true">음향 켬</button>
+          <div id="sound-controls">
+            <button type="button" id="sound" aria-pressed="true">음향 켬</button>
+            <button type="button" id="volume-open" aria-haspopup="dialog" aria-controls="volume-dialog" aria-label="음량 설정">음량<span> 설정</span></button>
+          </div>
           <span class="ticket">
             <i aria-hidden="true"></i>
             호출권
@@ -191,6 +194,47 @@
         <a href="assets/draw/credits.md">영상·음향 출처</a>
       </p>
     </footer>
+    <dialog id="volume-dialog" aria-labelledby="volume-title">
+      <form method="dialog" class="topline">
+        <h2 id="volume-title">음량 설정</h2>
+        <button id="volume-close" class="quiet">닫기</button>
+      </form>
+      <div class="volume-row volume-master">
+        <div class="volume-label">
+          <label for="volume-master">전체 음량</label>
+          <output for="volume-master" aria-hidden="true">100%</output>
+        </div>
+        <input id="volume-master" type="range" min="0" max="100" step="1" value="100" autofocus />
+      </div>
+      <div class="volume-row">
+        <div class="volume-label">
+          <label for="volume-ambience">배경음</label>
+          <output for="volume-ambience" aria-hidden="true">100%</output>
+        </div>
+        <input id="volume-ambience" type="range" min="0" max="100" step="1" value="100" aria-describedby="volume-ambience-hint" />
+        <small id="volume-ambience-hint">비행 갑판과 함선 대기 화면</small>
+      </div>
+      <div class="volume-row">
+        <div class="volume-label">
+          <label for="volume-effects">효과음</label>
+          <output for="volume-effects" aria-hidden="true">100%</output>
+        </div>
+        <input id="volume-effects" type="range" min="0" max="100" step="1" value="100" aria-describedby="volume-effects-hint" />
+        <small id="volume-effects-hint">봉인과 잠금 링, 보상 판독</small>
+      </div>
+      <div class="volume-row">
+        <div class="volume-label">
+          <label for="volume-cinematic">함선 영상</label>
+          <output for="volume-cinematic" aria-hidden="true">100%</output>
+        </div>
+        <input id="volume-cinematic" type="range" min="0" max="100" step="1" value="100" aria-describedby="volume-cinematic-hint" />
+        <small id="volume-cinematic-hint">5성 공개 영상의 음악·대사·효과음</small>
+      </div>
+      <div class="volume-actions">
+        <label><input id="volume-mute" type="checkbox" /> 음소거</label>
+        <button type="button" id="volume-reset" class="quiet">기본 음량 복원</button>
+      </div>
+    </dialog>
     <dialog id="info" aria-labelledby="info-title">
       <form method="dialog" class="topline">
         <h2 id="info-title"></h2>
@@ -213,16 +257,16 @@
           <li id="five-pool-rules">
             픽업 확정이 없을 때 5★가 나오면
             <span id="pickup-odds"></span>
-            는 선택한 한정 함선, 나머지
+            는 선택한 배너의 픽업 풀에서 추첨하고, 나머지
             <span id="ordinary-five-odds"></span>
-            는 일반 5★ 중 균등 추첨. 한정 함선은 일반 풀에 나오지 않아요. Kraken은 가격 미확인인 한정 5★
-            예외예요.
+            는 일반 5★ 중에서 균등 추첨해요.
+            한정 풀에는 아래 목록의 여섯 함선과 이 게임에서 함께 편성한 Idris-M이 들어가요.
+            Kraken은 가격 미확인인 한정 5★ 예외예요.
             <a
               href="https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/iae-2956-faq-choose-your-adventure"
             >
               IAE 2956 수량 한정 목록
             </a>
-            기준이며 현재 판매 여부와는 무관해요.
           </li>
           <li>
             출처:
@@ -273,6 +317,7 @@
           <option value="limited">한정 5성</option>
         </select>
         <label><input type="checkbox" id="gallery-cut" checked /> 공개 장면부터 재생</label>
+        <button type="button" id="gallery-volume-open" class="quiet" aria-haspopup="dialog" aria-controls="volume-dialog">음량 설정</button>
       </div>
       <p class="gallery-note">함선을 선택하면 재생합니다. 호출권과 뽑기 기록은 그대로입니다.</p>
       <div id="gallery-ships"></div>

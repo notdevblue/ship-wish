@@ -98,7 +98,7 @@ async function run() {
     assert.equal(await page.locator('#pity').textContent(), '1회');
     assert.equal(await page.locator('#pick').isVisible(), false);
     await page.locator('#rates').click();
-    assert.match(await page.locator('#current-five-odds').innerText(), /20척.*각 5%/);
+    assert.match(await page.locator('#current-five-odds').innerText(), /19척.*각 5\.263%/);
     assert.equal(await page.locator('#five-pool-rules').isVisible(), false);
     await page.locator('#info button').click();
 
@@ -110,7 +110,8 @@ async function run() {
     const ships = page.locator('#gallery-ships button');
     assert.equal(await ships.count(), 26);
     await page.locator('#gallery-pool').selectOption('standard');
-    assert.equal(await ships.count(), 20);
+    assert.equal(await ships.count(), 19);
+    assert.equal(await ships.filter({hasText: /Idris/}).count(), 0);
     const merchant = page.locator('#gallery-ships [data-ship="ship-36"]');
     await merchant.click();
     await page.waitForFunction(() => ShipDraw.get().galleryId === 'ship-36' && ShipDraw.get().ready);
@@ -124,7 +125,8 @@ async function run() {
     await page.locator('#gallery[open]').waitFor();
     assert.equal(await merchant.evaluate(button => button === document.activeElement), true);
     await page.locator('#gallery-pool').selectOption('limited');
-    assert.equal(await ships.count(), 6);
+    assert.equal(await ships.count(), 7);
+    assert.equal(await ships.filter({hasText: /Idris/}).count(), 2);
     await page.locator('#gallery-cut').uncheck();
     await page.locator('#gallery-ships [data-ship="ship-28"]').click();
     await waitForCoupler(page);

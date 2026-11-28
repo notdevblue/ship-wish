@@ -3,6 +3,11 @@ const WishStorage = (() => {
   const key = "ship-wish/v3";
   const legacyKey = "ship-wish/v2";
   const soundKey = "ship-wish/sound";
+  const defaultVolumes = Object.freeze({ master: 100, ambience: 100, effects: 100, cinematic: 100 });
+  // Separate keys let two tabs move different faders without rewriting each other's values or a paid receipt.
+  const volumeKeys = Object.freeze(Object.fromEntries(
+    Object.keys(defaultVolumes).map(channel => [channel, "ship-wish/volume/" + channel]),
+  ));
   const integer = (n, min, max = Number.MAX_SAFE_INTEGER) =>
     Number.isSafeInteger(n) && n >= min && n <= max;
 
@@ -12,6 +17,17 @@ const WishStorage = (() => {
     } catch {
       return null;
     }
+  }
+
+  function readVolumes(store) {
+    const volumes = { ...defaultVolumes };
+    if (store) {
+      for (const [channel, key] of Object.entries(volumeKeys)) {
+        const value = parse(store.getItem(key));
+        if (integer(value, 0, 100)) volumes[channel] = value;
+      }
+    }
+    return volumes;
   }
 
   // Receipts saved before grades were recorded were awarded at the original MSRP thresholds.
@@ -36,6 +52,11 @@ const WishStorage = (() => {
     const validProgress =
       ["opening", "reveal", "landing", "result"].includes(value.phase) &&
       integer(value.index, 0, drops.length - 1);
+    // The old Idris banner featured only P. Keep M's original off-banner status on unfinished receipts.
+    const legacyPickupIds = value.banner === WishRules.standardBanner ? [] : [value.banner];
+    const pickupIds = Array.isArray(value.pickupIds) &&
+      value.pickupIds.every(id => typeof id === "string" && items[id]?.kind === "ship")
+      ? value.pickupIds : legacyPickupIds;
     return {
       count,
       drops,
@@ -45,6 +66,7 @@ const WishStorage = (() => {
         const saved = value.tiers?.[i];
         return WishRules.tiers.includes(saved) ? saved : items[id].tier;
       }),
+      pickupIds,
       banner: value.banner,
       index: validProgress ? value.index : drops.length - 1,
       phase: validProgress ? value.phase : "result",
@@ -140,5 +162,5 @@ const WishStorage = (() => {
       return false;
     }
   }
-  return { key, legacyKey, soundKey, load, save, read };
+  return { key, legacyKey, soundKey, defaultVolumes, volumeKeys, readVolumes, load, save, read };
 })();

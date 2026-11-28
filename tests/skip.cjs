@@ -140,9 +140,9 @@ async function run() {
     assert.equal(await page.evaluate(() => window.rollCalls), 0, 'Resuming and skipping never reroll the guarantee');
     await page.locator('#close').click();
 
-    // The ordinary five-star is followed by a guaranteed banner hit, then the same banner hit again.
+    // The ordinary five-star is followed by a guaranteed Idris-M, then a natural Idris-P.
     // Slot one is common and slot two is four-star; the first drag must already show a five-star signal.
-    const rolls = [0, 0, .95, .65, 0, .95, .9, .8, 0, .9, 0, .95, .9, 0, 0, .95, .9, .1];
+    const rolls = [0, 0, .95, .65, 0, .95, .9, .8, 0, .9, 0, .95, .9, .8, 0, 0, .95, .9, .1, .79];
     const five = await pullAndInspect(page, 10, rolls, 5);
     assert.ok(!three.equals(four) && !four.equals(five) && !three.equals(five),
       'The same first drag must produce three distinguishable physical reader shots');
@@ -151,7 +151,7 @@ async function run() {
       const { drops, items } = ShipDraw.get();
       return drops.flatMap((id, index) => items[id].tier === 5 ? [[index, id]] : []);
     });
-    assert.deepEqual(stops, [[2, 'ship-164'], [4, 'ship-28'], [6, 'ship-28']]);
+    assert.deepEqual(stops, [[2, 'ship-164'], [4, 'ship-27'], [6, 'ship-28']]);
     await page.locator('#skip').click();
     await assertStop(page, ...stops[0]);
     await page.reload();
@@ -167,12 +167,16 @@ async function run() {
     await page.keyboard.press('Escape');
     await assertStop(page, ...stops[1]);
     await expectAssistedReveal(page, stops[1][0], 'End');
+    assert.equal(await page.locator('#filmstage .item-kind').textContent(), '한정 픽업 함선');
+    assert.equal(await page.locator('#filmstage .pickup-outcome').count(), 0);
     await page.locator('#skip').click();
     await assertStop(page, ...stops[2]);
     await expectAssistedReveal(page, stops[2][0], 'Space');
     await page.keyboard.press('Escape');
     await waitPhase(page, 'result');
     assert.deepEqual(await page.locator('#tiles .tile').evaluateAll(nodes => nodes.map(node => node.dataset.id)), paid.drops);
+    for (const [index] of stops.slice(1))
+      assert.match(await page.locator('#tiles .tile').nth(index).innerText(), /한정 픽업 함선/);
     assert.deepEqual(await paidReceipt(page), paid);
     assert.deepEqual(errors, []);
     await page.close();

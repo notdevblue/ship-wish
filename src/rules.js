@@ -17,6 +17,10 @@ const WishRules = (() => {
   };
   const tierFor = (price) =>
     price == null ? 0 : price >= minimumPrice.five ? 5 : price >= minimumPrice.four ? 4 : 3;
+  // Weights are conditional on winning this banner's pickup, including a guaranteed pickup.
+  const sharedPickups = {
+    "ship-28": [{ id: "ship-28", weight: 80 }, { id: "ship-27", weight: 20 }],
+  };
   const isFourStarShip = (item) => item?.kind === "ship" && item.tier >= 4;
   const initial = () => ({
     balance: maxTickets,
@@ -29,7 +33,14 @@ const WishRules = (() => {
 
   function create(fleet, pickupIds) {
     const items = { ...gear };
-    const limited = new Set(pickupIds.map((id) => `ship-${id}`));
+    const banners = Object.freeze(pickupIds.map(id => `ship-${id}`));
+    const pickupPools = Object.freeze(Object.fromEntries([
+      [standardBanner, Object.freeze([])],
+      ...banners.map(id => [id, Object.freeze(
+        (sharedPickups[id] || [{ id, weight: 100 }]).map(entry => Object.freeze(entry)),
+      )]),
+    ]));
+    const limited = new Set(banners.flatMap(banner => pickupPools[banner].map(entry => entry.id)));
     const ground = [],
       ships = Object.fromEntries(tiers.map((tier) => [tier, []]));
     for (const row of fleet.rows) {
@@ -40,14 +51,21 @@ const WishRules = (() => {
       if (row.kind === "ground") ground.push(id);
       if (row.kind === "ship" && !isLimited) ships[tier].push(id);
     }
-    if (!ground.length || tiers.some((tier) => !ships[tier].length))
+    if (!ground.length || tiers.some((tier) => !ships[tier].length) ||
+        [...limited].some(id => items[id]?.kind !== "ship"))
       throw new Error("Incomplete draw pool");
     const ordinaryFive = Object.freeze(ships[5]);
 
     function drawFive(active, guaranteed, random) {
-      const featured = active !== standardBanner;
-      if (featured && (guaranteed || random() < pickupRate / 100))
-        return { id: active, guaranteed: false };
+      const pool = pickupPools[active];
+      const featured = pool.length > 0;
+      if (featured && (guaranteed || random() < pickupRate / 100)) {
+        if (pool.length === 1) return { id: pool[0].id, guaranteed: false };
+        const roll = random();
+        let sum = 0;
+        const winner = pool.find(entry => roll < (sum += entry.weight) / 100);
+        return { id: winner.id, guaranteed: false };
+      }
       const id = ordinaryFive[Math.floor(random() * ordinaryFive.length)];
       return { id, guaranteed: featured };
     }
@@ -56,7 +74,7 @@ const WishRules = (() => {
       if (
         ![1, 10].includes(count) ||
         count > state.balance ||
-        (active !== standardBanner && !limited.has(active))
+        (active !== standardBanner && !banners.includes(active))
       )
         return null;
       let { pity, fourPity = 0 } = state;
@@ -105,7 +123,7 @@ const WishRules = (() => {
         },
       };
     }
-    return { items, limited, ordinaryFive, drawFive, draw };
+    return { items, banners, pickupPools, limited, ordinaryFive, drawFive, draw };
   }
   return {
     create,

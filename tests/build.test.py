@@ -30,6 +30,16 @@ def movie_seconds(path):
 
 
 class BuildTest(unittest.TestCase):
+    def test_idris_door_hides_the_variant_in_both_layouts(self):
+        draw = ROOT / 'assets/draw'
+        for layout in ('wide', 'portrait'):
+            for extension in ('mp4', 'webp'):
+                suffix = f'-entry-{layout}.{extension}'
+                with self.subTest(layout=layout, extension=extension):
+                    self.assertEqual((draw / ('ship-27' + suffix)).read_bytes(),
+                                     (draw / ('ship-28' + suffix)).read_bytes(),
+                                     'Both forms must share the door footage and its slow-decoder fallback.')
+
     def test_every_ship_name_falls_inside_its_scored_film_in_both_layouts(self):
         draw = ROOT / 'assets/draw'
         cues = json.loads((ROOT / 'data/reveal-title-ms.json').read_text())

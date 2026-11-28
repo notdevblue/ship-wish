@@ -195,6 +195,53 @@ async function previewCancellation(page) {
   assert.equal(await page.evaluate(() => filmAudit.sounds.length), count);
 }
 
+async function stalledCommercial(page) {
+  await openTestGallery(page);
+  // Hold the decoder's first play on HTTP and on disk. A short cue keeps the
+  // no-spoiler assertion independent of the length of the shipping Idris edit.
+  await page.evaluate(() => {
+    const hero = DRAW_MEDIA.heroes['ship-27'];
+    filmAudit.originalTitle = hero.titleMs;
+    hero.titleMs = 1600;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...args) {
+      if (!this.src.endsWith('ship-27-commercial-wide.mp4')) return play.apply(this, args);
+      HTMLMediaElement.prototype.play = play;
+      filmAudit.blockedAt = performance.now();
+      return new Promise(resolve => { filmAudit.startMovie = resolve; }).then(() => play.apply(this, args));
+    };
+  });
+  await choice(page, 27).click();
+  const movie = page.locator('#filmstage video[src$="ship-27-commercial-wide.mp4"]');
+  await page.waitForFunction(() => performance.now() - filmAudit.blockedAt > 1850);
+  assert.equal(await page.locator('#filmstage .item-name').count(), 0, 'A delayed decoder must keep the name sealed');
+  assert.ok(await page.locator('#filmstage .card-art img').evaluateAll(images =>
+    images.every(image => !/-(berth|orbit)-(wide|portrait)\.webp$/.test(image.src))),
+    'The finished berth portrait must not sit underneath an undecoded opening frame');
+  assert.equal(await page.evaluate(() => filmAudit.sounds.some(s => s.key === 'trailer-ship-27')), false);
+  await page.evaluate(() => filmAudit.startMovie());
+  const key = 'trailer-ship-27';
+  await page.waitForFunction(k => filmAudit.sounds.some(s => s.key === k), key);
+  const offset = await page.evaluate(k => filmAudit.sounds.find(s => s.key === k).offset, key);
+  assert.ok(offset < .5, 'A slow decoder must still show and score the beginning');
+
+  // Freeze a real playing element, then resume the same shot after its nominal title deadline.
+  const pausedAt = await movie.evaluate(v => { v.pause(); return v.currentTime; });
+  await page.waitForFunction(k => filmAudit.sounds.filter(s => s.key === k).every(s => s.ended), key);
+  await page.waitForTimeout(1800);
+  assert.deepEqual(await page.evaluate(() => [ShipDraw.get().ready, Boolean(document.querySelector('#filmstage .item-name'))]),
+    [false, false]);
+  await movie.evaluate(v => v.play());
+  await page.waitForFunction(k => filmAudit.sounds.filter(s => s.key === k).length === 2, key);
+  const resumedAt = await page.evaluate(k => filmAudit.sounds.filter(s => s.key === k).at(-1).offset, key);
+  assert.ok(Math.abs(resumedAt - pausedAt) < .35, 'The score must rejoin the current frame');
+  await page.waitForFunction(() => document.querySelector('#filmstage .identified'));
+  assert.ok(await movie.evaluate(v => v.currentTime >= 1.55));
+  await page.evaluate(() => { DRAW_MEDIA.heroes['ship-27'].titleMs = filmAudit.originalTitle; });
+  await page.locator('#gallery-back').click();
+  await page.locator('#gallery form button').click();
+}
+
 (async () => {
   const browser = await launch();
   try {
@@ -205,8 +252,9 @@ async function previewCancellation(page) {
     await page.goto(url);
     await paidReveal(page);
     await perseusBreakup(page);
+    await stalledCommercial(page);
     await previewCancellation(page);
     assert.deepEqual(errors, []);
-    console.log('Awarded original PCM, Perseus breakup and reduced motion, reveal timing, mute/resume, native berth and late-gallery cancellation passed.');
+    console.log('Awarded original PCM, protected reveals, decoder stall/resume, native berth and late-gallery cancellation passed.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

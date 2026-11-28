@@ -2,6 +2,8 @@
 
 현재 공개·대기 음원과 26척의 재편집 내역은 [함선별 공개 장면과 원본](../../research/first-flight/17-signature-reveals/cuts.md)에 기록했다. 공식 원본의 음악과 효과음을 편집했고, 로컬 파일과 웹에서 같은 스테레오 음원을 재생한다.
 
+이드리스 공동 픽업에서는 관측창 너머 소행성부터 전투기가 모함의 그림자로 들어가는 장면까지 P와 M이 같은 영상을 쓴다. P의 구름 위 선체, M의 레일건과 명중음은 CIG 개발 영상에서 가져왔다. [출시 광고](https://www.youtube.com/watch?v=X2OFObiypT4) · [Behind the Ships](https://www.youtube.com/watch?v=idFmqkJzXe8)
+
 5성 26척의 기존 공개 시퀀스는 CIG 공식 함선 광고, 캠페인 영상, 개발 영상과 함선별 원화를 Ship Wish에서 편집했다. 아래에 이전 관측창·도크 연출의 출처도 보존했다. [함선별 공개 컷·타임코드·원본](../../research/first-flight/15-ship-commercials/trailer-sources.md)
 
 ## 함선 영상과 도판
@@ -53,3 +55,17 @@
 - **기계 폴리.** 기계식 걸쇠, 스위치, 인장과 결과 트레이의 짧은 접촉음에는 Brian MacIntosh(BMacZero)와 rubberduck의 녹음도 사용했다. [Mechanical Sounds](https://opengameart.org/content/mechanical-sounds) · [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 13개 큐를 스테레오 FLAC로 저장했다. 비행갑판 음악과 조작·공개 음원은 따로 읽어 첫 신호의 재생을 앞당긴다. [조작·공개 음원](sound-bank.js) · [비행갑판 음악](flight-deck.js)
+
+### 게임 재생 음량
+
+전체와 각 채널의 슬라이더를 100%에 두었을 때를 기준으로 보정한다. 함선 영상과 음악은 재생 구간의 인지 음량(I), 짧은 효과는 가장 크게 들리는 400ms(M)로 비교한다. 클릭처럼 400ms보다 짧은 소리는 끝에 무음을 붙여 같은 길이로 측정한다. 정적 보정 후에도 원본 안에서 소리가 커지고 작아지는 흐름, 드래그 속도와 장면별 배경음 조절은 유지한다. [EBU Tech 3341 음량 측정 방식](https://tech.ebu.ch/docs/tech/tech3341.pdf)
+
+| 게임 음원 | 기준 음량 |
+| --- | --- |
+| 함선 광고·공개 음악 | 목표 −22.5 LUFS I. 가장 큰 400ms는 −17.5 LUFS M, 트루 피크는 −5 dBTP 이내 |
+| 대기 영상·비행갑판 배경음 | 각각 −30.5, −30 LUFS I. 대기 영상에서 큰 소리가 반복되는 경우 조금 더 낮춘다. |
+| 판독기·봉인 개봉 | 약 −22 LUFS M. 가장 빠르게 돌리는 잠금 링은 −27 LUFS M |
+| 접수·등급 신호·결과 등록 | −23.5 ~ −22.5 LUFS M |
+| 접점 걸림·일반 보상·중복 표시 | 목표 −28.5 LUFS M. 딱딱한 순간음은 −11.5 dBTP 이하 |
+
+음원을 교체한 뒤 저장소 루트에서 `python3 tools/calibrate-audio.py --write`를 실행하면 배포할 AAC와 FLAC 뱅크를 다시 측정한다. FFmpeg가 다른 경로에 설치돼 있으면 `--ffmpeg`로 지정한다. `python3 tools/build.py`가 보정값과 로컬 재생용 음원을 게임에 반영한다. [음량 보정값](../../data/audio-mix.json)

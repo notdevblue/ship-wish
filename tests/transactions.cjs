@@ -23,12 +23,74 @@ function tab(store, locks = null) {
     addEventListener: (name, fn) => { listeners[name] = fn; }};
   const scope = vm.createContext({window, WishAssets: assets});
   vm.runInContext(sources, scope);
-  return {api: window.ShipDraw, notify: () => listeners.storage({key}), rolls: values => {
+  return {api: window.ShipDraw, notify: (changedKey = key) => listeners.storage({key: changedKey}), rolls: values => {
     scope.rolls = Array.from(values);
     vm.runInContext('Math.random = () => rolls.shift() ?? .01', scope);
   }};
 }
 const snapshot = store => JSON.parse(store.getItem(key));
+
+test('faders restore independently of legacy mute, validate saved values and preserve the paid receipt', () => {
+  const store = memory();
+  const defaults = { master: 100, ambience: 100, effects: 100, cinematic: 100 };
+  const pref = 'ship-wish/volume/';
+  store.setItem('ship-wish/sound', 'off');
+  store.setItem(pref + 'effects', '0');
+  store.setItem(pref + 'master', '-10');
+  store.setItem(pref + 'ambience', 'broken');
+  store.setItem(pref + 'cinematic', '10.5');
+  const { api } = tab(store);
+  assert.deepEqual({ ...api.get().volumes }, { ...defaults, effects: 0 });
+  assert.equal(api.get().sound, false);
+  api.pull(1);
+  const paid = store.getItem(key), originalToken = api.get().token;
+  for (const [channel, value] of [['master', NaN], ['master', 102], ['master', -1], ['unknown', 35]])
+    assert.equal(api.setVolume(channel, value), false);
+  assert.equal(api.setVolume('master', 75), true);
+  assert.equal(api.setVolume('cinematic', 48), true);
+  api.get().volumes.cinematic = 96;
+  assert.equal(store.getItem(key), paid);
+  assert.equal(api.get().token, originalToken);
+  const restored = tab(store).api;
+  assert.deepEqual({ ...restored.get().volumes }, { master: 75, ambience: 100, effects: 0, cinematic: 48 });
+  assert.equal(restored.sound(true), true);
+  assert.equal(restored.get().volumes.effects, 0);
+  assert.equal(restored.resetVolumes(), true);
+  assert.deepEqual({ ...tab(store).api.get().volumes }, defaults);
+});
+
+test('concurrent fader edits and a blocked paid transaction can all commit independently', () => {
+  const store = memory(), a = tab(store), b = tab(store);
+  const pref = 'ship-wish/volume/';
+  const failing = failWrites(store);
+  a.rolls([.99, .90, .01]);
+  assert.equal(a.api.pull(1), false);
+  assert.equal(a.api.setVolume('effects', 25), true);
+  assert.equal(a.api.get().error, 'save');
+  assert.equal(a.api.get().volumes.effects, 25);
+  failing.restore();
+  assert.equal(b.api.setVolume('ambience', 35), true);
+  a.notify(pref + 'ambience');
+  assert.equal(a.api.get().volumes.ambience, 35);
+  assert.equal(a.api.get().volumes.effects, 25);
+  assert.equal(a.api.setVolume('master', 60), true);
+  b.notify(pref + 'master');
+  assert.deepEqual({ ...b.api.get().volumes }, { master: 60, ambience: 35, effects: 25, cinematic: 100 });
+  assert.equal(store.getItem(key), null);
+  assert.equal(a.api.retry(), true);
+  assert.equal(a.api.get().current, 'ship-28');
+  assert.equal(a.api.get().wallet.balance, 119);
+  assert.deepEqual({ ...tab(store).api.get().volumes }, { ...b.api.get().volumes });
+
+  const quota = failWrites(store);
+  a.api.setVolume('cinematic', 10);
+  quota.restore();
+  b.api.setVolume('cinematic', 50);
+  a.notify(pref + 'cinematic');
+  assert.equal(a.api.get().volumes.cinematic, 50);
+  a.api.setVolume('ambience', 30);
+  assert.equal(tab(store).api.get().volumes.cinematic, 50);
+});
 
 test('v2 split pity and v3 flat wallets retain balance, known copies and sound', () => {
   const store = memory();
@@ -206,14 +268,14 @@ test('skipping stops at each five in order, across repeated input, concurrent se
   let tail = Promise.resolve();
   const locks = {request(_, work) { return tail = tail.then(work); }};
   const store = memory(), first = tab(store, locks);
-  // Rifle, off-banner five, rifle, guaranteed pickup, another pickup, ground, then gear.
-  first.rolls([0, 0, .99, .90, .8, 0, 0, 0, .99, .90, .99, .90, .1, .90, 0]);
+  // Rifle, off-banner five, rifle, guaranteed M, natural P, ground, then gear.
+  first.rolls([0, 0, .99, .90, .8, 0, 0, 0, .99, .90, .8, .99, .90, .1, .79, .90, 0]);
   await first.api.pull(10);
   const paid = snapshot(store);
   const {banner, drops} = paid.pending;
   assert.notEqual(drops[1], banner);
   assert.equal(first.api.get().items[drops[1]].tier, 5);
-  assert.equal(drops[3], banner);
+  assert.equal(drops[3], 'ship-27');
   assert.equal(drops[4], banner);
 
   assert.deepEqual(await Promise.all([first.api.skip(), first.api.skip()]), [true, false]);
@@ -269,6 +331,80 @@ test('a featured preview uses the selected card, writes no receipt and disappear
   assert.equal(api.skip(), true);
   assert.equal(api.close(), true);
   assert.equal(store.getItem(key), before);
+});
+
+test('both Idris variants are selectable as awards from one banner in preview, paid draws and replays', () => {
+  const store = memory(), {api, rolls} = tab(store);
+  const P = 'ship-28', M = 'ship-27';
+  const before = api.get();
+  assert.equal(before.banner, P);
+  assert.deepEqual([...before.pickupIds], [P, M]);
+  assert.equal(before.banners.length, 6);
+  assert.equal(before.limitedShips.length, 7);
+  assert.equal(before.banners.includes(M), false);
+  assert.equal(before.limitedShips.includes(M), true);
+  assert.equal(api.select(M), false);
+  function finish(draw) {
+    assert.equal(draw.settle(draw.get().token), true);
+    assert.equal(draw.skip(), true);
+    assert.equal(draw.close(), true);
+  }
+
+  rolls([.1, .8]);
+  assert.equal(api.preview(), true);
+  assert.equal(api.get().current, M);
+  assert.equal(api.get().pickupIds.includes(M), true);
+  assert.equal(api.get().previewGuaranteed, false);
+  finish(api);
+  assert.equal(store.getItem(key), null);
+
+  rolls([.99, .90, .1, .8]);
+  assert.equal(api.pull(1), true);
+  assert.deepEqual(snapshot(store).pending.pickupIds, [P, M]);
+  assert.equal(api.skip(), true);
+  const resumed = tab(store).api;
+  assert.equal(resumed.get().current, M);
+  assert.equal(resumed.get().pickupIds.includes(M), true);
+  assert.equal(resumed.get().wallet.guaranteed, false);
+  assert.equal(resumed.get().owned[M], 1);
+  assert.equal(resumed.get().owned[P], undefined);
+  finish(resumed);
+  assert.equal(resumed.playOwned(M), true);
+  assert.equal(resumed.get().current, M);
+  assert.equal(resumed.closeGallery(), true);
+});
+
+test('legacy Idris-M receipts keep their original pickup status, copies and guarantee after the pool change', () => {
+  const P = 'ship-28', M = 'ship-27';
+  for (const banner of [P, 'standard']) {
+    const store = memory();
+    const pending = {count: 1, drops: [M], tiers: [5], copies: [3], banner, phase: 'opening', index: 0};
+    store.setItem(key, JSON.stringify({serial: 30, balance: 24, pity: 89, banner, owned: {[M]: 3},
+      guaranteed: true, history: [M], pending}));
+    const {api} = tab(store);
+    assert.equal(api.get().current, M);
+    assert.equal(api.get().pickupIds.includes(M), false);
+    assert.equal(api.skip(), true);
+    const next = tab(store);
+    assert.deepEqual([...next.api.get().pickupIds], banner === P ? [P] : []);
+    assert.equal(next.api.skip(), false);
+    assert.equal(next.api.settle(next.api.get().token), true);
+    assert.equal(next.api.skip(), true);
+    assert.equal(next.api.close(), true);
+    assert.equal(next.api.playOwned(M), true);
+    assert.deepEqual([...next.api.get().copies], [3]);
+    assert.equal(next.api.closeGallery(), true);
+    if (banner === 'standard') assert.equal(next.api.select(P), true);
+    assert.deepEqual([...next.api.get().pickupIds], [P, M]);
+    assert.equal(next.api.get().wallet.guaranteed, true);
+    next.rolls([0, .99]);
+    assert.equal(next.api.pull(1), true);
+    assert.equal(next.api.get().current, M);
+    assert.equal(next.api.get().pickupIds.includes(M), true);
+    assert.equal(next.api.get().wallet.guaranteed, false);
+    assert.deepEqual([...next.api.get().copies], [4]);
+    assert.equal(next.api.get().wallet.balance, 23);
+  }
 });
 
 test('preview misses, cross-banner guarantees and paid guarantees use independent progress', () => {
@@ -398,7 +534,7 @@ test('each gallery ship is exact, freely replayable and independent of both paid
   assert.equal(api.previewShip('rifle'), false);
   assert.equal(api.previewShip('ship-141'), false);
   assert.equal(api.previewShip('standard'), false);
-  for (const id of [...api.get().banners, ...api.get().ordinaryFive]) {
+  for (const id of [...api.get().limitedShips, ...api.get().ordinaryFive]) {
     assert.equal(api.previewShip(id), true);
     const state = api.get();
     assert.equal(state.phase, 'reveal');
@@ -491,7 +627,8 @@ test('failed storage writes keep the prior wallet and receipt, while denied stor
   store.setItem(key, JSON.stringify({balance: 17, pity: 89, guaranteed: true, history: []}));
   const write = store.setItem;
   store.setItem = () => { throw Object.assign(new Error('full'), {name: 'QuotaExceededError'}); };
-  const {api} = tab(store);
+  const {api, rolls} = tab(store);
+  rolls([0, .79]);
   assert.equal(api.pull(1), false);
   assert.equal(api.get().error, 'save');
   assert.equal(api.get().wallet.balance, 17);

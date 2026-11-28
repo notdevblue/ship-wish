@@ -2,7 +2,8 @@
 (() => {
   "use strict";
   const rules = WishRules.create(WishAssets.fleet, WishAssets.pickupIds);
-  const banners = Object.freeze([...rules.limited]);
+  const { banners, pickupPools } = rules;
+  const limitedShips = Object.freeze([...rules.limited]);
   const items = Object.freeze(
     Object.fromEntries(
       Object.entries(rules.items).map(([id, item]) => [
@@ -29,6 +30,8 @@
     locks = null;
   }
   let state = WishStorage.read(null, items, banners);
+  let volumes = { ...WishStorage.defaultVolumes };
+  const unsavedVolumes = {};
   let preview = null,
     previewNumber = 0,
     previewGuaranteed = false,
@@ -69,6 +72,31 @@
       store = null;
     }
   }
+  function syncVolumes() {
+    if (!store) return;
+    try {
+      volumes = { ...WishStorage.readVolumes(store), ...unsavedVolumes };
+    } catch {
+      // Keep this tab's mix if the browser withdraws storage access.
+    }
+  }
+  function updateVolumes(changes) {
+    const changed = Object.keys(changes).some(channel => volumes[channel] !== changes[channel]);
+    Object.assign(volumes, changes);
+    // Apply the fader in memory even when storage is full. Retry its latest value on the next edit.
+    if (store) {
+      for (const [channel, value] of Object.entries({ ...unsavedVolumes, ...changes })) {
+        try {
+          store.setItem(WishStorage.volumeKeys[channel], String(value));
+          delete unsavedVolumes[channel];
+        } catch {
+          unsavedVolumes[channel] = value;
+        }
+      }
+    }
+    if (changed) paint();
+    return changed;
+  }
   function transactionId() {
     return preview ? "preview-" + previewNumber : state.serial;
   }
@@ -107,6 +135,9 @@
       standard: state.banner === WishRules.standardBanner,
       pickupBanner: state.pickupBanner,
       banners,
+      pickupPools,
+      limitedShips,
+      pickupIds: p ? [...p.pickupIds] : pickupPools[state.banner].map(entry => entry.id),
       ordinaryFive: rules.ordinaryFive,
       items: itemsForReceipt(p),
       wallet: activeWallet(),
@@ -122,6 +153,7 @@
       canSkip: canSkip(p),
       token: token(),
       sound: state.sound,
+      volumes: { ...volumes },
       persistent: !!store,
       error: failed ? "save" : null,
       preview: !!preview,
@@ -261,7 +293,8 @@
   }
   function receipt(count, drops, copies, phase) {
     const tiers = drops.map((id) => items[id].tier);
-    return { count, drops, copies, tiers, banner: state.banner, index: 0, phase, ready: false };
+    const pickupIds = pickupPools[state.banner].map(entry => entry.id);
+    return { count, drops, copies, tiers, pickupIds, banner: state.banner, index: 0, phase, ready: false };
   }
   function beginPreview(id, replayOrigin = null) {
     const owned = state.owned[id] || 0;
@@ -283,6 +316,7 @@
   }
 
   sync();
+  syncVolumes();
   window.ShipDraw = Object.freeze({
     get,
     retry,
@@ -292,9 +326,9 @@
         () =>
           !preview &&
           !state.pending &&
-          (banner === WishRules.standardBanner || rules.limited.has(banner)) &&
+          (banner === WishRules.standardBanner || banners.includes(banner)) &&
           banner !== state.banner &&
-          commit({ ...state, banner, pickupBanner: rules.limited.has(banner) ? banner : state.pickupBanner }),
+          commit({ ...state, banner, pickupBanner: banner === WishRules.standardBanner ? state.pickupBanner : banner }),
       );
     },
     pull(count) {
@@ -375,6 +409,14 @@
         return sound !== state.sound && commit({ ...state, sound }, true);
       });
     },
+    setVolume(channel, value) {
+      if (!Object.hasOwn(WishStorage.defaultVolumes, channel) ||
+          !Number.isInteger(value) || value < 0 || value > 100) return false;
+      return updateVolumes({ [channel]: value });
+    },
+    resetVolumes() {
+      return updateVolumes(WishStorage.defaultVolumes);
+    },
     refill() {
       return edit(
         () =>
@@ -386,6 +428,17 @@
     },
   });
   window.addEventListener("storage", (event) => {
+    if (event.key === null) {
+      for (const channel of Object.keys(unsavedVolumes)) delete unsavedVolumes[channel];
+      syncVolumes();
+    }
+    const channel = Object.keys(WishStorage.volumeKeys).find(name => WishStorage.volumeKeys[name] === event.key);
+    if (channel) {
+      delete unsavedVolumes[channel];
+      syncVolumes();
+      paint();
+      return;
+    }
     if (
       store &&
       [null, WishStorage.key, WishStorage.legacyKey, WishStorage.soundKey].includes(event.key)

@@ -1,7 +1,5 @@
 const assert = require('node:assert/strict');
-const fleet = require('../data/fleet.json');
-const pickups = require('../data/pickups.json');
-const { launch, url, saveKey, trackErrors, installFixture, waitPhase, wallet, screenshot, setRolls,
+const { launch, url, saveKey, game, trackErrors, installFixture, waitPhase, wallet, screenshot, setRolls,
   waitForCoupler, operateCoupler } = require('./browser.cjs');
 
 async function instrument(page, { backdate, noWebGL }) {
@@ -107,7 +105,12 @@ async function instrument(page, { backdate, noWebGL }) {
           }
         }
         if (card.classList.contains('identified')) {
-          contact.name ??= performance.now();
+          if (contact.name === null) {
+            contact.name = performance.now();
+            const film = card.querySelector('video[src*="-commercial-"]');
+            if (film?.currentSrc.includes('-commercial-') && film.style.opacity === '1')
+              contact.nameFilmMs = film.currentTime * 1000;
+          }
         } else {
           for (const el of card.querySelectorAll('.plate-maker,.item-name,.item-kind,.ownership,.pickup-outcome')) {
             const painted = el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
@@ -137,7 +140,8 @@ async function instrument(page, { backdate, noWebGL }) {
 }
 
 async function checkRelease(page) {
-  const { leaks, scan, armed, transmit, fifth, entry, wide, name } = await page.evaluate(() => window.cinemaAudit.contact);
+  const { leaks, scan, armed, transmit, fifth, entry, wide, name, nameFilmMs } =
+    await page.evaluate(() => window.cinemaAudit.contact);
   assert.deepEqual(leaks, [], 'The closed port, entry, detail and full hull must arrive in that order');
   assert.ok(scan && armed && transmit && fifth && entry && wide && name);
   assert.ok(armed - scan >= 1770 && armed - scan < 2600, `Ring prepared at ${armed - scan} ms`);
@@ -145,11 +149,12 @@ async function checkRelease(page) {
   assert.ok(fifth - transmit >= 365 && fifth < entry, `Fifth physical contact at ${fifth - transmit} ms`);
   assert.ok(entry - transmit >= 675 && entry - transmit < 1250, `First clue at ${entry - transmit} ms`);
   assert.ok(wide - transmit >= 3890 && wide - transmit < 4450, `Wide at ${wide - transmit} ms`);
-  const titleMs = await page.evaluate(() => {
+  const { commercial, titleMs } = await page.evaluate(() => {
     const media = DRAW_MEDIA, id = ShipDraw.get().current;
-    return media.heroes[id]?.titleMs ?? media.contact.nameMs - media.contact.wideMs;
+    return { commercial: !!media.heroes[id], titleMs: media.heroes[id]?.titleMs ?? media.contact.nameMs - media.contact.wideMs };
   });
-  assert.ok(Math.abs(name - wide - titleMs) < 480, `Name at ${name - wide} ms of film, cue ${titleMs}`);
+  const cue = commercial ? nameFilmMs : name - wide;
+  assert.ok(Math.abs(cue - titleMs) < 480, `Name at ${cue} ms of film, cue ${titleMs}`);
 }
 
 async function assertMovingView(page, description) {
@@ -263,7 +268,7 @@ async function turnRing(page, { touch = false, checkRejections = false } = {}) {
   }
 }
 
-async function playIdris(page, { mobile, featured }) {
+async function playIdris(page, { mobile, id }) {
   await waitPhase(page, 'reveal');
   await page.locator('#receiver').waitFor({ state: 'visible' });
   assert.equal(await page.locator('#next').isEnabled(), false);
@@ -272,7 +277,6 @@ async function playIdris(page, { mobile, featured }) {
 
   // The aperture must uncover the actual moving approach before the wide-shot timer fires.
   // A backdated animation frame used to leave the four-pin still covering this entire passage.
-  const id = featured ? 28 : 27;
   if (mobile) await turnRing(page, { touch: true });
   else await operateCoupler(page);
   await checkEntryMovie(page, mobile, 'ship-' + id);
@@ -287,17 +291,27 @@ async function playIdris(page, { mobile, featured }) {
   if (mobile) {
     await page.waitForFunction(id => Array.from(document.querySelectorAll('#filmstage video')).some(video =>
       video.currentSrc.endsWith('/ship-' + id + '-commercial-wide.mp4') && video.currentTime > .5 && video.style.opacity === '1'), id);
+    const position = await page.locator('#filmstage video[src*="-commercial-"]').evaluate(video => video.currentTime);
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForFunction(id => Array.from(document.querySelectorAll('#filmstage video')).some(video =>
+    await page.waitForFunction(({ id, position }) => Array.from(document.querySelectorAll('#filmstage video')).some(video =>
       video.currentSrc.endsWith('/ship-' + id + '-commercial-portrait.mp4') && video.style.opacity === '1' &&
-      Math.abs(video.currentTime - (performance.now() - window.cinemaAudit.contact.wide) / 1000) < .4), id);
+      video.currentTime >= position - .2 && video.currentTime <= position + 1), { id, position });
+  } else {
+    // A decoder that advances slowly must still show the ship at the editor's frame cue.
+    const film = page.locator('#filmstage video[src*="-commercial-"]');
+    await page.waitForFunction(() => document.querySelector('#filmstage video[src*="-commercial-"]')?.currentTime > .2);
+    const start = await film.evaluate(video => { video.playbackRate = .7; return video.currentTime; });
+    await page.waitForFunction(start => document.querySelector('#filmstage video[src*="-commercial-"]').currentTime >= start + 2, start);
+    await film.evaluate(video => { video.playbackRate = 1; });
   }
   const bounds = await page.locator('#theatre').evaluate(el => {
     const r = el.getBoundingClientRect();
     return [r.left, r.top, r.width, r.height, innerWidth, innerHeight];
   });
   assert.deepEqual(bounds.slice(0, 4), [0, 0, ...bounds.slice(4)]);
-  await page.waitForFunction(() => ShipDraw.get().ready && document.querySelector('#filmstage .variant'));
+  const titleMs = await page.evaluate(key => DRAW_MEDIA.heroes[key].titleMs, 'ship-' + id);
+  await page.waitForFunction(() => ShipDraw.get().ready && document.querySelector('#filmstage .variant'),
+    null, { timeout: titleMs + 6000 });
   await checkRelease(page);
   const wide = await page.locator('#filmstage video').evaluate(film => ({
     url: film.currentSrc,
@@ -305,9 +319,10 @@ async function playIdris(page, { mobile, featured }) {
   }));
   assert.ok(wide.url.endsWith(`/assets/draw/ship-${id}-commercial-${mobile ? 'portrait' : 'wide'}.mp4`), wide.url);
   assert.ok(wide.displayed);
-  const actualName = 'Idris-' + (featured ? 'P' : 'M');
+  const actualName = game.items['ship-' + id].name;
   assert.equal(await page.locator('#filmstage .item-name').textContent(), actualName);
-  assert.equal(await page.locator('#filmstage .item-kind').textContent(), featured ? '한정 픽업 함선' : '일반 5성 함선');
+  assert.equal(await page.locator('#filmstage .item-kind').textContent(), '한정 픽업 함선');
+  assert.equal(await page.locator('#filmstage .pickup-outcome').count(), 0);
   const announcements = await page.evaluate(() => window.cinemaAudit.announcements);
   const family = announcements.findIndex(value => value.text === '이드리스 · 5성');
   const variant = announcements.findIndex(value => value.text.includes(actualName));
@@ -316,7 +331,7 @@ async function playIdris(page, { mobile, featured }) {
   assert.equal(announcements[family].protectedKind, true);
   assert.equal(announcements[variant].protectedVariant, false);
   await screenshot(page, mobile ? 'ship-wish-mobile-five.png' : 'ship-wish-five.png');
-  await page.locator('#filmstage video:not([loop])').evaluate(video => { video.playbackRate = 8; });
+  await page.locator('#filmstage video[src*="-commercial-"]').evaluate(video => { video.playbackRate = 8; });
   await page.waitForFunction(() => {
     const hold = document.querySelector('#filmstage video[loop]');
     return hold?.videoWidth && !hold.paused && hold.currentTime > .12 && getComputedStyle(hold).opacity === '1';
@@ -327,8 +342,8 @@ async function playIdris(page, { mobile, featured }) {
 }
 
 function offBannerRoll(id) {
-  const ships = fleet.rows.filter(row => row.kind === 'ship' && row.price >= 600 && !pickups.includes(row.id));
-  const index = ships.findIndex(row => row.id === id);
+  const ships = game.ordinaryFive;
+  const index = ships.indexOf('ship-' + id);
   assert.notEqual(index, -1);
   return [.95, .9, .8, (index + .5) / ships.length];
 }
@@ -505,7 +520,7 @@ async function playOrdinary(browser, id, { ten = false, missingProfile = false, 
     assert.ok(picture.width > 0);
   } else {
     const orbit = card.locator('video[loop]');
-    await card.locator('video:not([loop])').evaluate(video => { video.playbackRate = 5; });
+    await card.locator('video[src*="-commercial-"]').evaluate(video => { video.playbackRate = 5; });
     await page.waitForFunction(key => {
       const berth = document.querySelector('#filmstage video[loop]');
       return berth?.currentSrc === new URL(DRAW_MEDIA.heroes[key].hold, location.href).href &&
@@ -579,11 +594,11 @@ async function run() {
     const before = await wallet(desktop);
     const publicSave = () => desktop.evaluate(key => localStorage.getItem(key), saveKey);
     const untouched = await publicSave();
-    await setRolls(desktop, [.1]);
+    await setRolls(desktop, [.1, .79]);
     await desktop.locator('#preview').click();
     await waitPhase(desktop, 'reveal');
     assert.equal(await desktop.evaluate(() => ShipDraw.get().preview), true);
-    await playIdris(desktop, { mobile: false, featured: true });
+    await playIdris(desktop, { mobile: false, id: 28 });
     await desktop.locator('#next').click();
     await waitPhase(desktop, 'result');
     assert.equal(await desktop.locator('#tiles .tile').count(), 1);
@@ -623,7 +638,7 @@ async function run() {
     await instrument(mobile, { backdate: false, noWebGL: true });
     await mobile.goto(url);
     await waitPhase(mobile, 'banner');
-    await setRolls(mobile, offBannerRoll(27));
+    await setRolls(mobile, [.95, .9, .1, .8]);
     await mobile.locator('#one').tap();
     await waitPhase(mobile, 'opening');
     await mobile.locator('#lever').tap();
@@ -631,11 +646,11 @@ async function run() {
     await mobile.waitForFunction(() => document.querySelector('#filmstage .blind-cover')?.currentSrc.endsWith('/port-closed-wide.webp'));
     assert.equal(await mobile.locator('#filmstage video').count(), 0);
     await mobile.setViewportSize({ width: 390, height: 844 });
-    await playIdris(mobile, { mobile: true, featured: false });
+    await playIdris(mobile, { mobile: true, id: 27 });
     await mobile.locator('#next').tap();
     await waitPhase(mobile, 'result');
     assert.equal(await mobile.locator('#tiles .tile').getAttribute('data-id'), 'ship-27');
-    assert.deepEqual(await wallet(mobile), { balance: 119, pity: 0, fourPity: 0, guaranteed: true, history: ['ship-27'] });
+    assert.deepEqual(await wallet(mobile), { balance: 119, pity: 0, fourPity: 0, guaranteed: false, history: ['ship-27'] });
     assert.deepEqual(mobileErrors, []);
     await mobile.close();
     await playOrdinary(browser, 87, { ten: true });
