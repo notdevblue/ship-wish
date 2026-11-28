@@ -63,7 +63,13 @@ def build(write_banks=False):
         commercials[ship] = berth
     trailer_ids = audio_banks(draw, 'trailer', write_banks)
     berth_audio_ids = audio_banks(draw, 'berth', write_banks)
+    titles = json.loads((ROOT / 'data/reveal-title-ms.json').read_text())
+    if {str(ship) for ship in commercials} != titles.keys() or not all(
+        isinstance(ms, (int, float)) and ms > 0 for ms in titles.values()
+    ):
+        raise ValueError('Each commercial needs its ship-name cue in data/reveal-title-ms.json')
     assets = {'fleet': fleet, 'pickupIds': pickups, 'orbitIds': orbit_ids, 'commercials': commercials,
+              'revealTitleMs': titles,
               'trailerIds': trailer_ids, 'berthAudioIds': berth_audio_ids,
               'community': embed(ROOT / 'assets/community.webp', 'image/webp')}
     css += '\n' + '\n'.join((SRC / name).read_text() for name in ('theatre.css', 'panels.css'))

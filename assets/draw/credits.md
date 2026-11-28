@@ -1,6 +1,6 @@
 # 함선 호출 연출 크레딧
 
-현재 공개·대기 음원과 26척의 재편집 내역은 [상영관 영상·음향 출처](../../research/first-flight/16-trailer-sound/film-and-sound.md)에 기록했다. 공식 원본의 음악과 효과음을 편집했고, 로컬 파일과 웹에서 같은 스테레오 음원을 재생한다.
+현재 공개·대기 음원과 26척의 재편집 내역은 [함선별 공개 장면과 원본](../../research/first-flight/17-signature-reveals/cuts.md)에 기록했다. 공식 원본의 음악과 효과음을 편집했고, 로컬 파일과 웹에서 같은 스테레오 음원을 재생한다.
 
 5성 26척의 기존 공개 시퀀스는 CIG 공식 함선 광고, 캠페인 영상, 개발 영상과 함선별 원화를 Ship Wish에서 편집했다. 아래에 이전 관측창·도크 연출의 출처도 보존했다. [함선별 공개 컷·타임코드·원본](../../research/first-flight/15-ship-commercials/trailer-sources.md)
 

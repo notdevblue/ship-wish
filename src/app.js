@@ -434,7 +434,7 @@
       rare = it.tier === 5;
     const root = el("article", "card v" + it.tier + (rare ? " premium" : ""));
     root.dataset.id = id;
-    if (rare && media.heroes[id]?.scopeCut) root.classList.add("scope-cut");
+    if (rare && media.heroes[id]?.titleMs) root.classList.add("scope-cut");
     const art = el("div", "card-art");
     const url = picture(id);
     const subject = rare ? document.createDocumentFragment() : null;
@@ -963,7 +963,7 @@
     else c.arrival.classList.add("arriving");
     c.root.classList.add("clear");
     receiver.close();
-    const titleMs = media.heroes[c.id]?.scopeCut?.titleMs ?? media.contact.nameMs - media.contact.wideMs;
+    const titleMs = media.heroes[c.id]?.titleMs ?? media.contact.nameMs - media.contact.wideMs;
     later(Math.max(0, c.transmitStarted + media.contact.wideMs + titleMs - performance.now()), nameContact);
   }
   function nameContact() {

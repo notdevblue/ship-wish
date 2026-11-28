@@ -175,8 +175,7 @@
     const delay = Math.max(0, -offset);
     trailerVoice = start(key, data, output, 0.93, Math.max(0, offset), 0, delay);
     // The original engine and score take over as the port opens. Keep the mechanism in the foreground until then.
-    const useOriginalScore = window.DRAW_MEDIA.heroes[key.slice(8)]?.scopeCut;
-    contactBus.gain.setTargetAtTime(useOriginalScore ? 0 : 0.17, context.currentTime + Math.max(0, delay - 0.055), 0.055);
+    contactBus.gain.setTargetAtTime(0, context.currentTime + Math.max(0, delay - 0.055), 0.055);
     ramp(room.gain, 0, 0.12);
     scheduleRoomReturn();
   }

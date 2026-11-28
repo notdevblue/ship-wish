@@ -145,7 +145,11 @@ async function checkRelease(page) {
   assert.ok(fifth - transmit >= 365 && fifth < entry, `Fifth physical contact at ${fifth - transmit} ms`);
   assert.ok(entry - transmit >= 675 && entry - transmit < 1250, `First clue at ${entry - transmit} ms`);
   assert.ok(wide - transmit >= 3890 && wide - transmit < 4450, `Wide at ${wide - transmit} ms`);
-  assert.ok(name - transmit >= 4850 && name - transmit < 5400, `Name at ${name - transmit} ms`);
+  const titleMs = await page.evaluate(() => {
+    const media = DRAW_MEDIA, id = ShipDraw.get().current;
+    return media.heroes[id]?.titleMs ?? media.contact.nameMs - media.contact.wideMs;
+  });
+  assert.ok(Math.abs(name - wide - titleMs) < 480, `Name at ${name - wide} ms of film, cue ${titleMs}`);
 }
 
 async function assertMovingView(page, description) {

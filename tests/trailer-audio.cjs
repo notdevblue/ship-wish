@@ -80,7 +80,8 @@ async function paidReveal(page) {
   await page.waitForFunction(() => filmAudit.frames['ship-62']?.name);
   const { wide, name } = await page.evaluate(() => filmAudit.frames['ship-62']);
   assert.ok(Math.abs(trailer.origin - wide) < 420, 'The original score must meet the first wide shot');
-  assert.ok(name - wide > 650 && name - wide < 1350, 'The name must land on the second shot');
+  const titleMs = await page.evaluate(() => DRAW_MEDIA.heroes['ship-62'].titleMs);
+  assert.ok(Math.abs(name - wide - titleMs) < 420, 'The Carrack name must land after its signature shot');
   assert.equal(await page.locator('#filmstage .item-name').textContent(), 'Carrack');
 
   // The in-game mute preference can change in another tab while the cinema owns the full screen.

@@ -33,6 +33,7 @@
     heroes[id] = {
       entry: entry(id),
       poster: path(berth, "wide", "webp"),
+      titleMs: WishAssets.revealTitleMs[ship],
       trailer: WishAssets.trailerIds.includes(Number(ship)),
       berthAudio: WishAssets.berthAudioIds.includes(Number(ship)),
       verticalPoster: path(berth, "portrait", "webp"),
@@ -44,8 +45,6 @@
       holdVertical: path(berth, "portrait", "mp4"),
     };
   }
-  // The Perseus master runs at 30 fps. Frame 310 is the engine pass after the Hammerhead breaks apart.
-  heroes["ship-217"].scopeCut = { titleMs: 310 * 1000 / 30 };
   window.DRAW_MEDIA = {
     heroes,
     gear: { helmet: asset("helmet.webp"), pistol: asset("pistol.webp"), rifle: asset("rifle.webp") },
