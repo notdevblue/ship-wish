@@ -107,6 +107,47 @@ async function paidReveal(page) {
   await waitPhase(page, 'banner');
 }
 
+async function perseusBreakup(page) {
+  await page.locator('#gallery-open').click();
+  await choice(page, 217).click();
+  const trailer = await checkOriginal(page, 217, 'trailer');
+  const duration = 415 / 30, titleAt = 310 / 30;
+  assert.ok(Math.abs(trailer.seconds - duration) < .04, 'The score must span the full ram and engine tail');
+  await page.waitForFunction(() => [...document.querySelectorAll('#filmstage video')].some(v =>
+    v.currentSrc.endsWith('/ship-217-commercial-wide.mp4') && v.currentTime > 5.8 && v.style.opacity === '1'));
+  // The Hammerhead has split. Trying to advance here must leave both halves on screen.
+  await page.keyboard.press('ArrowRight');
+  assert.deepEqual(await page.evaluate(() => {
+    const { phase, ready, canSkip } = ShipDraw.get();
+    return [phase, ready, canSkip, document.querySelector('#next').disabled,
+      Boolean(document.querySelector('#filmstage .item-name'))];
+  }), ['reveal', false, false, true, false]);
+
+  await page.waitForFunction(() => filmAudit.frames['ship-217']?.name);
+  const { wide, name } = await page.evaluate(() => filmAudit.frames['ship-217']);
+  assert.ok(Math.abs(name - wide - titleAt * 1000) < 400, 'Name belongs on the exterior stern shot');
+  assert.ok(Math.abs(trailer.origin - wide) < 420, 'Ram soundtrack must start with the full-width shot');
+  assert.equal(await page.locator('#filmstage .item-name').textContent(), 'Perseus');
+  const film = page.locator('#filmstage video[src$="/ship-217-commercial-wide.mp4"]');
+  assert.ok(Math.abs(await film.evaluate(v => v.duration) - duration) < .04);
+  await page.waitForFunction(() => {
+    const v = document.querySelector('#filmstage video[loop]');
+    return v?.currentSrc.endsWith('/ship-217-berth-wide.mp4') && v.currentTime > 0 && v.style.opacity === '1';
+  });
+  await checkOriginal(page, 217, 'berth');
+  await page.locator('#gallery-back').click();
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await choice(page, 217).click();
+  await page.waitForFunction(() => ShipDraw.get().ready, null, { timeout: 2500 });
+  assert.equal(await page.locator('#filmstage .item-name').textContent(), 'Perseus');
+  assert.equal(await page.locator('#next').isEnabled(), true);
+  await page.locator('#next').click();
+  await gallery(page).waitFor();
+  await page.locator('#gallery form button').click();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+}
+
 async function previewCancellation(page) {
   await page.locator('#gallery-open').click();
   // Hold the native decoder's completion for just the Polaris master, on either disk or HTTP.
@@ -160,8 +201,9 @@ async function previewCancellation(page) {
     await instrument(page);
     await page.goto(url);
     await paidReveal(page);
+    await perseusBreakup(page);
     await previewCancellation(page);
     assert.deepEqual(errors, []);
-    console.log('Awarded original PCM, reveal timing, mute/resume, native berth and late-gallery cancellation passed.');
+    console.log('Awarded original PCM, Perseus breakup and reduced motion, reveal timing, mute/resume, native berth and late-gallery cancellation passed.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

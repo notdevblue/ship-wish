@@ -1255,6 +1255,10 @@ button:active {
   z-index: 1;
   pointer-events: none;
 }
+#filmstage .scope-cut:is(.clear, .identified) .card-art :is(img, video) {
+  object-fit: contain;
+  background: #050505;
+}
 #filmstage .blind-backup[hidden] {
   display: none;
 }
@@ -2867,6 +2871,8 @@ const WishStorage = (() => {
       holdVertical: path(berth, "portrait", "mp4"),
     };
   }
+  // The Perseus master runs at 30 fps. Frame 310 is the engine pass after the Hammerhead breaks apart.
+  heroes["ship-217"].scopeCut = { titleMs: 310 * 1000 / 30 };
   window.DRAW_MEDIA = {
     heroes,
     gear: { helmet: asset("helmet.webp"), pistol: asset("pistol.webp"), rifle: asset("rifle.webp") },
@@ -3068,7 +3074,10 @@ const WishStorage = (() => {
     const delay = Math.max(0, -offset);
     trailerVoice = start(key, data, output, 0.93, Math.max(0, offset), 0, delay);
     // The original engine and score take over as the port opens. Keep the mechanism in the foreground until then.
-    contactBus.gain.setTargetAtTime(0.17, context.currentTime + Math.max(0, delay - 0.055), 0.055);
+    const useOriginalScore = window.DRAW_MEDIA.heroes[key.slice(8)]?.scopeCut;
+    contactBus.gain.setTargetAtTime(useOriginalScore ? 0 : 0.17, context.currentTime + Math.max(0, delay - 0.055), 0.055);
+    ramp(room.gain, 0, 0.12);
+    scheduleRoomReturn();
   }
 
   async function alignBerth(version) {
@@ -3139,11 +3148,23 @@ const WishStorage = (() => {
     }
   }
 
+  function roomReturnMs() {
+    return Math.max(cue.roomReturnMs, cue.wideMs + (trailerVoice?.node.buffer.duration || 0) * 1000);
+  }
+
+  function scheduleRoomReturn() {
+    clearTimeout(restore);
+    const token = sceneToken;
+    restore = setTimeout(() => {
+      if (phase === "identify" && token === sceneToken && audible()) ramp(room.gain, berthKey ? 0.32 : 0.83, 0.78);
+    }, Math.max(0, roomReturnMs() - elapsed() * 1000));
+  }
+
   function roomLevel() {
     if (berthKey) return 0.32;
     if (phase === "scan") return 0.023;
     if (phase === "armed") return 0.46;
-    if (phase === "identify" && elapsed() < cue.roomReturnMs / 1000) return 0;
+    if (phase === "identify" && elapsed() < roomReturnMs() / 1000) return 0;
     return phase === "landing" || phase === "result" ? 0.79 : 0.98;
   }
 
@@ -3179,15 +3200,7 @@ const WishStorage = (() => {
       if (flyby && t < changeAt)
         active.gain.gain.setTargetAtTime(flybyLevel, context.currentTime + changeAt - t, 0.006);
     }
-    if (phase === "identify") {
-      clearTimeout(restore);
-      restore = setTimeout(
-        () => {
-          if (phase === "identify" && token === sceneToken && audible()) ramp(room.gain, berthKey ? 0.32 : 0.83, 0.78);
-        },
-        Math.max(0, cue.roomReturnMs - t * 1000),
-      );
-    }
+    if (phase === "identify") scheduleRoomReturn();
   }
 
   // Call within the actual draw or preview gesture so Safari and local files unlock audio.
@@ -4475,6 +4488,7 @@ const FleetIndex = (() => {
       rare = it.tier === 5;
     const root = el("article", "card v" + it.tier + (rare ? " premium" : ""));
     root.dataset.id = id;
+    if (rare && media.heroes[id]?.scopeCut) root.classList.add("scope-cut");
     const art = el("div", "card-art");
     const url = picture(id);
     const subject = rare ? document.createDocumentFragment() : null;
@@ -4679,7 +4693,6 @@ const FleetIndex = (() => {
           orchestra.scene("identify", c.id, media.contact.wideMs);
           c.root.classList.add("transmitting");
           commercial(c);
-          later(media.contact.nameMs - media.contact.wideMs, nameContact);
         }
       } else listenForContact(c);
       return;
@@ -4993,7 +5006,6 @@ const FleetIndex = (() => {
     }
     c.root.classList.add("transmitting");
     later(media.contact.wideMs, () => commercial(c));
-    later(media.contact.nameMs, nameContact);
   }
   function commercial(c) {
     configureWide(c, portrait());
@@ -5002,6 +5014,8 @@ const FleetIndex = (() => {
     else c.arrival.classList.add("arriving");
     c.root.classList.add("clear");
     receiver.close();
+    const titleMs = media.heroes[c.id]?.scopeCut?.titleMs ?? media.contact.nameMs - media.contact.wideMs;
+    later(Math.max(0, c.transmitStarted + media.contact.wideMs + titleMs - performance.now()), nameContact);
   }
   function nameContact() {
     contactState = "named";

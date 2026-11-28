@@ -42,11 +42,11 @@
 
 ## 아이언클래드 · 리버레이터 · 페르세우스 · 오디세이
 
-이 다섯 척은 함명 공개 뒤에 광고나 개발 방송의 원본 숏으로 진입한다. 대기 장면의 첫 컷을 중간에서 나눠 마지막 프레임과 다음 재생의 첫 프레임이 원본의 연속된 두 프레임이 되도록 배치했다. 오디세이 방송에 들어간 전경은 개발 당시의 콘셉트 이미지다. 가로·세로는 각각 함교와 선체가 보이도록 구도를 잡았다.
+대기 장면의 첫 컷을 중간에서 나눠 마지막 프레임과 다음 재생의 첫 프레임이 원본의 연속된 두 프레임이 되도록 배치했다. 오디세이 방송에 들어간 전경은 개발 당시의 콘셉트 이미지다. 가로·세로는 각각 함교와 선체가 보이도록 구도를 잡았다.
 
 | 함선 | 공개 음원과 편집 | 대기 장면 |
 | --- | --- | --- |
-| 217 · Perseus | 주황색 실루엣에는 광고 182.38초부터, 함명이 뜨는 주포 발사에는 107.86초부터의 발사음과 관현악을 맞췄다. [Introducing the RSI Perseus](https://www.youtube.com/watch?v=ui921Uom_PY&t=107s) | 캠페인 영상 10.40초의 선체 통과와 원본 광고 195.98초의 전장 횡단을 잇는다. 대기 음악은 광고 182.58초에서 편집했다. [RSI 캠페인](https://media.robertsspaceindustries.com/3mu0f5jaicoww/mp4_1920.mp4) |
+| 217 · Perseus | 두 함선이 접근하는 149.87초부터 충돌, 해머헤드 선체가 양쪽으로 갈라지는 정면 컷, 잔해 사이를 빠져나가는 페르세우스까지 원본 415프레임과 같은 구간의 스테레오 사운드를 사용한다. 함명은 선미가 보이는 160.20초에 뜬다. 세로에서도 충돌 전 양쪽 함선과 관통 뒤 양쪽 잔해가 보이도록 숏마다 구도를 잡았다. [공식 광고의 충돌 시퀀스](https://www.youtube.com/watch?v=ui921Uom_PY&t=149s) · [게임에서 재생한 영상](perseus-hammerhead.mp4) | 163.70초에서 선미 숏의 다음 프레임을 그대로 이어받는다. 이후 측면 비행과 선미로 돌아오는 7.70초 루프에 광고 182.58초에서 편집한 대기 음악을 썼다. |
 | 224 · Liberator | 정면 접근 51.03초 → 갑판의 출격 60.65초 → 엔진 통과 64.75초를 정식 광고에서 대조했다. 내레이션을 분리해 엔진과 음악이 이어지게 했다. [Galactic Gear — Anvil Liberator](https://www.youtube.com/watch?v=nQiSzl9YMWg&t=51s) | 캠페인 17.23초의 기동, 정면 접근, 갑판을 통과하는 함재기의 순서다. 대기음에는 같은 광고 58.45초의 배경을 썼다. [Anvil 캠페인](https://media.robertsspaceindustries.com/lfziatnvh48y5/mp4_1920.mp4) |
 | 274 · Ironclad | 공식 캠페인 MP4의 오디오 채널이 무음이다. 조선소가 등장하는 DefenseCon 50.75초와 적재 구역이 등장하는 Tactical Strike 179.8–184초 부근의 방송 음악·기계음을 사용했다. [DefenseCon 2956](https://www.youtube.com/watch?v=BqPLaDMnUUs&t=50s) · [Tactical Strike](https://www.youtube.com/watch?v=RWQSxN-ZukE&t=179s) | 상부 적재구 6.89초에서 시작해 조선소 앞 선체와 항행으로 이어진다. [Drake 캠페인](https://media.robertsspaceindustries.com/mvt5nhxyhu53u/mp4_1920.mp4) |
 | 275 · Ironclad Assault | 조선소에서 분기한 뒤 Tactical Strike 202.95초의 교전과 DefenseCon 60.81초에서 가져온 음향을 붙였다. 두 방송의 음성은 분리했다. [Tactical Strike](https://www.youtube.com/watch?v=RWQSxN-ZukE&t=202s) · [DefenseCon 2956](https://www.youtube.com/watch?v=BqPLaDMnUUs&t=60s) | 교전 중인 선체 측면 15.85초, 규모가 드러나는 도크 전경, 후방 분사 19.69초로 이어진다. [Drake 캠페인](https://media.robertsspaceindustries.com/mvt5nhxyhu53u/mp4_1920.mp4) |

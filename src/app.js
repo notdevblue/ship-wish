@@ -433,6 +433,7 @@
       rare = it.tier === 5;
     const root = el("article", "card v" + it.tier + (rare ? " premium" : ""));
     root.dataset.id = id;
+    if (rare && media.heroes[id]?.scopeCut) root.classList.add("scope-cut");
     const art = el("div", "card-art");
     const url = picture(id);
     const subject = rare ? document.createDocumentFragment() : null;
@@ -637,7 +638,6 @@
           orchestra.scene("identify", c.id, media.contact.wideMs);
           c.root.classList.add("transmitting");
           commercial(c);
-          later(media.contact.nameMs - media.contact.wideMs, nameContact);
         }
       } else listenForContact(c);
       return;
@@ -951,7 +951,6 @@
     }
     c.root.classList.add("transmitting");
     later(media.contact.wideMs, () => commercial(c));
-    later(media.contact.nameMs, nameContact);
   }
   function commercial(c) {
     configureWide(c, portrait());
@@ -960,6 +959,8 @@
     else c.arrival.classList.add("arriving");
     c.root.classList.add("clear");
     receiver.close();
+    const titleMs = media.heroes[c.id]?.scopeCut?.titleMs ?? media.contact.nameMs - media.contact.wideMs;
+    later(Math.max(0, c.transmitStarted + media.contact.wideMs + titleMs - performance.now()), nameContact);
   }
   function nameContact() {
     contactState = "named";

@@ -175,7 +175,10 @@
     const delay = Math.max(0, -offset);
     trailerVoice = start(key, data, output, 0.93, Math.max(0, offset), 0, delay);
     // The original engine and score take over as the port opens. Keep the mechanism in the foreground until then.
-    contactBus.gain.setTargetAtTime(0.17, context.currentTime + Math.max(0, delay - 0.055), 0.055);
+    const useOriginalScore = window.DRAW_MEDIA.heroes[key.slice(8)]?.scopeCut;
+    contactBus.gain.setTargetAtTime(useOriginalScore ? 0 : 0.17, context.currentTime + Math.max(0, delay - 0.055), 0.055);
+    ramp(room.gain, 0, 0.12);
+    scheduleRoomReturn();
   }
 
   async function alignBerth(version) {
@@ -246,11 +249,23 @@
     }
   }
 
+  function roomReturnMs() {
+    return Math.max(cue.roomReturnMs, cue.wideMs + (trailerVoice?.node.buffer.duration || 0) * 1000);
+  }
+
+  function scheduleRoomReturn() {
+    clearTimeout(restore);
+    const token = sceneToken;
+    restore = setTimeout(() => {
+      if (phase === "identify" && token === sceneToken && audible()) ramp(room.gain, berthKey ? 0.32 : 0.83, 0.78);
+    }, Math.max(0, roomReturnMs() - elapsed() * 1000));
+  }
+
   function roomLevel() {
     if (berthKey) return 0.32;
     if (phase === "scan") return 0.023;
     if (phase === "armed") return 0.46;
-    if (phase === "identify" && elapsed() < cue.roomReturnMs / 1000) return 0;
+    if (phase === "identify" && elapsed() < roomReturnMs() / 1000) return 0;
     return phase === "landing" || phase === "result" ? 0.79 : 0.98;
   }
 
@@ -286,15 +301,7 @@
       if (flyby && t < changeAt)
         active.gain.gain.setTargetAtTime(flybyLevel, context.currentTime + changeAt - t, 0.006);
     }
-    if (phase === "identify") {
-      clearTimeout(restore);
-      restore = setTimeout(
-        () => {
-          if (phase === "identify" && token === sceneToken && audible()) ramp(room.gain, berthKey ? 0.32 : 0.83, 0.78);
-        },
-        Math.max(0, cue.roomReturnMs - t * 1000),
-      );
-    }
+    if (phase === "identify") scheduleRoomReturn();
   }
 
   // Call within the actual draw or preview gesture so Safari and local files unlock audio.
